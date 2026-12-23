@@ -36,7 +36,7 @@ jobs:
       - name: Generate Hindi neural voice-over
         run: |
           mkdir -p output
-          edge-tts --voice hi-IN-MadhurNeural --file voiceovers/christmas-eve-24-dec-2026.txt --write-media output/Market-Trader-24-Dec-2026-Voiceover.mp3
+          edge-tts --voice hi-IN-SwaraNeural --file voiceovers/christmas-eve-24-dec-2026.txt --write-media output/Market-Trader-24-Dec-2026-Voiceover.mp3
 
       - name: Assemble 16:9 narrated MP4
         run: python scripts/build_market_trader_video.py
