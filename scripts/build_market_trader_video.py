@@ -89,3 +89,5 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-i",audio,
      "-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",
      "output/Market-Trader-Christmas-Eve-24-Dec-2026.mp4"])
 print(f"Created MP4 with {len(paragraphs)} slides and {duration:.1f}s narration.")
+
+# Trigger the GitHub Actions build for the approved daily content.
