@@ -93,3 +93,5 @@ print(f"Created MP4 with {len(paragraphs)} slides and {duration:.1f}s narration.
 # Trigger the GitHub Actions build for the approved daily content.
 
 # Re-run build after wiring the existing workflow to assemble the MP4.
+
+# Build refreshed on user request; preserve the existing slide design and narration workflow.
