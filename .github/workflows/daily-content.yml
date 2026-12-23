@@ -1,0 +1,63 @@
+name: Market Trader Daily Content Checklist
+
+on:
+  schedule:
+    # 09:00 Asia/Kolkata = 03:30 UTC
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  create-daily-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create daily production issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          DATE="$(TZ=Asia/Kolkata date +'%d %b %Y')"
+          TITLE="Market Trader Daily Content — ${DATE}"
+          BODY="$(cat <<'EOF'
+          ## Daily market research
+          - [ ] Verify BTC, ETH and major crypto prices with source + timestamp
+          - [ ] Check major forex pairs and today's economic calendar
+          - [ ] Note market-moving news; separate confirmed facts from speculation
+          - [ ] Mark technical zones as indicative, with timeframe and invalidation
+
+          ## Main YouTube video (4–5 minutes)
+          - [ ] Hindi/Hinglish presenter script with a strong opening hook
+          - [ ] Deep, professional presenter tone
+          - [ ] Voice-over recorded/generated using an available free method only
+          - [ ] Video edit and thumbnail prepared
+          - [ ] SEO title, description, keywords and relevant hashtags
+          - [ ] Chapters/timestamps added after final edit
+          - [ ] Sources and market-data timestamp included in description
+
+          ## Short-form and social adaptations
+          - [ ] YouTube Short
+          - [ ] Instagram Reel
+          - [ ] Facebook Reel
+          - [ ] X/Twitter short post
+          - [ ] Stories/status cut and caption
+          - [ ] Platform-specific captions and hashtags
+
+          ## Final review and approval
+          - [ ] Check factual accuracy, risk disclaimer and audio/video quality
+          - [ ] Confirm all links and thumbnail
+          - [ ] Ask channel owner for explicit approval before upload/publication
+          - [ ] After approval, upload and schedule manually; do not publish without approval
+
+          ## Research notes
+          **Market data checked at (IST):**
+
+          **Sources:**
+
+          **Key levels (indicative, not guaranteed):**
+
+          **Video / asset links:**
+          EOF
+          )"
+          gh issue create --repo "$GH_REPO" --title "$TITLE" --body "$BODY"
