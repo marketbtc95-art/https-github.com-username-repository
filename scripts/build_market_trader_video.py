@@ -91,3 +91,5 @@ run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-i",audio,
 print(f"Created MP4 with {len(paragraphs)} slides and {duration:.1f}s narration.")
 
 # Trigger the GitHub Actions build for the approved daily content.
+
+# Re-run build after wiring the existing workflow to assemble the MP4.
