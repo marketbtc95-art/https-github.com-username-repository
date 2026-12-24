@@ -137,6 +137,14 @@ input,textarea,select{background:#fff!important;border:1px solid #C9DAD8!importa
 </main>
 <footer class="footer"><div class="wrap"><div class="footin"><a class="brand" href="#home"><img class="brand-logo" src="../assets/market-trader-logo.jpg" alt="Market Trader" width="165" height="93"></a><div class="footlinks"><a href="#about">About</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a></div></div><p class="disclaimer"><strong>Risk Disclosure:</strong> Trading in cryptocurrencies, forex and other financial instruments involves substantial risk and may not be suitable for every person. Prices can move rapidly and losses may exceed expectations. All content on this website is for educational and informational purposes only and is not financial, investment, legal or tax advice. No profits or outcomes are guaranteed. Do your own research and consider seeking advice from a suitably qualified professional.</p><p>© <span id="year"></span> Market Trader. All rights reserved.</p></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>{const nav=document.getElementById('navlinks');const open=nav.classList.toggle('open');document.getElementById('menu').setAttribute('aria-expanded',String(open));});</script>
+<style id="mt-logo-display-fix">
+/* Logo visibility and navbar fit correction */
+.nav{background:#F7FAF9!important;border-bottom:1px solid #DCE7E4!important}
+.navin{height:104px!important;min-height:104px!important}
+.brand-logo{display:block!important;width:184px!important;height:104px!important;max-height:104px!important;object-fit:contain!important;object-position:left center!important;background:#fff!important;border-radius:8px!important}
+.footer .brand-logo{width:200px!important;height:112px!important;max-height:112px!important}
+@media(max-width:760px){.navin{height:84px!important;min-height:84px!important}.brand-logo{width:148px!important;height:84px!important;max-height:84px!important}.footer .brand-logo{width:170px!important;height:96px!important;max-height:96px!important}}
+</style>
 </body></html>
 <style>
 /* Market Trader: requested two-colour light teal theme */
