@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marketbtc95-art.github.io/https-github.com-username-repository/sitemap.xml
