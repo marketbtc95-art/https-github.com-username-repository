@@ -158,6 +158,14 @@ input,textarea,select{background:#fff!important;border:1px solid #C9DAD8!importa
 </main>
 <footer class="foot"><div class="wrap">© <span id="year"></span> Market Trader · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<style id="mt-logo-display-fix">
+/* Logo visibility and navbar fit correction */
+.nav{background:#F7FAF9!important;border-bottom:1px solid #DCE7E4!important}
+.navin{height:104px!important;min-height:104px!important}
+.brand-logo{display:block!important;width:184px!important;height:104px!important;max-height:104px!important;object-fit:contain!important;object-position:left center!important;background:#fff!important;border-radius:8px!important}
+.footer .brand-logo{width:200px!important;height:112px!important;max-height:112px!important}
+@media(max-width:760px){.navin{height:84px!important;min-height:84px!important}.brand-logo{width:148px!important;height:84px!important;max-height:84px!important}.footer .brand-logo{width:170px!important;height:96px!important;max-height:96px!important}}
+</style>
 </body></html>
 <style>
 /* Market Trader: requested two-colour light teal theme */
