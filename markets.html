@@ -141,6 +141,85 @@ a[href*="instagram.com"] .mt-inline-social-icon{color:#E1306C!important}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="market-trader-luxe-palette">
+/* Market Trader — unified luxe fintech palette */
+:root{
+ --mt-bg:#070F1F;--mt-bg-2:#0C1830;--mt-panel:#101F38;--mt-panel-2:#172B49;
+ --mt-teal:#21B8C6;--mt-mint:#B8F1EC;--mt-white:#F4F7FF;--mt-muted:#A8B7CC;
+ --mt-line:rgba(132,166,205,.20);--mt-gold:#E4BD75;--mt-violet:#8C83FF;
+ --mt-shadow:0 20px 55px rgba(0,0,0,.32);
+}
+html{background:#070F1F!important}
+body{
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(33,184,198,.15),transparent 30%),
+ radial-gradient(ellipse at 92% 12%,rgba(140,131,255,.13),transparent 28%),
+ linear-gradient(180deg,#0C1830 0%,#070F1F 58%,#060B16 100%)!important;
+ color:#F4F7FF!important;
+}
+body p,body li,.lead,.muted,.section-head p,.note p{color:#A8B7CC!important}
+h1,h2,h3,h4,.section h2,.section h3,main h1,main h2,main h3{color:#F4F7FF!important}
+a{color:#68DCE1}
+a:hover{color:#C1F5F2}
+.top,.nav,header,.site-header,.navbar{
+ background:rgba(7,15,31,.91)!important;color:#F4F7FF!important;
+ border-bottom:1px solid rgba(132,166,205,.2)!important;
+ box-shadow:0 10px 32px rgba(0,0,0,.22)!important;
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+}
+.nav a,.links a,.navlinks a,header a,.site-header a,.navbar a{color:#E8F0FF!important}
+.nav a:hover,.links a:hover,.navlinks a:hover,header a:hover{color:#68DCE1!important}
+.hero{background:linear-gradient(118deg,rgba(33,184,198,.15),rgba(23,43,73,.24) 52%,rgba(140,131,255,.12))!important}
+.eyebrow{color:#68DCE1!important;letter-spacing:.17em;text-transform:uppercase}
+.hero h1 span,.hero h1 strong{color:#68DCE1!important}
+.section,.section[style*="background"],main section{background:transparent!important}
+.trust-strip,.trust-grid{background:rgba(16,31,56,.78)!important;border:1px solid var(--mt-line)!important}
+.card,.panel,.note,.hero-card,.callout,.faq-item,.home-chart-card,.video-hero-copy,.video-hero-player-frame{
+ background:linear-gradient(145deg,rgba(23,43,73,.97),rgba(16,31,56,.98))!important;
+ color:#F4F7FF!important;border:1px solid var(--mt-line)!important;
+ border-radius:20px!important;box-shadow:var(--mt-shadow)!important;
+}
+.card{border-top:1px solid rgba(33,184,198,.48)!important;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(104,220,225,.72)!important;box-shadow:0 24px 58px rgba(0,0,0,.38)!important}
+.card h1,.card h2,.card h3,.card h4,.panel h1,.panel h2,.panel h3,.hero-card h1,.hero-card h2,.hero-card h3,.callout h2,.callout h3{color:#F4F7FF!important}
+.card p,.card li,.panel p,.panel li,.hero-card p,.callout p,.note p{color:#B8C7DA!important}
+.card .icon,.tag,.status{background:rgba(33,184,198,.14)!important;color:#83E6E5!important;border:1px solid rgba(104,220,225,.26)!important}
+.btn,.cta,button.btn,.nav-cta{
+ background:linear-gradient(125deg,#159EAD,#27C8CE)!important;color:#061321!important;
+ border:1px solid rgba(184,241,236,.45)!important;border-radius:12px!important;
+ box-shadow:0 10px 28px rgba(33,184,198,.22)!important;
+}
+.btn:hover,.cta:hover,button.btn:hover,.nav-cta:hover{background:linear-gradient(125deg,#27C8CE,#72E2DF)!important;color:#061321!important;filter:brightness(1.04)}
+.btn.alt{background:rgba(255,255,255,.045)!important;color:#B8F1EC!important;border:1px solid rgba(184,241,236,.28)!important;box-shadow:none!important}
+.callout{border-color:rgba(228,189,117,.35)!important}
+input,textarea,select{background:#0A172C!important;color:#F4F7FF!important;border:1px solid #38506F!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#8498B2!important}
+.footer,footer,.foot{background:#050B16!important;color:#DCE7F7!important;border-top:1px solid rgba(33,184,198,.28)!important}
+.footer p,.footer .disclaimer,footer p,.foot p,.disclaimer{color:#91A3BC!important}
+.footer a,footer a,.foot a,.footlinks a{color:#83E6E5!important}
+.menu,.links.open,.navlinks.open{background:#101F38!important;color:#EAF2FA!important;border:1px solid var(--mt-line)!important}
+hr{border:0;border-top:1px solid var(--mt-line)}
+::selection{background:#21B8C6;color:#061321}
+:focus-visible{outline:3px solid #E4BD75!important;outline-offset:3px}
+.chart,.chart-frame,.tradingview-widget-container{border-radius:14px;overflow:hidden}
+.home-chart-frame{background:#070F1F!important;border:1px solid var(--mt-line)!important;border-radius:16px!important;overflow:hidden}
+.mt-social-icons a,.social a{border:1px solid rgba(255,255,255,.14)!important;background:#101F38!important}
+/* Preserve official social-platform icon colours and embedded chart palettes. */
+a[href*="threads.net"] .mt-inline-social-icon{color:#111!important;background:#fff;border-radius:50%;padding:2px}
+a[href*="youtube.com"] .mt-inline-social-icon,a[href*="youtu.be"] .mt-inline-social-icon{color:#FF0033!important}
+a[href*="facebook.com"] .mt-inline-social-icon{color:#1877F2!important}
+a[href*="instagram.com"] .mt-inline-social-icon{color:#E1306C!important}
+img,iframe,video{max-width:100%}
+@media(max-width:800px){
+ .wrap{width:min(100% - 32px,1180px)}
+ .hero{padding-top:48px!important;padding-bottom:42px!important}
+ .section{padding-top:48px!important;padding-bottom:48px!important}
+ .card,.panel,.note,.hero-card{border-radius:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head><body>
 <header><div class="wrap head"><a href="index.html"><img class="logo" src="assets/market-trader-premium.svg" alt="Market Trader — Learn. Analyse. Grow."></a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="learn.html">Learning Guide</a><a href="videos.html">Video Library</a></nav></div></header>
 <main class="wrap">
