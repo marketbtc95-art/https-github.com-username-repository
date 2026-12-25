@@ -1,0 +1,39 @@
+name: Market Trader Hindi TTS Video Factory
+on:
+  push:
+    paths:
+      - "content/video-production/dec-29-31.json"
+      - "scripts/render_dec_29_31.py"
+      - ".github/workflows/market-trader-tts-factory.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free Python dependencies
+        run: python -m pip install --upgrade pip pillow edge-tts
+      - name: Generate Hindi voiceovers and render six videos
+        run: python scripts/render_dec_29_31.py
+      - name: Verify MP4 and MP3 outputs
+        run: |
+          set -e
+          test "$(find output -maxdepth 1 -name '*.mp4' | wc -l)" -eq 6
+          test "$(find output -maxdepth 1 -name '*voiceover.mp3' | wc -l)" -eq 6
+          for f in output/*.mp4; do ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Market-Trader-Dec-29-31-Hindi-Video-Pack
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
