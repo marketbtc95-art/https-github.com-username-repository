@@ -809,5 +809,30 @@ body::after{
 }
 @media print{body::after{display:none}}
 </style>
+<style id="market-trader-multicolour-typography">
+/* Multicolour editorial typography — removes green from website lettering. */
+body{color:#465267!important}
+body :is(p,li,small,label,figcaption,dd,dt){color:#465267!important}
+body :is(h1){color:#704C9B!important}
+body :is(h2){color:#3975A8!important}
+body :is(h3){color:#C16B83!important}
+body :is(h4,h5,h6){color:#B47A35!important}
+body :is(.brand,.logo-text,.site-title){color:#704C9B!important}
+body :is(strong,b,.bold){color:#B65C78!important}
+body :is(em,i){color:#7959A6!important}
+body :is(u,.text-underline,.underline){text-decoration-color:#D69A45!important}
+body a:not(.btn):not(.cta){color:#4777B8!important}
+body a:not(.btn):not(.cta):hover{color:#B65C78!important;text-decoration-color:#D69A45!important}
+body :is(.eyebrow,.section-label,.tag,.status,.badge){color:#B65C78!important}
+body blockquote{color:#79536E!important}
+body mark{color:#815A9D!important}
+body :is(.btn,.cta,button){color:#FFFFFF!important}
+body::after{
+ background:linear-gradient(105deg,rgba(105,77,159,.075),rgba(202,103,137,.075),rgba(207,151,67,.075),rgba(67,119,180,.075));
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent!important;
+}
+</style>
 </body>
 </html>
