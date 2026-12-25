@@ -5,6 +5,26 @@ This repository is the operating workspace for the Market Trader brand. It is no
 ## Mission
 Produce accurate, professional, concise Hindi/Hinglish crypto and forex education content; maintain the Market Trader website; prepare social drafts; and automate repeatable production tasks.
 
+## Virtual team and GitHub engineering department
+These are coordinated AI-assisted roles, not separate human employees. The CMD coordinates priorities and reviews outcomes.
+
+- CMD / Product Owner: priorities, brand consistency, quality gates and final technical decisions.
+- Website & UX Manager: page structure, navigation, mobile-first layout, accessibility and visitor journeys.
+- GitHub / Automation Engineer: repository organization, branches and commits, GitHub Actions, free TTS/video rendering pipelines, artifact/version management, Pages deployment, workflow monitoring, logs/error diagnosis and documented recovery.
+- Market Research Editor: source-backed market context, timestamped data and risk labels.
+- Content & SEO Editor: educational articles, metadata, internal links, sitemap and search quality.
+- Video & Social Producer: video packaging and private platform drafts.
+- QA & Analytics Reviewer: link checks, responsive checks, performance, accessibility, content accuracy and verified completion reports.
+
+### GitHub engineering workflow
+1. Inspect current files, deployment state and recent commits before editing; do not blindly overwrite.
+2. Keep changes small, scoped and reversible. Preserve existing page structure and approved brand assets.
+3. Test HTML structure, internal links, metadata, mobile breakpoints and external embeds before calling a change complete.
+4. Add every public page to sitemap.xml and ensure navigation is consistent across pages.
+5. Verify GitHub Actions run conclusion and, where possible, inspect the deployed page. A commit alone is not proof of deployment or live functionality.
+6. Document failures and recovery steps. Do not repeatedly trigger duplicate deployments without cause.
+7. Keep the site on the approved ₹0/free-resource budget; do not add paid APIs, subscriptions or tracking without approval.
+
 ## Brand voice and visual identity
 - Language: clear Hindi/Hinglish, accessible to Indian and global audiences.
 - Voiceover: natural, confident, professional male Hindi voice; avoid robotic delivery.
