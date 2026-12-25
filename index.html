@@ -152,11 +152,62 @@ input,textarea,select{background:#fff!important;border:1px solid #C9DAD8!importa
 .footer,.foot{background:#123B3A!important;border-top-color:#C59A4A!important}
 .footer a,.foot a{color:#DCEFEA!important}
 @media(max-width:760px){.brand-logo{width:118px;max-height:66px;object-fit:contain}}
-</style></head>
+</style>
+<style>
+/* Market Trader: requested two-colour light teal theme */
+:root{color-scheme:light;--bg:#D5EFEB;--panel:#FFFFFF;--panel2:#D5EFEB;--gold:#0F766E;--gold2:#0F766E;--text:#123B3A;--muted:#527471;--line:rgba(15,118,110,.18)}
+body{background:#D5EFEB!important;color:#123B3A!important}
+.nav{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 4px 20px rgba(15,118,110,.06)}
+a,.links a{color:#0F766E!important}.links{color:#527471!important}.links a:hover,a:hover{color:#123B3A!important}
+.hero-card,.card{background:linear-gradient(150deg,#FFFFFF,#D5EFEB)!important;border-color:var(--line)!important;box-shadow:0 10px 30px rgba(15,118,110,.07)}
+.callout{background:#D5EFEB!important;border-color:rgba(15,118,110,.24)!important}
+.btn{background:#0F766E!important;color:#FFFFFF!important;border-color:#0F766E!important;box-shadow:0 5px 14px rgba(15,118,110,.18)}
+.btn.alt{background:#FFFFFF!important;color:#0F766E!important;border-color:#0F766E!important;box-shadow:none}
+.tag,.play{background:#D5EFEB!important;color:#0F766E!important;border-color:rgba(15,118,110,.24)!important}
+.section[style*="background"]{background:#D5EFEB!important}
+.footer{background:#D5EFEB!important;border-color:var(--line)!important;color:#527471!important}
+.disclaimer{color:#527471!important}
+@media(max-width:800px){.links.open{background:#FFFFFF!important}}
+</style>
+
+<style>
+/* Site-wide typography: Times New Roman */
+html,body,button,input,select,textarea{font-family:"Times New Roman",Times,serif!important}
+h1,h2,h3,h4,h5,h6,p,a,span,li,small,strong,em,label,nav,footer,section,article,div{font-family:"Times New Roman",Times,serif}
+</style>
+
+<style>
+/* Market Trader polished multi-accent palette — coordinated, not rainbow */
+:root{--page:#F4FAF9;--mint:#D5EFEB;--teal:#0F766E;--deep:#123B3A;--ink:#243746;--muted:#657B83;--white:#FFFFFF;--blue:#3977B8;--blue-soft:#EAF2FB;--violet:#7561A8;--violet-soft:#F1EDFA;--amber:#B7791F;--amber-soft:#FFF5DF;--coral:#C76A5B;--coral-soft:#FCEFEB;--green:#39836B;--green-soft:#EAF5EF;--line:#DCE9E7}
+html,body{background:var(--page)!important;color:var(--ink)!important}
+body{font-family:"Times New Roman",Times,serif!important}
+.nav{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 5px 22px rgba(18,59,58,.07)!important}
+.nav a,.links a,a{color:var(--teal)!important}.links{color:var(--muted)!important}.links a:hover,a:hover{color:var(--coral)!important}
+.hero{background:linear-gradient(125deg,#D5EFEB 0%,#EAF4FB 58%,#F1EDFA 100%)!important}
+.hero-card{background:linear-gradient(145deg,#FFFFFF,#EAF7F4)!important;border:1px solid #CDE5DF!important;box-shadow:0 14px 34px rgba(15,118,110,.10)!important}
+.section{background:transparent!important}.section-head{color:var(--deep)!important}
+.card{background:#FFFFFF!important;border:1px solid var(--line)!important;border-top:4px solid var(--teal)!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(30,65,70,.065)!important;color:var(--ink)!important}
+.grid .card:nth-child(4n+2){border-top-color:var(--blue)!important}.grid .card:nth-child(4n+3){border-top-color:var(--violet)!important}.grid .card:nth-child(4n+4){border-top-color:var(--amber)!important}
+.video{background:var(--violet-soft)!important;border-color:#DED5F0!important}
+.play{background:var(--violet)!important;color:#FFFFFF!important;border-color:var(--violet)!important}
+.callout{background:var(--amber-soft)!important;border:1px solid #F0DDAF!important;color:#765016!important;border-radius:14px!important}
+.tag{background:var(--blue-soft)!important;color:var(--blue)!important;border:1px solid #D4E3F5!important;border-radius:999px!important}
+.btn{background:var(--teal)!important;color:#FFFFFF!important;border:1px solid var(--teal)!important;box-shadow:0 5px 14px rgba(15,118,110,.18)!important}
+.btn:hover{background:var(--deep)!important;color:#FFFFFF!important}
+.btn.alt{background:#FFFFFF!important;color:var(--blue)!important;border:1px solid #C9DDF2!important;box-shadow:none!important}
+.footlinks a{color:#D5EFEB!important}.footer{background:#123B3A!important;color:#E6F2F0!important;border-top:4px solid var(--teal)!important}
+.footer a{color:#B8E3DA!important}.disclaimer{color:#657B83!important}
+input,textarea,select{background:#FFFFFF!important;border:1px solid #C9DAD8!important;color:var(--deep)!important}
+::selection{background:#D5EFEB;color:#123B3A}
+@media(max-width:800px){.links.open{background:#FFFFFF!important;box-shadow:0 10px 24px rgba(18,59,58,.09)!important}}
+/* Keep the requested typography consistently across every component. */
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,span,li,small,strong,em,label,nav,footer,section,article,div{font-family:"Times New Roman",Times,serif!important}
+</style>
+</head>
 <body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img class="brand-logo" src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn. Analyse. Grow." width="640" height="180"></a><nav class="links" id="navlinks"><a href="#learn">Learn</a><a href="learn.html">Learning Guide</a><a href="videos.html">Video Library</a><a href="markets.html">Market Charts</a><a href="#videos">Videos</a><a href="#academy">Academy</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button></div></header>
 <main id="home">
-<section class="wrap hero"><div><div class="eyebrow">Crypto · Forex · Trading Education</div><h1>Understand Markets.<br><span>Trade With Knowledge.</span></h1><p class="lead">Build your market knowledge with practical educational content on cryptocurrency, forex, candlestick charts and technical analysis.</p><div class="actions"><a class="btn" href="#videos">Watch YouTube Videos</a><a class="btn alt" href="#academy">Explore Trading Academy</a></div><p class="muted">Learn at your pace. Make informed decisions. Manage risk.</p></div><div class="hero-card" id="read-chart"><span class="tag">LIVE MARKET CHART · BTC / USDT</span><h3>Read the chart.<br>Understand the context.</h3><div style="height:205px;width:100%;overflow:hidden;border:1px solid #DCE9E7;border-radius:12px;background:#fff;margin-top:14px"><iframe title="Live Bitcoin USDT market chart" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F7FAF9&theme=light&style=1&timezone=Etc%2FUTC&withdateranges=0&hide_top_toolbar=1&hide_legend=1&hideideas=1&locale=en" style="width:100%;height:100%;border:0" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><p class="muted" style="font-size:.88rem;margin:10px 0 0">Live BTC/USDT price chart · Educational view</p></div></section>
+<section class="wrap hero"><div><div class="eyebrow">Crypto · Forex · Trading Education</div><h1>Understand Markets.<br><span>Trade With Knowledge.</span></h1><p class="lead">Build your market knowledge with practical educational content on cryptocurrency, forex, candlestick charts and technical analysis.</p><div class="actions"><a class="btn" href="#videos">Watch YouTube Videos</a><a class="btn alt" href="#academy">Explore Trading Academy</a></div><p class="muted">Learn at your pace. Make informed decisions. Manage risk.</p></div><div class="hero-card" id="read-chart"><span class="tag">LIVE MARKET CHART · BTC / USDT</span><h3>Read the chart.<br>Understand the context.</h3><div style="height:205px;width:100%;overflow:hidden;border:1px solid #DCE9E7;border-radius:12px;background:#fff;margin-top:14px"><iframe title="Live Bitcoin USDT market chart" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F7FAF9&theme=light&style=1&timezone=Etc%2FUTC&withdateranges=0&hide_top_toolbar=1&hide_legend=1&hideideas=1&locale=en" style="width:100%;height:100%;border:0" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><p class="muted" style="font-size:.88rem;margin:10px 0 0">Live BTC/USDT price chart · Educational view</p><a href="markets.html" style="display:inline-flex;margin-top:10px;font-weight:700;color:#0F766E">Explore Indian &amp; Global market charts →</a></div></section>
 <section class="section" id="learn"><div class="wrap"><div class="section-head"><div class="eyebrow">Explore the markets</div><h2>Learn the concepts behind the charts.</h2><p>Start with the fundamentals, then build your understanding step by step. Content is educational and designed for learners at different experience levels.</p></div><div class="grid"><article class="card"><div class="icon">₿</div><h3>Crypto Market</h3><p>Understand blockchain basics, crypto market structure, Bitcoin concepts and the factors that can influence digital assets.</p></article><article class="card"><div class="icon">↗</div><h3>Forex Market</h3><p>Learn currency pairs, pips, sessions, spreads, leverage and the foundations of forex market analysis.</p></article><article class="card"><div class="icon">▥</div><h3>Candlestick & Charts</h3><p>Study candle anatomy, chart patterns, support and resistance, trend structure and technical-analysis basics.</p></article></div></div></section>
 <section class="section" id="videos" style="background:rgba(255,255,255,.018)"><div class="wrap"><div class="section-head"><div class="eyebrow">Watch & learn</div><h2>Latest videos</h2><p><a href="videos.html" style="color:var(--gold);font-weight:800">Browse the prepared Video Library →</a></p><p>Watch the latest uploads directly on the official Market Trader YouTube channel. The links below open the live video and Shorts feeds.</p></div><div class="grid">
 <article class="card video"><div class="play">▶</div><div><span class="tag">OFFICIAL CHANNEL</span><h3>Latest YouTube Videos</h3><p>Watch the newest Market Trader lessons and market explainers.</p><a href="https://www.youtube.com/@cryptomarket-x3s/videos" target="_blank" rel="noopener">Watch videos →</a></div></article>
@@ -213,54 +264,4 @@ h1,h2,h3{color:var(--mt-deep)}
 :focus-visible{outline:3px solid #C59A4A!important;outline-offset:3px}
 @media(max-width:760px){.brand-logo{width:clamp(175px,53vw,220px)!important;max-height:62px!important}.navin,.nav{min-height:70px!important}.links,.navlinks{background:#fff!important}.footer .brand-logo,footer .brand-logo{width:210px!important}}
 </style><script src="assets/festival-wishes.js?v=20261225" defer></script>
-</body></html>
-<style>
-/* Market Trader: requested two-colour light teal theme */
-:root{color-scheme:light;--bg:#D5EFEB;--panel:#FFFFFF;--panel2:#D5EFEB;--gold:#0F766E;--gold2:#0F766E;--text:#123B3A;--muted:#527471;--line:rgba(15,118,110,.18)}
-body{background:#D5EFEB!important;color:#123B3A!important}
-.nav{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 4px 20px rgba(15,118,110,.06)}
-a,.links a{color:#0F766E!important}.links{color:#527471!important}.links a:hover,a:hover{color:#123B3A!important}
-.hero-card,.card{background:linear-gradient(150deg,#FFFFFF,#D5EFEB)!important;border-color:var(--line)!important;box-shadow:0 10px 30px rgba(15,118,110,.07)}
-.callout{background:#D5EFEB!important;border-color:rgba(15,118,110,.24)!important}
-.btn{background:#0F766E!important;color:#FFFFFF!important;border-color:#0F766E!important;box-shadow:0 5px 14px rgba(15,118,110,.18)}
-.btn.alt{background:#FFFFFF!important;color:#0F766E!important;border-color:#0F766E!important;box-shadow:none}
-.tag,.play{background:#D5EFEB!important;color:#0F766E!important;border-color:rgba(15,118,110,.24)!important}
-.section[style*="background"]{background:#D5EFEB!important}
-.footer{background:#D5EFEB!important;border-color:var(--line)!important;color:#527471!important}
-.disclaimer{color:#527471!important}
-@media(max-width:800px){.links.open{background:#FFFFFF!important}}
-</style>
-
-<style>
-/* Site-wide typography: Times New Roman */
-html,body,button,input,select,textarea{font-family:"Times New Roman",Times,serif!important}
-h1,h2,h3,h4,h5,h6,p,a,span,li,small,strong,em,label,nav,footer,section,article,div{font-family:"Times New Roman",Times,serif}
-</style>
-
-<style>
-/* Market Trader polished multi-accent palette — coordinated, not rainbow */
-:root{--page:#F4FAF9;--mint:#D5EFEB;--teal:#0F766E;--deep:#123B3A;--ink:#243746;--muted:#657B83;--white:#FFFFFF;--blue:#3977B8;--blue-soft:#EAF2FB;--violet:#7561A8;--violet-soft:#F1EDFA;--amber:#B7791F;--amber-soft:#FFF5DF;--coral:#C76A5B;--coral-soft:#FCEFEB;--green:#39836B;--green-soft:#EAF5EF;--line:#DCE9E7}
-html,body{background:var(--page)!important;color:var(--ink)!important}
-body{font-family:"Times New Roman",Times,serif!important}
-.nav{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 5px 22px rgba(18,59,58,.07)!important}
-.nav a,.links a,a{color:var(--teal)!important}.links{color:var(--muted)!important}.links a:hover,a:hover{color:var(--coral)!important}
-.hero{background:linear-gradient(125deg,#D5EFEB 0%,#EAF4FB 58%,#F1EDFA 100%)!important}
-.hero-card{background:linear-gradient(145deg,#FFFFFF,#EAF7F4)!important;border:1px solid #CDE5DF!important;box-shadow:0 14px 34px rgba(15,118,110,.10)!important}
-.section{background:transparent!important}.section-head{color:var(--deep)!important}
-.card{background:#FFFFFF!important;border:1px solid var(--line)!important;border-top:4px solid var(--teal)!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(30,65,70,.065)!important;color:var(--ink)!important}
-.grid .card:nth-child(4n+2){border-top-color:var(--blue)!important}.grid .card:nth-child(4n+3){border-top-color:var(--violet)!important}.grid .card:nth-child(4n+4){border-top-color:var(--amber)!important}
-.video{background:var(--violet-soft)!important;border-color:#DED5F0!important}
-.play{background:var(--violet)!important;color:#FFFFFF!important;border-color:var(--violet)!important}
-.callout{background:var(--amber-soft)!important;border:1px solid #F0DDAF!important;color:#765016!important;border-radius:14px!important}
-.tag{background:var(--blue-soft)!important;color:var(--blue)!important;border:1px solid #D4E3F5!important;border-radius:999px!important}
-.btn{background:var(--teal)!important;color:#FFFFFF!important;border:1px solid var(--teal)!important;box-shadow:0 5px 14px rgba(15,118,110,.18)!important}
-.btn:hover{background:var(--deep)!important;color:#FFFFFF!important}
-.btn.alt{background:#FFFFFF!important;color:var(--blue)!important;border:1px solid #C9DDF2!important;box-shadow:none!important}
-.footlinks a{color:#D5EFEB!important}.footer{background:#123B3A!important;color:#E6F2F0!important;border-top:4px solid var(--teal)!important}
-.footer a{color:#B8E3DA!important}.disclaimer{color:#657B83!important}
-input,textarea,select{background:#FFFFFF!important;border:1px solid #C9DAD8!important;color:var(--deep)!important}
-::selection{background:#D5EFEB;color:#123B3A}
-@media(max-width:800px){.links.open{background:#FFFFFF!important;box-shadow:0 10px 24px rgba(18,59,58,.09)!important}}
-/* Keep the requested typography consistently across every component. */
-html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,span,li,small,strong,em,label,nav,footer,section,article,div{font-family:"Times New Roman",Times,serif!important}
-</style>
+</body>
