@@ -1,0 +1,59 @@
+name: Facebook Profile Draft Check
+
+on:
+  push:
+    paths:
+      - "social/facebook-profile/drafts/**"
+      - ".github/workflows/facebook-profile-draft-check.yml"
+  pull_request:
+    paths:
+      - "social/facebook-profile/drafts/**"
+      - ".github/workflows/facebook-profile-draft-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate draft files and reject likely secrets
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          root = Path("social/facebook-profile/drafts")
+          files = [p for p in root.glob("*.md") if p.name != "README.md"]
+          if not files:
+              print("No post drafts found; template is ready.")
+              sys.exit(0)
+
+          secret_patterns = [
+              re.compile(r"(?i)(access[_ -]?token|client[_ -]?secret|password|session[_ -]?cookie|otp)\s*[:=]\s*\S+"),
+              re.compile(r"EA[A-Za-z0-9]{30,}"),
+          ]
+          required = ["- Status:", "- Intended date/time (IST):", "- Post type:", "- Caption:", "- CTA:", "- Link check:"]
+          errors = []
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              missing = [field for field in required if field not in text]
+              if missing:
+                  errors.append(f"{path}: missing fields: {', '.join(missing)}")
+              for pattern in secret_patterns:
+                  if pattern.search(text):
+                      errors.append(f"{path}: possible credential/secret detected; remove it.")
+                      break
+              if "- Status: APPROVED" in text:
+                  print(f"{path}: marked APPROVED. This is a review label only; it does not authorize or trigger publishing.")
+              else:
+                  print(f"{path}: draft structure checked.")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Draft checks passed. No publishing action was performed.")
+          PY
