@@ -97,7 +97,15 @@ input,textarea,select{background:#fff!important;border:1px solid #C9DAD8!importa
 .footer,.foot{background:#123B3A!important;border-top-color:#C59A4A!important}
 .footer a,.foot a{color:#DCEFEA!important}
 @media(max-width:760px){.brand-logo{width:118px;max-height:66px;object-fit:contain}}
-</style></head>
+</style><style id="mt-social-icon-animation">
+.mt-social-icons a{transition:transform .28s ease,box-shadow .28s ease,filter .28s ease;animation:mt-social-float 3.6s ease-in-out infinite;box-shadow:0 3px 10px rgba(15,118,110,.08)}
+.mt-social-icons a:nth-child(2){animation-delay:.25s}.mt-social-icons a:nth-child(3){animation-delay:.5s}.mt-social-icons a:nth-child(4){animation-delay:.75s}
+.mt-social-icons a:hover,.mt-social-icons a:focus-visible{transform:translateY(-5px) scale(1.12);box-shadow:0 9px 20px rgba(15,118,110,.2);filter:saturate(1.2);outline:2px solid #0f766e;outline-offset:3px}
+.mt-social-icons a:active{transform:scale(.96)}
+@keyframes mt-social-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.mt-social-icons a{animation:none;transition:none}}
+</style>
+</head>
 <body><header class="top"><div class="wrap"><a class="brand" href="index.html"><img class="brand-logo" src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn. Analyse. Grow." width="640" height="180"></a><nav class="navlinks"><a href="index.html">Home</a><a href="learn.html">Learning Guide</a><a href="videos.html">Video Library</a><a href="disclaimer.html">Disclaimer</a></nav></div></header>
 <main class="wrap"><div class="eyebrow">Market Trader · Website information</div><h1>Privacy Policy</h1><p>This policy explains, in general terms, how privacy works when you visit the Market Trader website.</p>
 <section class="panel"><h2>Information you provide</h2><p>This website does not currently provide visitor accounts, payment checkout or a newsletter sign-up form. If you contact Market Trader through a social media platform, the information you share is handled under that platform’s own privacy policy.</p></section>
