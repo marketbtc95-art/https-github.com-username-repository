@@ -215,6 +215,14 @@ html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,span,li,small,stron
 .home-chart-note{font-size:.86rem;margin-top:14px}
 @media(max-width:760px){.home-chart-grid{grid-template-columns:1fr}.home-chart-frame{height:350px}.home-chart-head{flex-wrap:wrap}}
 </style>
+<style id="mt-social-icon-animation">
+.mt-social-icons a{transition:transform .28s ease,box-shadow .28s ease,filter .28s ease;animation:mt-social-float 3.6s ease-in-out infinite;box-shadow:0 3px 10px rgba(15,118,110,.08)}
+.mt-social-icons a:nth-child(2){animation-delay:.25s}.mt-social-icons a:nth-child(3){animation-delay:.5s}.mt-social-icons a:nth-child(4){animation-delay:.75s}
+.mt-social-icons a:hover,.mt-social-icons a:focus-visible{transform:translateY(-5px) scale(1.12);box-shadow:0 9px 20px rgba(15,118,110,.2);filter:saturate(1.2);outline:2px solid #0f766e;outline-offset:3px}
+.mt-social-icons a:active{transform:scale(.96)}
+@keyframes mt-social-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.mt-social-icons a{animation:none;transition:none}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img class="brand-logo" src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn. Analyse. Grow." width="640" height="180"></a><nav class="links" id="navlinks"><a href="#learn">Learn</a><a href="learn.html">Learning Guide</a><a href="videos.html">Video Library</a><a href="#videos">Videos</a><a href="#academy">Academy</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button></div></header>
