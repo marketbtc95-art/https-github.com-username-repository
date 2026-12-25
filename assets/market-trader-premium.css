@@ -122,3 +122,67 @@ body iframe{position:relative;z-index:1;max-width:100%}
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 @media print{body::before{display:none!important}}
+
+
+/* COMPACT PAGE ARCHITECTURE — use screen space efficiently without removing content */
+body{line-height:1.48}
+body :is(.wrap){width:min(1240px,calc(100% - 40px))}
+body :is(.hero){padding:clamp(34px,4vw,54px) 0 30px;gap:clamp(22px,3vw,38px)}
+body :is(.hero h1){font-size:clamp(2.1rem,4.2vw,3.65rem);line-height:1.06;margin:10px 0 14px}
+body :is(.lead){font-size:1rem;line-height:1.5}
+body :is(.section){padding:34px 0}
+body :is(.section-head){margin-bottom:18px;max-width:820px}
+body :is(.section h2){font-size:clamp(1.55rem,2.8vw,2.35rem);margin:6px 0 8px}
+body :is(.grid){gap:16px}
+body :is(.card,.panel,.hero-card){border-radius:16px}
+body :is(.card){padding:16px}
+body :is(.actions){margin-top:18px;gap:10px}
+body :is(.btn,.cta){padding:10px 17px!important}
+body :is(.trust-strip){padding:14px 18px}
+body :is(.trust-grid){gap:12px}
+body :is(.about){gap:16px}
+body :is(.faq-section){padding:34px 0}
+body :is(.final-cta){padding:24px}
+body :is(.footer,.foot){padding:22px 0}
+body :is(.navin,.nav){min-height:64px;height:auto}
+body :is(.home-chart-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body :is(.home-chart-frame){height:350px;min-height:300px}
+body :is(.home-chart-frame iframe){width:100%;height:100%;min-height:300px}
+body :is(.chart){height:390px;min-height:340px}
+body :is(.chart-frame){height:100%;min-height:340px}
+body :is(.video-hero-with-shorts){gap:20px}
+body :is(.video-hero-player-frame){max-height:430px}
+body :is(.art .thumb){aspect-ratio:16/9}
+body :is(.grid){grid-template-columns:repeat(3,minmax(0,1fr))}
+body :is(.wrap>main,main.wrap){max-width:1240px}
+
+/* Learning and policy pages: readable two-column editorial layout */
+body:has(main.wrap) main.wrap{column-count:2;column-gap:34px;column-rule:1px solid var(--mt-line);padding-top:28px;padding-bottom:28px}
+body:has(main.wrap) main.wrap>.eyebrow,
+body:has(main.wrap) main.wrap>h1,
+body:has(main.wrap) main.wrap>.panel{column-span:all}
+body:has(main.wrap) main.wrap>h1{margin:8px 0 12px;font-size:clamp(2rem,3.5vw,3rem)}
+body:has(main.wrap) main.wrap>h2,
+body:has(main.wrap) main.wrap>p,
+body:has(main.wrap) main.wrap>ol,
+body:has(main.wrap) main.wrap>ul{break-inside:avoid;page-break-inside:avoid}
+body:has(main.wrap) main.wrap>h2{margin:18px 0 6px;font-size:1.35rem}
+body:has(main.wrap) main.wrap>p{margin:7px 0 13px}
+@media(max-width:900px){
+ body :is(.grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(main.wrap) main.wrap{column-count:1;column-rule:0}
+ body :is(.chart){height:340px;min-height:300px}
+ body :is(.chart-frame){min-height:300px}
+}
+@media(max-width:640px){
+ body :is(.wrap){width:calc(100% - 28px)}
+ body :is(.hero){padding:30px 0 22px}
+ body :is(.section){padding:26px 0}
+ body :is(.grid,.about,.home-chart-grid){grid-template-columns:1fr}
+ body :is(.home-chart-frame){height:320px;min-height:280px}
+ body :is(.chart){height:300px;min-height:270px}
+ body :is(.chart-frame){min-height:270px}
+ body :is(.navin,.nav){min-height:58px}
+ body :is(.card){padding:14px}
+ body :is(.section-head){margin-bottom:14px}
+}
