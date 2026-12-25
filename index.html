@@ -715,5 +715,46 @@ body :is(iframe,.tradingview-widget-container,.chart,.chart-frame,.home-chart-fr
 @media(prefers-color-scheme:dark){:root,html{color-scheme:light!important;background:#F5F9F8!important}body{background:#F5F9F8!important;color:#244B49!important}}
 @media(max-width:800px){body :is(.links.open,.navlinks.open,.menu){background:#FFFFFF!important;color:#244B49!important}body :is(.card,.panel,.note,.hero-card){border-radius:16px!important}}
 </style>
+
+<style id="market-trader-typography-system">
+/* Market Trader typography: editorial serif + crisp fintech UI + expressive emphasis. */
+:root{
+ --mt-font-editorial:Georgia,"Times New Roman",serif;
+ --mt-font-reading:"Times New Roman",Times,serif;
+ --mt-font-ui:Arial,"Helvetica Neue",sans-serif;
+ --mt-font-code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+body{font-family:var(--mt-font-reading)!important;font-size:17px;line-height:1.72;letter-spacing:.008em}
+h1,h2,h3,h4,h5,h6,.hero-title,.section-title,.brand-name{
+ font-family:var(--mt-font-editorial)!important;font-weight:700!important;
+ line-height:1.16;letter-spacing:-.025em;
+}
+h1{font-size:clamp(2.35rem,5vw,4.1rem);font-weight:700!important}
+h2{font-size:clamp(1.8rem,3.5vw,2.65rem);font-weight:700!important}
+h3{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:700!important}
+h4,h5,h6{font-weight:700!important}
+p,li{font-family:var(--mt-font-reading)!important}
+strong,b{font-weight:800!important;color:#155E59!important}
+em,i{font-style:italic!important;color:#397D75!important}
+u,ins,.text-underline,.underline{
+ text-decoration-line:underline!important;text-decoration-color:#D98BA6!important;
+ text-decoration-thickness:2px!important;text-underline-offset:4px!important;
+}
+del,s,strike{text-decoration-thickness:1.5px!important;color:#819693!important}
+small,.eyebrow,.tag,.status,.nav a,.links a,.navlinks a,button,.btn,.cta,label,.form-label,.caption,.meta{
+ font-family:var(--mt-font-ui)!important;letter-spacing:.015em;
+}
+.eyebrow,.tag,.status{font-weight:700!important;letter-spacing:.09em}
+button,.btn,.cta{font-weight:700!important}
+blockquote{
+ margin:1.4rem 0;padding:1rem 1.35rem;border-left:4px solid #D98BA6;
+ background:#FFF0F4;border-radius:0 12px 12px 0;
+ font-family:var(--mt-font-editorial)!important;font-style:italic;
+}
+code,pre,kbd,samp{font-family:var(--mt-font-code)!important}
+h1 strong,h2 strong,h3 strong{color:#147D78!important}
+h1 em,h2 em,h3 em{color:#B65E7D!important}
+@media(max-width:640px){body{font-size:16px;line-height:1.68}h1{line-height:1.12}}
+</style>
 </body>
 </html>
