@@ -235,3 +235,47 @@ body :is(.grid>.card:hover){transform:translateY(-3px);box-shadow:0 16px 34px rg
  body :is(.grid>.card)>h3{margin-inline:15px}
  body :is(.grid>.card)>p{margin-inline:15px}
 }
+
+
+/* SPACE-FIT PASS — keep sections and cards compact while retaining every item */
+body{line-height:1.42}
+body :is(.section,.faq-section){padding:22px 0!important}
+body :is(.section-head){margin-bottom:12px!important}
+body :is(.hero){padding:26px 0 18px!important;gap:18px!important}
+body :is(.hero h1){margin:6px 0 9px!important;font-size:clamp(1.8rem,3.4vw,2.8rem)!important}
+body :is(.lead){line-height:1.42!important}
+body :is(.grid){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+body :is(.grid>.card){border-radius:13px!important}
+body :is(.grid>.card>.body){gap:5px!important;padding:11px 12px 13px!important}
+body :is(.grid>.card>.body h2, .grid>.card>.body h3){font-size:1.05rem!important;line-height:1.18!important}
+body :is(.grid>.card>.body p, .grid>.card>p){font-size:.9rem!important;line-height:1.38!important}
+body :is(.grid>.card>.body>a){padding-top:4px!important;font-size:.9rem}
+body :is(.grid>.card>.art){aspect-ratio:16/9!important}
+body :is(.grid>.card>.icon){width:38px!important;height:38px!important;margin:12px 12px 2px!important;font-size:1.15rem!important}
+body :is(.grid>.card)>h3{font-size:1.05rem!important;margin:5px 12px 0!important}
+body :is(.grid>.card)>p{margin:5px 12px 13px!important}
+body :is(.home-chart-grid){gap:12px!important}
+body :is(.home-chart-frame){height:300px!important;min-height:260px!important}
+body :is(.chart){height:330px!important;min-height:290px!important}
+body :is(.chart-frame){min-height:280px!important}
+body :is(.panel){padding:12px!important}
+body :is(.section h2){font-size:clamp(1.35rem,2.2vw,1.9rem)!important}
+body :is(.actions){margin-top:12px!important;gap:8px!important}
+body :is(.trust-strip){padding:10px 14px!important}
+body :is(.footer,.foot){padding:16px 0!important}
+body :is(.navin,.nav){min-height:54px!important}
+@media(max-width:1000px){
+ body :is(.grid){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:720px){
+ body :is(.grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ body :is(.home-chart-grid){grid-template-columns:1fr!important}
+ body :is(.chart){height:300px!important;min-height:260px!important}
+ body :is(.home-chart-frame){height:280px!important;min-height:250px!important}
+ body :is(.section,.faq-section){padding:18px 0!important}
+}
+@media(max-width:420px){
+ body :is(.grid){grid-template-columns:1fr!important}
+ body :is(.grid>.card>.art){max-height:190px}
+ body :is(.wrap){width:calc(100% - 22px)!important}
+}
