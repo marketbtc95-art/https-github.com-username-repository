@@ -256,6 +256,23 @@ main.wrap>h2{margin-top:26px!important;margin-bottom:10px!important}
  .footer,.foot{padding:22px 0!important}
 }
 </style>
+<style id="mt-stay-connected-card-animation">
+#contact .grid>.card{position:relative;overflow:hidden;transform:translateY(0);animation:mt-contact-card-enter .7s cubic-bezier(.2,.75,.25,1) both;transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+#contact .grid>.card:nth-child(1){animation-delay:.08s}
+#contact .grid>.card:nth-child(2){animation-delay:.16s}
+#contact .grid>.card:nth-child(3){animation-delay:.24s}
+#contact .grid>.card:nth-child(4){animation-delay:.32s}
+#contact .grid>.card:nth-child(5){animation-delay:.40s}
+#contact .grid>.card::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#0F766E,#D5EFEB);opacity:0;transition:opacity .3s ease}
+#contact .grid>.card:hover,#contact .grid>.card:focus-within{transform:translateY(-7px);box-shadow:0 16px 34px rgba(15,55,53,.12);border-color:rgba(15,118,110,.34)}
+#contact .grid>.card:hover::after,#contact .grid>.card:focus-within::after{opacity:1}
+#contact .grid>.card h3{transition:color .25s ease}
+#contact .grid>.card:hover h3,#contact .grid>.card:focus-within h3{color:#0F766E}
+#contact .grid>.card a{display:inline-block;transition:transform .25s ease,color .25s ease}
+#contact .grid>.card a:hover{transform:translateX(4px);color:#0F766E}
+@keyframes mt-contact-card-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#contact .grid>.card,#contact .grid>.card::after,#contact .grid>.card h3,#contact .grid>.card a{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img class="brand-logo" src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn. Analyse. Grow." width="640" height="180"></a><nav class="links" id="navlinks"><a href="#learn">Learn</a><a href="learn.html">Learning Guide</a><a href="videos.html">Video Library</a><a href="#videos">Videos</a><a href="#academy">Academy</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button></div></header>
