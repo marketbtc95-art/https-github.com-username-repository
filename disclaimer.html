@@ -526,5 +526,33 @@ body :is(iframe,.tradingview-widget-container,.chart,.chart-frame,.home-chart-fr
 @media(prefers-color-scheme:dark){:root,html{color-scheme:light!important;background:#F5F9F8!important}body{background:#F5F9F8!important;color:#244B49!important}}
 @media(max-width:800px){body :is(.links.open,.navlinks.open,.menu){background:#FFFFFF!important;color:#244B49!important}body :is(.card,.panel,.note,.hero-card){border-radius:16px!important}}
 </style>
+
+<style id="market-trader-typography-refinement">
+/* Editorial typography system: refined serif display + crisp sans-serif reading. */
+html{font-synthesis:weight style}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif!important;font-size:16px;line-height:1.72;letter-spacing:.005em}
+body :is(h1,h2,h3,h4,h5,h6,.brand,.brand-name,.logo-text,.section-title){font-family:Georgia,"Times New Roman",serif!important;line-height:1.16;letter-spacing:-.025em;font-weight:700!important}
+body h1{font-size:clamp(2.35rem,5.1vw,4.25rem)!important;line-height:1.08!important}
+body h2{font-size:clamp(1.85rem,3.5vw,2.75rem)!important}
+body h3{font-size:clamp(1.25rem,2.2vw,1.65rem)!important}
+body h4{font-size:1.12rem!important}
+body :is(p,li,small,label,input,textarea,select,button,.btn,.cta){font-family:"Segoe UI",Arial,Helvetica,sans-serif!important}
+body :is(strong,b){font-weight:750!important;color:#176B66!important}
+body :is(em,i){font-family:Georgia,"Times New Roman",serif!important;font-style:italic!important;color:#A65D79!important}
+body :is(u, .text-underline, .underline){text-decoration-color:#D98BA6!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+body a:not(.btn):not(.cta){text-underline-offset:3px}
+body a:not(.btn):not(.cta):hover{text-decoration:underline;text-decoration-color:#D98BA6}
+body :is(.eyebrow,.section-label,.tag,.status,.badge){font-family:"Segoe UI",Arial,sans-serif!important;font-size:.76rem!important;font-weight:750!important;letter-spacing:.13em!important;text-transform:uppercase}
+body :is(.hero p,.lead,.intro,.section-head p){font-size:clamp(1.02rem,1.35vw,1.16rem);line-height:1.8}
+body blockquote{margin:1.4rem 0;padding:1rem 1.35rem;border-left:4px solid #D98BA6;border-radius:0 12px 12px 0;background:#FFF0F4;color:#87536A;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+body mark{background:#FCE5ED;color:#87536A;padding:.08em .28em;border-radius:.25em}
+body hr{border:0;border-top:1px solid #D8E7E3}
+body :is(.card,.panel,.note,.callout){line-height:1.7}
+body :is(.card h3,.panel h3,.callout h3){margin-bottom:.55em}
+body :is(.card p,.panel p,.note p){line-height:1.72}
+body :is(nav a,.links a,.navlinks a){font-weight:650;letter-spacing:.01em}
+body :is(.btn,.cta,button){font-weight:700;letter-spacing:.015em}
+@media(max-width:600px){body{font-size:15.5px}body h1{font-size:clamp(2.1rem,10vw,3rem)!important}body h2{font-size:clamp(1.65rem,7vw,2.2rem)!important}}
+</style>
 </body>
 </html>
