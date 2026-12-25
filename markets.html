@@ -579,6 +579,12 @@ body :is(input,select,textarea){background:#FFFFFF!important;color:#465267!impor
 body :is(hr,.divider){border-color:#E4DDF2!important}
 body :is(.accent,.highlight,.progress,.progress-bar,.active-indicator){background:linear-gradient(90deg,#7561A8,#4777B8,#C16B83,#D69A45)!important}
 body::after{background:linear-gradient(105deg,rgba(117,97,168,.08),rgba(71,119,184,.08),rgba(193,107,131,.08),rgba(214,154,69,.08));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* Keep heading and button text colour consistent even when wrapped in nested spans. */
+body :is(h1,h1 *, .page-title,.hero-title){color:#704C9B!important}
+body :is(h2,h2 *, .section-title){color:#4777B8!important}
+body :is(h3,h3 *, .card-title){color:#C16B83!important}
+body :is(h4,h4 *,h5,h5 *,h6,h6 *){color:#B77935!important}
+body :is(.btn,.cta,button,.primary-btn,.button-primary),body :is(.btn,.cta,button,.primary-btn,.button-primary) *{color:#FFFFFF!important}
 /* Embedded third-party chart rendering remains controlled by its provider. */
 </style>
 </body>
