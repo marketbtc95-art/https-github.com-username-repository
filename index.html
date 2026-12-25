@@ -784,5 +784,30 @@ body :is(nav a,.links a,.navlinks a){font-weight:650;letter-spacing:.01em}
 body :is(.btn,.cta,button){font-weight:700;letter-spacing:.015em}
 @media(max-width:600px){body{font-size:15.5px}body h1{font-size:clamp(2.1rem,10vw,3rem)!important}body h2{font-size:clamp(1.65rem,7vw,2.2rem)!important}}
 </style>
+<style id="market-trader-brand-watermark">
+/* Subtle, non-interactive brand watermark; kept behind page content. */
+body{position:relative;isolation:isolate}
+body::after{
+ content:"MARKET TRADER";
+ position:fixed;
+ z-index:-1;
+ pointer-events:none;
+ user-select:none;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%) rotate(-24deg);
+ white-space:nowrap;
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(3.2rem,10vw,8.5rem);
+ font-weight:800;
+ letter-spacing:.16em;
+ color:rgba(15,118,110,.045);
+ line-height:1;
+}
+@media(max-width:600px){
+ body::after{font-size:clamp(2.2rem,11vw,4rem);letter-spacing:.11em}
+}
+@media print{body::after{display:none}}
+</style>
 </body>
 </html>
