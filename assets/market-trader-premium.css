@@ -199,3 +199,39 @@ main.wrap:has(#india)>.section .chart-frame{min-height:300px}
  main.wrap:has(#india)>.hero{grid-column:auto}
  main.wrap:has(#india)>.section .panel.chart{height:330px;min-height:290px}
 }
+
+
+/* CARD RE-ARRANGEMENT — consistent grids, equal heights and clear content hierarchy */
+body :is(.grid){
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:18px!important;
+ align-items:stretch;
+}
+body :is(.grid>.card){
+ display:flex;flex-direction:column;min-width:0;min-height:100%;
+ padding:0!important;overflow:hidden;
+}
+body :is(.grid>.card>.body){
+ display:flex;flex:1;flex-direction:column;align-items:flex-start;
+ gap:8px;padding:17px 18px 19px;
+}
+body :is(.grid>.card>.body h2, .grid>.card>.body h3){margin:2px 0 0;font-size:1.22rem;line-height:1.22}
+body :is(.grid>.card>.body p){margin:0;line-height:1.48}
+body :is(.grid>.card>.body>a){margin-top:auto;padding-top:8px;font-weight:700}
+body :is(.grid>.card>.art){width:100%;aspect-ratio:16/9;min-height:0;height:auto;flex:0 0 auto}
+body :is(.grid>.card>.art .thumb){width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+body :is(.grid>.card>.icon){width:48px;height:48px;display:grid;place-items:center;margin:18px 18px 4px;border-radius:14px;font-size:1.45rem}
+body :is(.grid>.card)>h3{margin:8px 18px 0;font-size:1.2rem}
+body :is(.grid>.card)>p{margin:8px 18px 20px;line-height:1.5}
+body :is(.grid>.card:hover){transform:translateY(-3px);box-shadow:0 16px 34px rgba(77,62,112,.13)!important}
+@media(max-width:900px){
+ body :is(.grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important}
+}
+@media(max-width:600px){
+ body :is(.grid){grid-template-columns:1fr!important;gap:13px!important}
+ body :is(.grid>.card>.body){padding:14px 15px 16px}
+ body :is(.grid>.card>.icon){margin:15px 15px 3px}
+ body :is(.grid>.card)>h3{margin-inline:15px}
+ body :is(.grid>.card)>p{margin-inline:15px}
+}
