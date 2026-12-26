@@ -30,9 +30,11 @@ try {
         const frame = handle ? await handle.contentFrame() : null;
         if (frame) {
           await frame.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
-          await frame.waitForTimeout(3500);
-          const frameText = await frame.locator('body').innerText({ timeout: 3000 }).catch(() => '');
-          if (/symbol isn.t available here/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView symbol unavailable in ${frame.url()}`);
+          const frameText = await frame.locator('body').innerText({ timeout: 5000 }).catch(() => '');
+          if (/symbol isn.t available here|symbol doesn.t exist|invalid symbol/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView symbol unavailable in ${frame.url()}`);
+          await frame.locator('canvas').first().waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
+          const canvasCount = await frame.locator('canvas').count().catch(() => 0);
+          if (!canvasCount && !/symbol isn.t available here|symbol doesn.t exist|invalid symbol/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView chart did not render in ${frame.url()}`);
         }
       }
       if (!response || response.status() !== 200) failures.push(`${device.name}/${file}: HTTP ${response?.status() ?? "no response"}`);
