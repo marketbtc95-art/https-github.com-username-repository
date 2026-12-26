@@ -455,7 +455,26 @@ body>footer.footer{margin-top:20px!important;background:#fff!important;border-to
 </style></head><body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="index.html#social">Social Hub</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Market Trader · Live Market Dashboard</div><h1>Indian & Global Market Charts</h1><p class="lead">Explore two Indian indices, two global benchmarks, Gold and Silver, plus Bitcoin and Ethereum with individual interactive charts.</p></section>
+<section class="hero mt-market-hero" aria-labelledby="market-page-title">
+  <div class="mt-market-hero-copy">
+    <div class="mt-market-kicker"><span class="mt-market-pulse"></span> MARKET TRADER <span class="mt-kicker-divider">/</span> MARKET OVERVIEW</div>
+    <h1 id="market-page-title">The markets,<br><em>in one clear view.</em></h1>
+    <p class="mt-market-intro">Track key Indian and global benchmarks, precious metals and leading digital assets — each with its own interactive TradingView chart.</p>
+    <a class="mt-market-explore" href="#india">Explore market charts <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="mt-market-hero-side" aria-label="Dashboard coverage">
+    <div class="mt-market-side-label">YOUR MARKET SNAPSHOT</div>
+    <div class="mt-market-stat-grid">
+      <div class="mt-market-stat"><strong>08</strong><span>Interactive charts</span></div>
+      <div class="mt-market-stat"><strong>04</strong><span>Market categories</span></div>
+    </div>
+    <div class="mt-market-asset-line"><span>INDICES</span><b>SENSEX · NIFTY 50</b></div>
+    <div class="mt-market-asset-line"><span>GLOBAL</span><b>S&amp;P 500 · NASDAQ 100</b></div>
+    <div class="mt-market-asset-line"><span>METALS</span><b>GOLD · SILVER</b></div>
+    <div class="mt-market-asset-line"><span>CRYPTO</span><b>BITCOIN · ETHEREUM</b></div>
+    <p class="mt-market-side-note">Chart availability and quote timing depend on the data provider.</p>
+  </div>
+</section>
 <nav class="market-jump" aria-label="Jump to market category">
 <a href="#india"><span>01</span> India</a><a href="#global"><span>02</span> Global</a><a href="#forex"><span>03</span> Forex · Gold & Silver</a><a href="#crypto"><span>04</span> Crypto</a>
 </nav>
@@ -698,5 +717,28 @@ body::after{
  }));
 })();
 </script>
+
+<style id="mt-market-hero-redesign">
+.mt-market-hero{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:center;gap:clamp(28px,5vw,68px)!important;margin:clamp(24px,4vw,42px) auto 30px!important;padding:clamp(28px,5vw,58px)!important;border:1px solid #ded5ee!important;border-radius:28px!important;overflow:hidden;background:radial-gradient(circle at 8% 0%,rgba(121,89,166,.14),transparent 38%),linear-gradient(125deg,#fff 0%,#f7f3fc 54%,#fbedf2 100%)!important;box-shadow:0 18px 48px rgba(71,58,104,.10)!important}
+.mt-market-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:26%;top:-245px;border:1px solid rgba(112,76,155,.15);border-radius:50%;box-shadow:0 0 0 34px rgba(112,76,155,.035),0 0 0 68px rgba(112,76,155,.025)}
+.mt-market-hero-copy{max-width:650px}.mt-market-kicker,.mt-market-side-label{display:flex;align-items:center;gap:9px;font:700 .72rem/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.15em;color:#7959A6!important}
+.mt-market-pulse{width:8px;height:8px;border-radius:50%;background:#C16B83;box-shadow:0 0 0 5px rgba(193,107,131,.13)}.mt-kicker-divider{color:#c3b5d8}
+.mt-market-hero h1{margin:20px 0 16px!important;font:700 clamp(2.5rem,5.4vw,4.6rem)/1.03 Georgia,"Times New Roman",serif!important;letter-spacing:-.045em!important;color:#2c2940!important}
+.mt-market-hero h1 em{font-style:italic;color:#7959A6!important}
+.mt-market-intro{max-width:560px;margin:0!important;font:400 clamp(1rem,1.4vw,1.13rem)/1.75 "Segoe UI",Arial,sans-serif!important;color:#626276!important}
+.mt-market-explore{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:12px 18px;border-radius:999px;background:#704C9B!important;color:#fff!important;font:700 .9rem "Segoe UI",Arial,sans-serif!important;box-shadow:0 8px 20px rgba(112,76,155,.2);transition:transform .2s ease,box-shadow .2s ease}
+.mt-market-explore span{font-size:1.15rem}.mt-market-explore:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(112,76,155,.28)}
+.mt-market-hero-side{padding:23px 24px 18px;border:1px solid #e4dced;border-radius:20px;background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(71,58,104,.07);backdrop-filter:blur(8px)}
+.mt-market-side-label{font-size:.66rem;letter-spacing:.13em;color:#8a789e!important}
+.mt-market-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0 18px}
+.mt-market-stat{padding:13px 14px;border-radius:13px;background:linear-gradient(145deg,#f3effa,#fff5f7);border:1px solid #eee5f3}
+.mt-market-stat strong{display:block;font:700 2rem/1 Georgia,"Times New Roman",serif;color:#704C9B!important}.mt-market-stat span{display:block;margin-top:7px;font:600 .76rem "Segoe UI",Arial,sans-serif;color:#777184!important}
+.mt-market-asset-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eee9f2}
+.mt-market-asset-line span{font:700 .63rem "Segoe UI",Arial,sans-serif;letter-spacing:.1em;color:#a18eae!important}
+.mt-market-asset-line b{font:700 .77rem "Segoe UI",Arial,sans-serif;text-align:right;color:#464055!important}
+.mt-market-side-note{margin:12px 0 0!important;font:italic .72rem/1.5 "Segoe UI",Arial,sans-serif!important;color:#92899b!important}
+@media(max-width:760px){.mt-market-hero{grid-template-columns:1fr!important;gap:25px!important;margin:18px auto 24px!important;padding:25px 21px!important;border-radius:21px!important}.mt-market-hero h1{font-size:clamp(2.45rem,11vw,3.5rem)!important}.mt-market-hero-side{padding:19px 17px 15px}.mt-market-asset-line b{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.mt-market-explore{transition:none}}
+</style>
 </body>
 </html>
