@@ -1,0 +1,9 @@
+{
+  "appId": "com.markettrader.app",
+  "appName": "Market Trader",
+  "webDir": "www",
+  "backgroundColor": "#F8F7FC",
+  "android": {
+    "allowMixedContent": false
+  }
+}
