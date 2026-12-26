@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const base = "http://127.0.0.1:4173/";
-const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html"];
+const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html"];
 const devices = [
   { name: "desktop", viewport: { width: 1440, height: 1000 } },
   { name: "tablet", viewport: { width: 768, height: 1024 } },
