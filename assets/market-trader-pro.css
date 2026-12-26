@@ -90,3 +90,65 @@ html body:not(#_a):not(#_b) iframe{color-scheme:light!important}
 /* Unpublished entries: no fake play button or trailer badge */
 html body:not(#_a):not(#_b) #video-library-page .card:not(.live) .art::before,
 html body:not(#_a):not(#_b) #video-library-page .card:not(.live) .art::after{content:none!important;display:none!important}
+
+
+/* ---------- unified inner-page design: match the homepage terminal ---------- */
+html body:not(.pro) { color:var(--p-ink)!important; }
+html body:not(.pro) main { width:min(1240px,calc(100% - 48px))!important; max-width:1240px!important; margin:0 auto!important; padding:0 0 76px!important; }
+html body:not(.pro) main :is(h1,h2,h3,h4,strong,b) { color:var(--p-ink)!important; }
+html body:not(.pro) main :is(p,li,small) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.eyebrow,.learn-kicker,.vl-kicker,.mt-market-kicker,.is-kicker,.sh-kicker) { color:var(--p-up)!important; letter-spacing:.16em!important; font-weight:700!important; }
+html body:not(.pro) main :is(a:not(.mt-nav-cta)) { transition:color .18s ease,border-color .18s ease,transform .18s ease; }
+html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { background:linear-gradient(125deg,rgba(31,214,160,.07),rgba(233,196,106,.035) 52%,var(--p-card))!important; border:1px solid var(--p-line)!important; border-radius:20px!important; box-shadow:0 24px 60px rgba(0,0,0,.28)!important; margin-top:34px!important; padding:clamp(26px,4vw,48px)!important; color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.hero h1,.learn-hero h1,.vl-hero h1,.mt-market-hero h1,.is-hero h1,.sh-hero h1) { color:var(--p-ink)!important; font-size:clamp(36px,5.2vw,62px)!important; line-height:1.06!important; letter-spacing:-.035em!important; margin:12px 0 18px!important; }
+html body:not(.pro) main :is(.hero h1 em,.learn-hero h1 em,.vl-hero h1 em,.mt-market-hero h1 em,.is-hero h1 em,.sh-hero h1 em) { color:var(--p-gold)!important; font-style:normal!important; }
+html body:not(.pro) main :is(.hero p,.learn-hero p,.vl-hero p,.mt-market-hero p,.is-hero p,.sh-hero p) { color:var(--p-mut)!important; line-height:1.75!important; }
+html body:not(.pro) main :is(.hero-panel,.learn-hero-panel,.mt-market-hero-side,.is-hero-art,.vl-feature,.sh-panel,.feature-box,.mt-market-side-panel) { background:var(--p-card2)!important; border:1px solid var(--p-line)!important; border-radius:16px!important; color:var(--p-ink)!important; box-shadow:0 16px 38px rgba(0,0,0,.22)!important; }
+html body:not(.pro) main :is(.section,.learn-modules,.is-section,.sh-section,.mt-market-pulse-section) { padding-top:clamp(44px,6vw,76px)!important; padding-bottom:12px!important; }
+html body:not(.pro) main :is(.section-head,.learn-section-heading,.is-section-head,.sh-head,.vl-heading,.mt-pulse-heading) { margin-bottom:22px!important; }
+html body:not(.pro) main :is(.section-head h2,.learn-section-heading h2,.is-section-head h2,.sh-head h2,.vl-heading h2,.mt-pulse-heading h2) { color:var(--p-ink)!important; font-size:clamp(25px,3vw,36px)!important; line-height:1.15!important; }
+html body:not(.pro) main :is(.card,.learn-module,.learn-next,.is-platform,.is-step,.sh-card,.sh-post,.sh-growth-card,.mt-pulse-card,.feature-box,.panel,.market-terminal,.watch-chart-row) { background:linear-gradient(180deg,var(--p-card2),var(--p-card))!important; border:1px solid var(--p-line)!important; border-radius:16px!important; box-shadow:0 16px 38px rgba(0,0,0,.22)!important; color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.card,.learn-module,.is-platform,.is-step,.sh-card,.mt-pulse-card,.panel) { padding:clamp(18px,2.5vw,26px)!important; }
+html body:not(.pro) main :is(.card h3,.learn-module h3,.is-platform h3,.is-step h3,.sh-card h3,.mt-pulse-card h3,.feature-box h3) { color:var(--p-ink)!important; font-size:20px!important; }
+html body:not(.pro) main :is(.card p,.learn-module p,.is-platform p,.is-step p,.sh-card p,.mt-pulse-card p,.feature-box p,.panel p) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.grid,.learn-module-grid,.is-platform-grid,.is-steps,.sh-grid,.sh-growth-grid,.mt-pulse-grid,.featured) { gap:16px!important; }
+html body:not(.pro) main :is(.tag,.learn-module-tag,.is-chip,.sh-pill,.vl-stat-icon,.mt-market-stat) { background:rgba(31,214,160,.08)!important; color:var(--p-up)!important; border:1px solid rgba(31,214,160,.2)!important; }
+html body:not(.pro) main :is(.btn,.cta,.learn-primary,.learn-secondary,.vl-actions a,.mt-market-explore,.sh-link,.is-status,.quicklinks a) { display:inline-flex!important; align-items:center!important; justify-content:center!important; gap:8px!important; padding:11px 17px!important; border-radius:10px!important; border:1px solid var(--p-line)!important; background:var(--p-card2)!important; color:var(--p-ink)!important; font-weight:700!important; text-decoration:none!important; }
+html body:not(.pro) main :is(.btn:hover,.cta:hover,.learn-primary:hover,.learn-secondary:hover,.vl-actions a:hover,.mt-market-explore:hover,.sh-link:hover,.quicklinks a:hover) { transform:translateY(-2px); border-color:rgba(233,196,106,.55)!important; }
+html body:not(.pro) main :is(.learn-primary,.btn.primary,.mt-market-explore) { background:linear-gradient(135deg,#e9c46a,#f6dc97)!important; color:#1a1406!important; border-color:transparent!important; }
+html body:not(.pro) main :is(input,select,textarea,.video-library-search) { background:#070d16!important; color:var(--p-ink)!important; border:1px solid var(--p-line)!important; border-radius:10px!important; padding:12px 14px!important; }
+html body:not(.pro) main :is(button,.video-filter) { background:var(--p-card2)!important; color:var(--p-mut)!important; border:1px solid var(--p-line)!important; border-radius:9px!important; }
+html body:not(.pro) main :is(button[aria-pressed="true"],.video-filter[aria-pressed="true"]) { background:rgba(31,214,160,.12)!important; color:var(--p-up)!important; border-color:rgba(31,214,160,.35)!important; }
+html body:not(.pro) main :is(.learn-path,.vl-stats,.vl-controls,.mt-market-headlines,.market-jump,.market-tabs,.is-steps) { background:var(--p-card)!important; border:1px solid var(--p-line)!important; border-radius:14px!important; padding:16px!important; }
+html body:not(.pro) main :is(.learn-path,.vl-stats,.vl-controls,.mt-market-headlines) { margin-top:20px!important; }
+html body:not(.pro) main :is(.learn-roadmap-step,.vl-stat,.mt-market-stat,.mt-market-asset-line,.learn-path>div) { border-color:var(--p-line)!important; color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.learn-roadmap-step b,.learn-module-number,.pro-num) { color:var(--p-up)!important; }
+html body:not(.pro) main :is(.mt-market-stat strong,.mt-pulse-numbers strong) { color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.mt-market-pulse,.mt-pulse-state,.mt-pulse-date,.mt-pulse-source,.learn-note,.learn-disclaimer,.mt-market-side-note) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.mt-pulse-card a,.mt-market-headlines a,.pro-link) { color:var(--p-gold)!important; }
+html body:not(.pro) main :is(.vl-feature-frame iframe,.chart-frame,.pro-chart) { border:0!important; border-radius:12px!important; }
+html body:not(.pro) main :is(.is-status,.status) { color:var(--p-gold)!important; }
+html body:not(.pro) main :is(.callout,.note) { background:rgba(233,196,106,.08)!important; border:1px solid rgba(233,196,106,.22)!important; color:var(--p-gold)!important; border-radius:14px!important; }
+html body:not(.pro) main :is(.callout p,.note p) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.empty,.video-library-empty) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.sh-identity,.sh-pills,.is-chips,.pro-chips) { color:var(--p-mut)!important; }
+html body:not(.pro) main :is(.mt-market-hero-side,.learn-hero-panel,.is-hero-art) { padding:clamp(18px,3vw,28px)!important; }
+html body:not(.pro) main :is(.mt-market-pulse-section,.market-overview,.market-terminal) { color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.market-terminal,.market-overview) { background:var(--p-card)!important; border:1px solid var(--p-line)!important; border-radius:16px!important; padding:18px!important; }
+html body:not(.pro) main :is(.market-jump a,.market-tabs a) { background:var(--p-card2)!important; color:var(--p-ink)!important; border:1px solid var(--p-line)!important; }
+html body:not(.pro) main :is(.market-jump a:hover,.market-tabs a:hover) { border-color:rgba(233,196,106,.5)!important; color:var(--p-gold)!important; }
+html body:not(.pro) .mt-site-footer { margin-top:50px!important; }
+html body:not(.pro) .mt-footer-inner { max-width:1240px!important; margin:0 auto!important; padding:44px 24px 28px!important; display:grid!important; grid-template-columns:1fr 1.4fr!important; gap:28px!important; font-size:14px!important; }
+html body:not(.pro) .mt-footer-logo { width:190px!important; height:auto!important; }
+html body:not(.pro) :is(.mt-footer-social,.mt-footer-links) { display:flex!important; flex-wrap:wrap!important; gap:8px 18px!important; list-style:none!important; padding:0!important; margin:14px 0 0!important; }
+html body:not(.pro) .mt-footer-heading { color:var(--p-ink)!important; font-weight:700!important; }
+html body:not(.pro) :is(.mt-footer-risk,.mt-footer-bottom) { grid-column:1/-1!important; font-size:12.5px!important; color:var(--p-mut)!important; }
+html body:not(.pro) .mt-footer-bottom { display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; gap:8px!important; border-top:1px solid var(--p-line)!important; padding-top:18px!important; }
+html body:not(.pro) .mt-footer-social a,html body:not(.pro) .mt-footer-links a { color:var(--p-mut)!important; }
+html body:not(.pro) .mt-footer-social a:hover,html body:not(.pro) .mt-footer-links a:hover { color:var(--p-gold)!important; }
+@media(max-width:900px){
+ html body:not(.pro) main { width:min(100% - 28px,1240px)!important; padding-bottom:48px!important; }
+ html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { margin-top:20px!important; padding:22px!important; }
+ html body:not(.pro) main :is(.grid,.learn-module-grid,.is-platform-grid,.is-steps,.sh-grid,.sh-growth-grid,.mt-pulse-grid,.featured) { grid-template-columns:1fr!important; }
+ html body:not(.pro) .mt-footer-inner { grid-template-columns:1fr!important; }
+}
