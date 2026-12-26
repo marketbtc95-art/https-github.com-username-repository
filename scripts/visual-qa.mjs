@@ -25,10 +25,10 @@ try {
       await page.waitForTimeout(500);
       // Scroll through lazy-loaded chart embeds before capturing the page.
       // Trigger lazy-loaded embeds in visit order, then inspect TradingView frames.
-      await page.locator('iframe').evaluateAll(async frames => {
+      await page.locator('iframe[src*="tradingview.com"]').evaluateAll(async frames => {
         for (const frame of frames) {
           frame.scrollIntoView({ block: 'center' });
-          await new Promise(resolve => setTimeout(resolve, 3500));
+          await new Promise(resolve => setTimeout(resolve, 900));
         }
       });
       for (const frame of page.frames()) {
