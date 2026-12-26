@@ -32,6 +32,7 @@ jobs:
           python -m pip install edge-tts
       - name: Generate natural Hindi male neural narration
         run: |
+          mkdir -p output
           edge-tts --voice hi-IN-MadhurNeural --rate=+2% --file voiceovers/weekend-update-26-dec-2026.txt --write-media output/Market-Trader-Weekend-Update-26-Dec-2026-Voiceover.mp3
       - name: Combine narration with silent video and verify streams
         run: python scripts/finalize_weekend_update_voiceover.py
