@@ -27,7 +27,7 @@ try {
       await page.locator('iframe').evaluateAll(async frames => {
         for (const frame of frames) {
           frame.scrollIntoView({ block: 'center' });
-          await new Promise(resolve => setTimeout(resolve, 1400));
+          await new Promise(resolve => setTimeout(resolve, 2500));
         }
       });
       if (!response || response.status() !== 200) failures.push(`${device.name}/${file}: HTTP ${response?.status() ?? "no response"}`);
