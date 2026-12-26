@@ -32,6 +32,7 @@ for (const page of pages) {
 
   if (!/<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\//i.test(html)) fail(page + ": missing absolute canonical URL");
   if (!/assets\/market-trader-final\.css/i.test(html)) fail(page + ": missing final shared design stylesheet");
+  if (!/assets\/market-trader-experience\.css\?v=20261227/i.test(html)) fail(page + ": missing current shared light-theme stylesheet");
   const pageIds = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]);
   const seenIds = new Set();
   for (const id of pageIds) { if (seenIds.has(id)) fail(page + ': duplicate id "' + id + '"'); seenIds.add(id); }
@@ -74,8 +75,13 @@ for (const category of ["forex", "crypto"]) {
   if (!section || (section[1].match(/class="watch-chart-row"/g) || []).length !== 2) fail("markets.html: " + category + " must contain exactly two chart cards");
 }
 if (/id="(?:india|global)"[^>]*class="watch-group"/.test(marketsHtml)) fail("markets.html: Indian and global chart groups must be removed");
-if (!/India.{0,80}(?:market|Sensex|Nifty)|(?:market|Sensex|Nifty).{0,80}India/i.test(marketsHtml)) fail("markets.html: missing India market news/pulse");
-if (!/Global.{0,80}(?:market|news|S&P|Dow)|(?:market|news|S&P|Dow).{0,80}Global/i.test(marketsHtml)) fail("markets.html: missing global market news/pulse");
+if (!/id="india"/.test(marketsHtml)) fail("markets.html: missing India market pulse anchor");
+if (!/id="market-news"/.test(marketsHtml)) fail("markets.html: missing market news anchor");
+if (!/India.{0,120}(?:market|Sensex|Nifty)|(?:market|Sensex|Nifty).{0,120}India/i.test(marketsHtml)) fail("markets.html: missing India market news/pulse");
+if (!/Global.{0,120}(?:market|news|S&P|Dow)|(?:market|news|S&P|Dow).{0,120}Global/i.test(marketsHtml)) fail("markets.html: missing global market news/pulse");
+if ((marketsHtml.match(/class="watch-chart-row"/g) || []).length !== 4) fail("markets.html: expected exactly four Forex/Crypto chart cards");
+if (/forex-gold|forex-silver/.test(fs.readFileSync(path.join(root, "index.html"), "utf8"))) fail("index.html: stale Gold/Silver chart anchors remain");
+if (!/Forex & Crypto Charts/i.test(marketsHtml)) fail("markets.html: SEO title must describe Forex and Crypto charts");
 
 const robots = path.join(root, "robots.txt");
 if (fs.existsSync(robots) && !/Sitemap:\s*https?:\/\//i.test(fs.readFileSync(robots, "utf8"))) {
