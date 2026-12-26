@@ -388,3 +388,12 @@ body::before{opacity:.025!important}
 @media(max-width:390px){
  body :is(.grid,#contact .grid){grid-template-columns:1fr!important}
 }
+
+/* Final responsive and brand consistency corrections */
+@media(max-width:760px){body :is(.links,.navlinks){display:none!important}body :is(.links.open,.navlinks.open){display:flex!important}}
+body :is(.nav a,.navlinks a,.links a,.head a){color:#704C9B!important}
+body :is(.market-tabs a,.symbols span){color:#704C9B!important;border-color:#7959A6!important;background:#FFFFFF!important}
+body :is(.footer,.foot,footer){background:#FFFFFF!important;color:#697589!important;border-color:#E7E3EF!important}
+body :is(.footer,.foot,footer) a{color:#704C9B!important}
+body :is(.footer,.foot,footer) p{color:#697589!important}
+body :is(.card h1,.card h2,.card h3,.panel h1,.panel h2,.panel h3,.hero-card h1,.hero-card h2,.hero-card h3){color:#704C9B!important}
