@@ -24,12 +24,16 @@ try {
       const response = await page.goto(base + file, { waitUntil: "domcontentloaded", timeout: 45000 });
       await page.waitForTimeout(500);
       // Scroll through lazy-loaded chart embeds before capturing the page.
-      await page.locator('iframe').evaluateAll(async frames => {
-        for (const frame of frames) {
-          frame.scrollIntoView({ block: 'center' });
-          await new Promise(resolve => setTimeout(resolve, 2500));
+      for (const iframe of await page.locator('iframe').all()) {
+        await iframe.scrollIntoViewIfNeeded();
+        const frame = await iframe.contentFrame();
+        if (frame) {
+          await frame.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
+          await frame.waitForTimeout(3500);
+          const frameText = await frame.locator('body').innerText({ timeout: 3000 }).catch(() => '');
+          if (/symbol isn.t available here/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView symbol unavailable in ${frame.url()}`);
         }
-      });
+      }
       if (!response || response.status() !== 200) failures.push(`${device.name}/${file}: HTTP ${response?.status() ?? "no response"}`);
       const audit = await page.evaluate(() => ({
         width: window.innerWidth,
