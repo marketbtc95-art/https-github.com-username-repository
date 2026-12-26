@@ -117,7 +117,7 @@ body :is(.wrap,main){color:#465267!important}
     </div>
   </div>
 </footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('menu').addEventListener('click',()=>{const n=document.getElementById('navlinks');const open=n.classList.toggle('open');document.getElementById('menu').setAttribute('aria-expanded',String(open));});</script>
+<script>const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();const legacyMenu=document.getElementById('menu');const legacyNav=document.getElementById('navlinks');if(legacyMenu&&legacyNav)legacyMenu.addEventListener('click',()=>{const open=legacyNav.classList.toggle('open');legacyMenu.setAttribute('aria-expanded',String(open));});</script>
 <script id="market-watchlist-chart-switcher">
 (()=>{const configs={
 BTCUSD:{name:"Bitcoin / BTCUSD",symbol:"BITSTAMP:BTCUSD"},
