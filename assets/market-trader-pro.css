@@ -1,10 +1,10 @@
 /* MARKET TRADER PRO — premium terminal design. Loaded last on every page. */
-@font-face{font-family:"Manrope";src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--p-bg:#05090f;--p-card:#0b121d;--p-card2:#101a29;--p-line:rgba(148,178,214,.14);--p-ink:#f1f5fa;--p-mut:#93a3b8;--p-up:#1fd6a0;--p-down:#ff5c6c;--p-gold:#e9c46a;--p-font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--p-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace}
+/* Site-wide typography: Times New Roman, as requested. */
+:root{--p-bg:#05090f;--p-card:#0b121d;--p-card2:#101a29;--p-line:rgba(148,178,214,.14);--p-ink:#f1f5fa;--p-mut:#93a3b8;--p-up:#1fd6a0;--p-down:#ff5c6c;--p-gold:#e9c46a;--p-font:"Times New Roman",Times,serif;--p-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace}
 
 /* ---------- shared across all pages ---------- */
 html:root{color-scheme:dark!important}
-html body:not(#_a):not(#_b),html body:not(#_a):not(#_b) *:not(iframe){font-family:var(--p-font)!important}
+html body:not(#_a):not(#_b),html body:not(#_a):not(#_b) *:not(iframe){font-family:"Times New Roman",Times,serif!important}
 html body:not(#_a):not(#_b){background:radial-gradient(900px 420px at 75% -80px,rgba(31,214,160,.09),transparent 70%),radial-gradient(700px 380px at 5% -60px,rgba(233,196,106,.07),transparent 70%),var(--p-bg)!important;color:var(--p-ink)!important;margin:0!important;padding:0;-webkit-font-smoothing:antialiased}
 html body:not(#_a):not(#_b) :is(h1,h2,h3){letter-spacing:-.025em;line-height:1.15}
 html body:not(#_a):not(#_b) .mt-site-header{position:sticky;top:0;z-index:100;margin:0!important;background:rgba(5,9,15,.86)!important;backdrop-filter:blur(14px);border:0!important;border-bottom:1px solid var(--p-line)!important;box-shadow:none!important}
