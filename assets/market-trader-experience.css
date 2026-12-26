@@ -93,3 +93,22 @@ body :focus-visible{outline:3px solid #C16B83!important;outline-offset:3px!impor
 @keyframes mt-icon-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.13);opacity:.78}}
 @media(max-width:900px){.mt-main-nav a{width:100%;padding:11px 10px!important}.mt-main-nav a:not(.mt-nav-cta):before{width:29px;height:29px;flex-basis:29px}.mt-main-nav .mt-nav-cta{justify-content:center}.mt-site-footer .mt-footer-social a{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.mt-main-nav a:before,.mt-main-nav .mt-nav-cta:before,.mt-menu-toggle,.mt-menu-toggle span,.mt-site-footer a,.mt-brand:after{animation:none!important;transition:none!important}}
+
+
+/* 2026-12-27 release hardening: keep every page light and the Markets dashboard aligned with the shared brand. */
+:root{color-scheme:light!important}
+html,body{color-scheme:light!important;background:#F8F7FC!important;color:#465267!important}
+body :is(header,.topbar,.head,.nav,.navbar,.site-header,.mt-site-header){background:#FFFFFF!important;color:#465267!important;border-color:#E7E3EF!important}
+body :is(.mt-market-hero,.mt-market-hero-side,.mt-market-pulse-section,.mt-pulse-card,.mt-market-headlines,.watch-chart-row,.watch-row-head,.market-jump,.terminal-categories){background:#FFFFFF!important;color:#465267!important;border-color:#E7E3EF!important;box-shadow:0 8px 26px rgba(70,57,105,.075)!important}
+body :is(.mt-market-hero h1,.mt-market-pulse-section h2,.mt-pulse-card h3,.watch-group-heading h2){color:#704C9B!important}
+body :is(.mt-market-intro,.mt-market-side-label,.mt-market-asset-line,.mt-market-side-note,.mt-pulse-heading p,.mt-pulse-card p,.mt-pulse-source,.watch-row-head,.watch-row-meta,.chart-label){color:#697589!important}
+body :is(.mt-pulse-card strong,.mt-pulse-card b,.watch-row-head b,.watch-row-price){color:#465267!important}
+body :is(.mt-market-kicker,.mt-pulse-region,.mt-news-tag,.watch-row-status){color:#704C9B!important}
+body :is(.mt-market-explore,.market-jump a,.terminal-categories a){background:#F1EEFA!important;color:#704C9B!important;border-color:#DED5EA!important}
+body :is(.mt-market-headlines a,.mt-market-headlines a b){color:#704C9B!important}
+body :is(.watch-row-chart,.chart-frame,.watch-row-chart iframe){background:#FFFFFF!important;border-color:#E7E3EF!important}
+body :is(.mt-market-pulse-section,.mt-market-headlines,.watch-group){scroll-margin-top:100px}
+@media(max-width:760px){
+ body :is(.mt-pulse-grid,.watch-chart-list){grid-template-columns:minmax(0,1fr)!important}
+ body :is(.mt-pulse-heading,.mt-market-hero){align-items:flex-start!important}
+}
