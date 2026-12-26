@@ -1,4 +1,4 @@
-const CACHE_NAME = "market-trader-shell-v11";
+const CACHE_NAME = "market-trader-shell-v12";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,7 +16,7 @@ const APP_SHELL = [
   "./assets/market-trader-final.css",
   "./assets/market-trader-experience.css",
   "./assets/market-trader-layout.css",
-  "./assets/market-trader-pro.css?v=8",
+  "./assets/market-trader-pro.css?v=9",
   "./assets/market-trader-trading-theme.css?v=20261227",
   "./assets/market-trader-premium.svg",
   "./assets/market-trader-app-icon.svg",
