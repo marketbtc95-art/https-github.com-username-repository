@@ -158,6 +158,17 @@ body :is(.wrap,main){color:#465267!important}
 @media(prefers-reduced-motion:reduce){#market .watch-select{transition:none!important}}
 </style>
 
+<style id="mt-candle-time-controls">
+.mt-candle-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid #E7E3EF;border-radius:12px;background:#F8F7FC}
+.mt-candle-toolbar-label{font:700 .78rem/1.4 "Segoe UI",Arial,sans-serif;color:#704C9B}
+.mt-candle-toolbar-note{font:400 .74rem/1.4 "Segoe UI",Arial,sans-serif;color:#697589}
+.mt-timeframes{display:flex;gap:6px;flex-wrap:wrap}
+.mt-timeframes button{min-width:42px;padding:6px 10px;border:1px solid #DCD2E9!important;border-radius:8px;background:#fff!important;color:#5B4B70!important;box-shadow:none!important;font:700 .73rem "Segoe UI",Arial,sans-serif;cursor:pointer}
+.mt-timeframes button[aria-pressed="true"]{background:#704C9B!important;color:#fff!important;border-color:#704C9B!important}
+.mt-candle-footnote{margin:9px 2px 0;font:400 .76rem/1.5 "Segoe UI",Arial,sans-serif;color:#77758B}
+#selected-market-chart .panel-head{margin-bottom:10px}
+@media(max-width:480px){.mt-candle-toolbar{align-items:flex-start}.mt-candle-toolbar-note{width:100%}.mt-timeframes{width:100%}.mt-timeframes button{flex:1}}
+</style>
 </head>
 <body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="social.html">Social Hub</a><a href="indicators.html">Indicators Store</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
@@ -176,7 +187,8 @@ body :is(.wrap,main){color:#465267!important}
 <section class="market-layout" id="market">
 <article class="panel" id="selected-market-chart">
 <div class="panel-head"><div><h2 id="selected-chart-title">Bitcoin / BTCUSD</h2><small id="selected-chart-source">BITSTAMP:BTCUSD · Selected interactive chart</small></div><span class="live-pill" id="selected-chart-status">Selected: BTCUSD</span></div>
-<iframe id="selected-chart-frame" class="chart-frame" title="Selected market TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+<div class="mt-candle-toolbar" aria-label="Chart candle timeframe"><span class="mt-candle-toolbar-label">Candle timeframe</span><div class="mt-timeframes" role="group" aria-label="Select candle timeframe"><button type="button" data-home-interval="15" aria-pressed="false">15m</button><button type="button" data-home-interval="60" aria-pressed="true">1H</button><button type="button" data-home-interval="240" aria-pressed="false">4H</button><button type="button" data-home-interval="D" aria-pressed="false">1D</button><button type="button" data-home-interval="W" aria-pressed="false">1W</button></div><span class="mt-candle-toolbar-note">Chart time zone: IST (Asia/Kolkata)</span></div>
+<iframe id="selected-chart-frame" class="chart-frame" title="Selected market TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe><p class="mt-candle-footnote">Candle date &amp; time: chart ke bottom time-axis par dekhein. Kisi candle par hover ya tap karke uska exact timestamp inspect karein.</p>
 </article>
 <aside class="panel side-panels" aria-label="Market watchlist">
 <div class="panel-head"><div><h3>Market watchlist</h3><small>Select an asset to load its graph</small></div></div>
@@ -240,7 +252,7 @@ const status=document.getElementById("selected-chart-status");
 function selectMarket(key,scrollToChart=false){const item=configs[key];if(!item||!frame)return;
 title.textContent=item.name;source.textContent=item.symbol+" · Selected interactive chart";status.textContent="Selected: "+key;
 frame.title=item.name+" TradingView chart";
-frame.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(item.symbol)+"&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en";
+frame.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(item.symbol)+"&interval="+(window.marketTraderActiveInterval||"60")+"&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en";
 document.querySelectorAll("[data-market-select]").forEach(button=>{const active=button.dataset.marketSelect===key;button.classList.toggle("is-selected",active);if(active)button.setAttribute("aria-pressed","true");else button.setAttribute("aria-pressed","false");});
 if(scrollToChart)document.getElementById("selected-market-chart").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -249,4 +261,12 @@ document.querySelectorAll('#assets a[href*="markets.html#"]').forEach(link=>{con
 selectMarket("BTCUSD",false);
 })();
 </script><script id="mt-header-navigation">(function(){var h=document.querySelector('.mt-site-header'),b=document.querySelector('.mt-menu-toggle'),n=document.getElementById('mt-main-nav');if(!h||!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('is-open',open);});n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});})();</script>
+<script id="mt-home-candle-time">
+(()=>{const frame=document.getElementById("selected-chart-frame");if(!frame)return;
+const buttons=[...document.querySelectorAll("[data-home-interval]")];
+window.marketTraderActiveInterval=window.marketTraderActiveInterval||"60";
+function setIntervalValue(value){window.marketTraderActiveInterval=value;const url=new URL(frame.src);url.searchParams.set("interval",value);url.searchParams.set("timezone","Asia/Kolkata");frame.src=url.toString();buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.homeInterval===value)));}
+buttons.forEach(b=>b.addEventListener("click",()=>setIntervalValue(b.dataset.homeInterval)));
+})();
+</script>
 </body></html>
