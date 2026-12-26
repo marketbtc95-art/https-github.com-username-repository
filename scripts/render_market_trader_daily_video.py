@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
-import subprocess, math, glob
+import subprocess, math, glob, re
 
 W, H = 1920, 1080
 OUT = Path("output")
@@ -26,7 +26,33 @@ if not Path(regular).exists():
     raise FileNotFoundError("A Devanagari-capable font is required; refusing to render missing-glyph boxes.")
 
 def F(size, is_bold=False):
-    return ImageFont.truetype(bold if is_bold else regular, size)
+    return ImageFont.truetype(bold if is_bold else regular, size, layout_engine=ImageFont.Layout.RAQM)
+
+latin_regular = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+latin_bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+def FL(size, is_bold=False):
+    path = latin_bold if is_bold else latin_regular
+    if not Path(path).exists():
+        raise FileNotFoundError("A Latin-capable font is required.")
+    return ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM)
+
+def mixed_runs(text):
+    return [(part, bool(re.search(r"[\\u0900-\\u097F\\uA8E0-\\uA8FF]", part)))
+            for part in re.split(r"([\\u0900-\\u097F\\uA8E0-\\uA8FF]+)", text) if part]
+
+def mixed_width(text, size, is_bold=False):
+    total = 0
+    for part, is_deva in mixed_runs(text):
+        total += (F(size, is_bold) if is_deva else FL(size, is_bold)).getlength(part)
+    return total
+
+def draw_mixed(draw, xy, text, size, fill, is_bold=False):
+    x, y = xy
+    for part, is_deva in mixed_runs(text):
+        font = F(size, is_bold) if is_deva else FL(size, is_bold)
+        draw.text((round(x), y), part, font=font, fill=fill)
+        x += font.getlength(part)
 
 slides = [
     {
@@ -102,12 +128,12 @@ slides = [
     }
 ]
 
-def wrap(draw, text, fnt, max_width):
+def wrap(draw, text, fnt, max_width, is_bold=False):
     words = text.split()
     lines, line = [], ""
     for word in words:
         test = (line + " " + word).strip()
-        if draw.textbbox((0, 0), test, font=fnt)[2] <= max_width:
+        if mixed_width(test, fnt.size, is_bold) <= max_width:
             line = test
         else:
             if line:
@@ -146,22 +172,22 @@ for idx, item in enumerate(slides):
     d.ellipse((1320, -260, 2130, 550), fill=(112, 76, 155, 55))
     d.ellipse((-340, 700, 480, 1450), fill=(71, 119, 184, 32))
     d.rectangle((0, 0, 18, H), fill=PURPLE)
-    d.text((92, 62), "MARKET TRADER", font=F(28, True), fill=(170, 225, 220))
-    d.text((92, 124), item["tag"], font=F(22, True), fill=(175, 190, 215))
+    draw_mixed(d, (92, 62), "MARKET TRADER", 28, (170, 225, 220), True)
+    draw_mixed(d, (92, 124), item["tag"], 22, (175, 190, 215), True)
     d.line((92, 174, 1825, 174), fill=(75, 87, 120, 180), width=2)
-    d.text((92, 240), item["title"], font=F(66, True), fill=WHITE)
-    d.text((96, 340), item["sub"], font=F(34), fill=(160, 199, 235))
+    draw_mixed(d, (92, 240), item["title"], 66, WHITE, True)
+    draw_mixed(d, (96, 340), item["sub"], 34, (160, 199, 235), False)
     y = 465
     for paragraph in item["body"]:
-        lines = wrap(d, paragraph, F(32), 1000)
+        lines = wrap(d, paragraph, F(32), 1000, False)
         for line in lines:
-            d.text((100, y), line, font=F(32), fill=TEXT)
+            draw_mixed(d, (100, y), line, 32, TEXT, False)
             y += 54
         y += 24
     draw_market_art(d, idx)
     d.line((92, 1000, 1825, 1000), fill=(75, 87, 120, 180), width=2)
-    d.text((96, 1020), item["note"], font=F(20, True), fill=(170, 225, 220))
-    d.text((1740, 1020), f"{idx+1:02d}/08", font=F(20, True), fill=MUTED)
+    draw_mixed(d, (96, 1020), item["note"], 20, (170, 225, 220), True)
+    draw_mixed(d, (1740, 1020), f"{idx+1:02d}/08", 20, MUTED, True)
     im.save(OUT / f"scene_{idx:02d}.png", optimize=True)
 
 clips = []
