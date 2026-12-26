@@ -41,6 +41,32 @@ try {
           if (!canvasCount && !/symbol isn.t available here|symbol doesn.t exist|invalid symbol/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView chart did not render in ${frame.url()}`);
         }
       }
+      // Diagnose YouTube embeds separately from TradingView. Third-party network
+      // blocks are reported as diagnostics, not treated as site-code failures.
+      const youtubeEmbeds = await page.locator('iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"]').evaluateAll(frames =>
+        frames.map(frame => ({ src: frame.src, title: frame.title }))
+      );
+      const youtubeDiagnostics = [];
+      for (const embed of youtubeEmbeds) {
+        const frame = page.frames().find(item => item.url() === embed.src);
+        let state = "frame-not-attached";
+        let detail = "";
+        if (frame) {
+          await frame.waitForLoadState('domcontentloaded', { timeout: 10000 }).catch(() => {});
+          const bodyText = await frame.locator('body').innerText({ timeout: 3000 }).catch(() => "");
+          if (/video unavailable|this video is unavailable|playback on other websites has been disabled|error 15|error 153/i.test(bodyText)) {
+            state = "youtube-reported-unavailable";
+            detail = bodyText.slice(0, 180).replace(/\\s+/g, " ");
+          } else if (await frame.locator('.html5-video-player, #movie_player').count().catch(() => 0)) {
+            state = "player-shell-present";
+          } else {
+            state = "frame-loaded-player-unconfirmed";
+          }
+        }
+        youtubeDiagnostics.push({ src: embed.src, title: embed.title, state, detail });
+      }
+      if (file === "videos.html" && youtubeEmbeds.length === 0) failures.push(`${device.name}/videos.html: expected YouTube embed iframe(s) not found`);
+      if (file === "videos.html") console.log(`YOUTUBE ${device.name}: ${JSON.stringify(youtubeDiagnostics)}`);
       if (!response || response.status() !== 200) failures.push(`${device.name}/${file}: HTTP ${response?.status() ?? "no response"}`);
       const audit = await page.evaluate(() => {
         const header = document.querySelector('.mt-site-header');
