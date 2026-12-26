@@ -23,7 +23,7 @@ jobs:
       - name: Install FFmpeg and Hindi fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-deva
 
       - name: Set up Python
         uses: actions/setup-python@v5
