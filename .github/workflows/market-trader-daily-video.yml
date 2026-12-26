@@ -1,0 +1,45 @@
+name: Market Trader Daily Video (GitHub Free Renderer)
+
+on:
+  push:
+    branches:
+      - cmd/github-video-26-dec-2026
+    paths:
+      - "scripts/render_market_trader_daily_video.py"
+      - ".github/workflows/market-trader-daily-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install rendering library
+        run: python -m pip install --upgrade pip pillow
+
+      - name: Render silent 16:9 market update
+        run: python scripts/render_market_trader_daily_video.py
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: Market-Trader-Crypto-Forex-Weekend-Update-26-Dec-2026
+          path: output/Market-Trader-Crypto-Forex-Weekend-Update-26-Dec-2026.mp4
+          if-no-files-found: error
+          retention-days: 14
