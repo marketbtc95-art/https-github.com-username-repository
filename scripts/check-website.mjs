@@ -31,8 +31,9 @@ for (const page of pages) {
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) fail(page + ": missing viewport meta");
 
   if (!/<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\//i.test(html)) fail(page + ": missing absolute canonical URL");
-  if (!/assets\/market-trader-final\.css/i.test(html)) fail(page + ": missing final shared design stylesheet");
-  if (!/assets\/market-trader-experience\.css\?v=20261228/i.test(html)) fail(page + ": missing current shared light-theme stylesheet");
+  if (!/assets\/market-trader-pro\.css/i.test(html)) fail(page + ": missing premium design stylesheet");
+  if (page !== "index.html" && !/assets\/market-trader-final\.css/i.test(html)) fail(page + ": missing final shared design stylesheet");
+  if (page !== "index.html" && !/assets\/market-trader-experience\.css\?v=20261228/i.test(html)) fail(page + ": missing current shared light-theme stylesheet");
   const pageIds = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]);
   const seenIds = new Set();
   for (const id of pageIds) { if (seenIds.has(id)) fail(page + ': duplicate id "' + id + '"'); seenIds.add(id); }
