@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Market Trader",
+  "short_name": "Market Trader",
+  "description": "Crypto, Forex and Gold market education, charts and videos.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=android-app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F8F7FC",
+  "theme_color": "#704C9B",
+  "categories": ["education", "finance", "news"],
+  "icons": [{
+    "src": "assets/market-trader-app-icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
