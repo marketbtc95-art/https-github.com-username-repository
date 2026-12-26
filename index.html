@@ -48,6 +48,116 @@ body :is(.wrap,main){color:#465267!important}
 @media(max-width:480px){#selected-chart-frame{height:290px}}
 </style><link rel="stylesheet" href="assets/market-trader-experience.css?v=20261228">
 <link rel="stylesheet" href="assets/market-trader-layout.css?v=20261226">
+
+<style id="home-graph-card-refinement">
+/* Home dashboard: balanced chart card and readable watchlist */
+#market.market-layout{
+  grid-template-columns:minmax(0,1fr) 292px!important;
+  gap:18px!important;
+  align-items:stretch!important;
+  margin-top:4px!important;
+}
+#selected-market-chart{
+  min-width:0!important;
+  padding:19px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  border:1px solid #DED5EA!important;
+  border-radius:18px!important;
+  background:linear-gradient(155deg,#FFFFFF 0%,#FFFFFF 76%,#FBF8FC 100%)!important;
+  box-shadow:0 12px 30px rgba(70,57,105,.085)!important;
+}
+#selected-market-chart .panel-head{
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:10px 14px!important;
+  margin:0 0 13px!important;
+  padding:0 0 13px!important;
+  border-bottom:1px solid #EEE9F4!important;
+}
+#selected-market-chart .panel-head>div{min-width:0}
+#selected-chart-title{
+  margin:0 0 4px!important;
+  color:#493765!important;
+  font-size:clamp(1.2rem,2vw,1.55rem)!important;
+  line-height:1.2!important;
+}
+#selected-chart-source{display:block;color:#77758B!important;font-size:.86rem!important;overflow-wrap:anywhere}
+#selected-chart-status{flex:0 0 auto;padding:7px 11px!important;font-size:.76rem!important}
+#selected-chart-frame{
+  display:block!important;
+  width:100%!important;
+  height:clamp(360px,36vw,470px)!important;
+  min-height:340px!important;
+  border:1px solid #EAE5F0!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+#market .side-panels{
+  min-width:0!important;
+  align-content:start!important;
+  gap:8px!important;
+  padding:17px!important;
+  border-radius:18px!important;
+}
+#market .side-panels .panel-head{
+  margin:0 0 5px!important;
+  padding:0 0 12px!important;
+  border-bottom:1px solid #EEE9F4!important;
+}
+#market .side-panels .panel-head h3{margin:0 0 3px!important;font-size:1.18rem!important}
+#market .side-panels .panel-head small{font-size:.82rem!important;line-height:1.35!important}
+#market .watch-select{
+  width:100%!important;
+  min-height:66px!important;
+  margin:0!important;
+  padding:10px!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+#market .watch-select:hover{background:#F8F5FC!important;border-color:#E7DDF1!important;transform:translateY(-1px)}
+#market .watch-select.is-selected{
+  background:linear-gradient(110deg,#F1EEFA,#F7EAF0)!important;
+  border-color:#D9CDEB!important;
+  outline:none!important;
+}
+#market .watch-select .coin{width:36px!important;height:36px!important;flex:0 0 36px!important;border:1px solid #E6DDF0}
+#market .watch-select .asset-name{min-width:0!important;text-align:left}
+#market .watch-select .asset-name>span:last-child{min-width:0}
+#market .watch-select .asset-name b{font-size:.98rem!important;color:#465267!important}
+#market .watch-select .asset-name small{display:block!important;font-size:.8rem!important;color:#77758B!important}
+#market .watch-select .price{flex:0 0 auto!important;text-align:right!important;font-size:.82rem!important;color:#704C9B!important}
+#market .watch-select .change{font-size:.75rem!important;color:#8B6BAA!important;white-space:nowrap}
+@media(max-width:1000px){
+  #market.market-layout{grid-template-columns:minmax(0,1fr) 255px!important;gap:13px!important}
+  #selected-market-chart{padding:15px!important}
+  #selected-chart-frame{height:390px!important;min-height:350px!important}
+}
+@media(max-width:760px){
+  #market.market-layout{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+  #selected-market-chart{padding:13px!important}
+  #selected-chart-frame{height:360px!important;min-height:320px!important}
+  #market .side-panels{padding:14px!important}
+}
+@media(max-width:480px){
+  #selected-market-chart{padding:11px!important;border-radius:15px!important}
+  #selected-market-chart .panel-head{align-items:flex-start!important}
+  #selected-chart-status{font-size:.7rem!important}
+  #selected-chart-frame{height:320px!important;min-height:290px!important}
+  #market .watch-select{min-height:62px!important;padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#market .watch-select{transition:none!important}}
+</style>
+
 </head>
 <body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="social.html">Social Hub</a><a href="indicators.html">Indicators Store</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
