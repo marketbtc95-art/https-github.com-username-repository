@@ -32,8 +32,8 @@ html body:not(#_a):not(#_b){
 html body:not(#_a):not(#_b) :is(main,.wrap,#_t){background-color:transparent!important;background-image:none!important}
 
 /* Page bars */
-html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(7,17,31,.97)!important;border-color:var(--tt-line)!important}
-html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(7,17,31,.97)!important;border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(5,9,15,.94)!important;border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(5,9,15,.94)!important;border-color:var(--tt-line)!important}
 
 /* Large surfaces */
 html body:not(#_a):not(#_b) :is(.panel,.sidebar,.metric,.feature,.card,.mt-home-hero,.mt-hero-aside,.learn-hero,.learn-hero-panel,.learn-module,.learn-next,.learn-disclaimer,
