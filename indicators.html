@@ -80,6 +80,72 @@
 #indicator-store .is-listing-standard{margin-top:14px;padding:16px 18px;border:1px dashed #D8CDE5;border-radius:13px;background:#FCFBFE;color:#6D6878;font-size:.92rem;line-height:1.55}
 @media(max-width:640px){#indicator-store .is-product-top{display:block;padding:20px}#indicator-store .is-product-badge{display:inline-block;margin-top:12px}#indicator-store .is-product-body{padding:18px}#indicator-store .is-product-facts{grid-template-columns:1fr}#indicator-store .is-product-bottom{padding:16px 18px;align-items:stretch}#indicator-store .is-product-cta{width:100%}}
 
+
+/* INDICATORS STORE — use the available page width and reduce unused vertical space. */
+#indicator-store{
+ width:min(1440px,calc(100% - 48px));
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+ column-gap:clamp(16px,1.8vw,26px);row-gap:clamp(16px,2vw,24px);
+ align-items:start;padding:28px 0 44px;
+}
+#indicator-store>.is-hero{grid-column:1/-1;margin:0;min-width:0}
+#indicator-store>.is-section{grid-column:span 6;margin:0;min-width:0}
+#indicator-store>.is-section[aria-labelledby="product-catalogue-title"],
+#indicator-store>.is-section[aria-labelledby="marketing-team-title"]{grid-column:1/-1}
+#indicator-store>.is-section[aria-labelledby="platform-title"],
+#indicator-store>.is-section[aria-labelledby="trend-pulse-title"],
+#indicator-store>.is-section[aria-labelledby="learning-topics-title"],
+#indicator-store>.is-section[aria-labelledby="marketing-topics-title"],
+#indicator-store>.is-section[aria-labelledby="campaign-plan-title"],
+#indicator-store>.is-section[aria-labelledby="buying-title"],
+#indicator-store>.is-section[aria-labelledby="listing-title"],
+#indicator-store>.is-section[aria-labelledby="faq-title"]{grid-column:span 6}
+#indicator-store>.is-section:nth-of-type(9),
+#indicator-store>.is-section:nth-of-type(12){grid-column:span 6}
+#indicator-store .is-section-head{margin-bottom:12px}
+#indicator-store .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#indicator-store .is-platform{padding:18px}
+#indicator-store .is-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#indicator-store .is-step{padding:15px}
+#indicator-store .is-step h3{margin:8px 0 4px}
+#indicator-store .is-product-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#indicator-store .is-product-fact{padding:13px}
+#indicator-store .is-product-body{padding:20px 22px}
+#indicator-store .is-product-top{padding:20px 22px}
+#indicator-store .is-product-bottom{padding:14px 22px}
+#indicator-store .is-note{height:100%;display:flex;align-items:center}
+#indicator-store .is-specs{height:100%}
+#indicator-store .is-faq{gap:8px}
+#indicator-store details{padding:13px 15px}
+@media(max-width:1100px){
+ #indicator-store{width:calc(100% - 36px)}
+ #indicator-store .is-product-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #indicator-store{width:calc(100% - 30px);grid-template-columns:minmax(0,1fr);row-gap:18px;padding:22px 0 34px}
+ #indicator-store>.is-hero,
+ #indicator-store>.is-section,
+ #indicator-store>.is-section[aria-labelledby],
+ #indicator-store>.is-section:nth-of-type(9),
+ #indicator-store>.is-section:nth-of-type(12){grid-column:1/-1}
+ #indicator-store .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store .is-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store .is-product-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ #indicator-store{width:calc(100% - 24px);row-gap:16px;padding-top:18px}
+ #indicator-store .is-platform-grid,
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid,
+ #indicator-store .is-steps,
+ #indicator-store .is-product-facts{grid-template-columns:minmax(0,1fr)}
+ #indicator-store .is-platform{padding:16px}
+ #indicator-store .is-product-top{padding:18px}
+ #indicator-store .is-product-body{padding:16px}
+ #indicator-store .is-product-bottom{padding:14px 16px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 
