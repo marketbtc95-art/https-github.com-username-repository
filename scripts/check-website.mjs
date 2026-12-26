@@ -80,7 +80,7 @@ if (!/id="market-news"/.test(marketsHtml)) fail("markets.html: missing market ne
 if (!/India.{0,120}(?:market|Sensex|Nifty)|(?:market|Sensex|Nifty).{0,120}India/i.test(marketsHtml)) fail("markets.html: missing India market news/pulse");
 if (!/Global.{0,120}(?:market|news|S&P|Dow)|(?:market|news|S&P|Dow).{0,120}Global/i.test(marketsHtml)) fail("markets.html: missing global market news/pulse");
 if ((marketsHtml.match(/class="watch-chart-row"/g) || []).length !== 4) fail("markets.html: expected exactly four Forex/Crypto chart cards");
-if (/forex-gold|forex-silver/.test(fs.readFileSync(path.join(root, "index.html"), "utf8"))) fail("index.html: stale Gold/Silver chart anchors remain");
+if (/href=["'][^"']*(?:forex-gold|forex-silver)/i.test(fs.readFileSync(path.join(root, "index.html"), "utf8"))) fail("index.html: stale Gold/Silver chart anchors remain");
 if (!/Forex & Crypto Charts/i.test(marketsHtml)) fail("markets.html: SEO title must describe Forex and Crypto charts");
 
 const robots = path.join(root, "robots.txt");
