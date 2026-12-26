@@ -19,6 +19,7 @@ on:
       - "scripts/**"
       - "robots.txt"
       - "sitemap.xml"
+      - "service-worker.js"
       - ".github/workflows/website-quality.yml"
   workflow_dispatch:
 
