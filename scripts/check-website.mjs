@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html"];
+const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html"];
 const failures = [];
 const idsByFile = new Map();
 
@@ -61,6 +61,16 @@ for (const page of pages) {
     }
   }
 }
+
+
+const marketsHtml = fs.readFileSync(path.join(root, "markets.html"), "utf8");
+const expectedSymbols = ["BSE:SENSEX", "NSE:NIFTY", "SP:SPX", "NASDAQ:NDX", "OANDA:XAUUSD", "OANDA:XAGUSD", "BITSTAMP:BTCUSD", "COINBASE:ETHUSD"];
+for (const symbol of expectedSymbols) if (!marketsHtml.includes(encodeURIComponent(symbol))) fail("markets.html: missing chart symbol " + symbol);
+for (const category of ["india", "global", "forex", "crypto"]) {
+  const section = marketsHtml.match(new RegExp('<section class="watch-group" id="' + category + '">([\\s\\S]*?)<\\/section>'));
+  if (!section || (section[1].match(/class="watch-chart-row"/g) || []).length !== 2) fail("markets.html: " + category + " must contain exactly two chart cards");
+}
+if (/FX%3AEURUSD|FX%3AGBPUSD/.test(marketsHtml)) fail("markets.html: remove EUR/USD and GBP/USD from Forex section");
 
 const robots = path.join(root, "robots.txt");
 if (fs.existsSync(robots) && !/Sitemap:\s*https?:\/\//i.test(fs.readFileSync(robots, "utf8"))) {
