@@ -33,7 +33,7 @@ html body:not(#_a):not(#_b) :is(main,.wrap,#_t){background-color:transparent!imp
 
 /* Page bars */
 html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(7,17,31,.97)!important;border-color:var(--tt-line)!important}
-html body:not(#_a):not(#_b) :is(.mt-site-footer,footer,#_t){background:#050d17!important;border-color:var(--tt-line)!important;color:var(--tt-muted)!important}
+html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(7,17,31,.97)!important;border-color:var(--tt-line)!important}
 
 /* Large surfaces */
 html body:not(#_a):not(#_b) :is(.panel,.sidebar,.metric,.feature,.card,.mt-home-hero,.mt-hero-aside,.learn-hero,.learn-hero-panel,.learn-module,.learn-next,.learn-disclaimer,
@@ -48,8 +48,7 @@ html body:not(#_a):not(#_b) :is(.live-pill,.hero-kicker,.hero-points>span,.mt-he
  .learn-roadmap-step>b,.learn-module-tag,.learn-secondary,.secondary,.vl-kicker,.vl-stat-icon,.video-filter,.mt-market-stat,.mt-market-explore,
  .mt-pulse-date,.mt-pulse-state,.mt-pulse-numbers>div,.mt-pulse-drivers,.mt-news-tag,.market-jump a,.terminal-categories a,.terminal-live-note,.eyebrow,
  .watch-row-head,.watch-row-mark,.watch-row-status,.mt-candle-toolbar,.mt-market-candle-toolbar,.mt-timeframes button,.watch-chart-open,.watch-select,
- .quicklinks a,.is-platform-icon,.is-chip,.is-status,.is-chart-mark,.sh-btn.alt,.sh-art,.sh-icon,.sh-identity,.sh-pill,.sh-growth-highlights>div,
- .mt-footer-social a,.mt-site-footer li a,#_t){
+ .quicklinks a,.is-platform-icon,.is-chip,.is-status,.is-chart-mark,.sh-btn.alt,.sh-art,.sh-icon,.sh-identity,.sh-pill,.sh-growth-highlights>div,#_t){
  background:var(--tt-surface-2)!important;color:#d6e7fb!important;border-color:var(--tt-line)!important;box-shadow:none!important;
 }
 html body:not(#_a):not(#_b) :is(.side-link.active,.watch-select.is-selected,.video-filter.active,.video-filter[aria-pressed="true"],.mt-timeframes button.active,.mt-timeframes button.is-active,.mt-timeframes button[aria-pressed="true"],#_t){
