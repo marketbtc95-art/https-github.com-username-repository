@@ -453,6 +453,15 @@ body>footer.footer{margin-top:20px!important;background:#fff!important;border-to
 @media(prefers-reduced-motion:reduce){.watch-chart-row,.terminal-categories a{transition:none!important}}
 </style><link rel="stylesheet" href="assets/market-trader-experience.css?v=20261228">
 <link rel="stylesheet" href="assets/market-trader-layout.css?v=20261226">
+<style id="mt-market-candle-time-controls">
+.watch-chart-row .mt-market-candle-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 8px;padding:10px 12px;border:1px solid #E7E3EF;border-radius:11px;background:#F8F7FC}
+.mt-market-candle-toolbar .mt-candle-toolbar-label{font:700 .76rem/1.4 "Segoe UI",Arial,sans-serif;color:#704C9B}
+.mt-market-candle-toolbar .mt-timeframes{display:flex;gap:6px;flex-wrap:wrap}
+.mt-market-candle-toolbar .mt-timeframes button{min-width:40px;padding:6px 9px;border:1px solid #DCD2E9!important;border-radius:8px;background:#fff!important;color:#5B4B70!important;box-shadow:none!important;font:700 .72rem "Segoe UI",Arial,sans-serif;cursor:pointer}
+.mt-market-candle-toolbar .mt-timeframes button[aria-pressed="true"]{background:#704C9B!important;color:#fff!important;border-color:#704C9B!important}
+.watch-chart-row .mt-candle-footnote{margin:7px 2px 2px;font:400 .74rem/1.5 "Segoe UI",Arial,sans-serif;color:#77758B}
+@media(max-width:520px){.watch-chart-row .mt-market-candle-toolbar{align-items:flex-start}.mt-market-candle-toolbar .mt-timeframes{width:100%}.mt-market-candle-toolbar .mt-timeframes button{flex:1}}
+</style>
 </head><body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="social.html">Social Hub</a><a href="indicators.html">Indicators Store</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
 <main class="wrap">
@@ -798,5 +807,18 @@ body::after{
 .mt-market-headlines>a b{display:block;font:700 .91rem "Segoe UI",Arial,sans-serif;color:#3d3749!important}.mt-market-headlines>a small{display:block;margin-top:4px;font:400 .78rem/1.5 "Segoe UI",Arial,sans-serif;color:#777182!important}.mt-news-arrow{font-size:1.1rem;color:#8d76a8!important;transition:transform .2s}.mt-market-headlines>a:hover .mt-news-arrow{transform:translate(3px,-3px)}
 @media(max-width:760px){.mt-pulse-heading{align-items:flex-start;flex-direction:column}.mt-pulse-grid{grid-template-columns:1fr}.mt-pulse-card{padding:18px}.mt-market-headlines{padding:15px}.mt-market-headlines>a{grid-template-columns:65px 1fr 15px;gap:9px}.mt-market-headlines>a b{font-size:.82rem}.mt-market-headlines>a small{font-size:.72rem}}
 </style>
+<script id="mt-market-candle-time">
+(()=>{const frames=[...document.querySelectorAll(".watch-row-chart")];const intervals=[["15","15m"],["60","1H"],["240","4H"],["D","1D"],["W","1W"]];
+frames.forEach(frame=>{const card=frame.closest(".watch-chart-row");if(!card||card.querySelector(".mt-market-candle-toolbar"))return;
+const toolbar=document.createElement("div");toolbar.className="mt-market-candle-toolbar";toolbar.setAttribute("aria-label","Candle timeframe controls");
+const label=document.createElement("span");label.className="mt-candle-toolbar-label";label.textContent="Candle timeframe";
+const group=document.createElement("div");group.className="mt-timeframes";group.setAttribute("role","group");group.setAttribute("aria-label","Select candle timeframe");
+const initial=new URL(frame.src).searchParams.get("interval")||"D";
+intervals.forEach(([value,name])=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.setAttribute("aria-pressed",String(initial===value));b.addEventListener("click",()=>{const url=new URL(frame.src);url.searchParams.set("interval",value);url.searchParams.set("timezone","Asia/Kolkata");frame.src=url.toString();group.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const status=card.querySelector(".watch-row-status");if(status)status.textContent=name+" · IST";});group.appendChild(b);});
+toolbar.append(label,group);frame.insertAdjacentElement("beforebegin",toolbar);
+const note=document.createElement("p");note.className="mt-candle-footnote";note.textContent="Candle date & time bottom time-axis par dikhega. Candle par hover ya tap karke exact timestamp dekhein · Time zone: IST (Asia/Kolkata).";frame.insertAdjacentElement("afterend",note);
+});
+})();
+</script>
 </body>
 </html>
