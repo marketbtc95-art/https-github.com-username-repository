@@ -99,7 +99,7 @@ html body:not(.pro) main :is(h1,h2,h3,h4,strong,b) { color:var(--p-ink)!importan
 html body:not(.pro) main :is(p,li,small) { color:var(--p-mut)!important; }
 html body:not(.pro) main :is(.eyebrow,.learn-kicker,.vl-kicker,.mt-market-kicker,.is-kicker,.sh-kicker) { color:var(--p-up)!important; letter-spacing:.16em!important; font-weight:700!important; }
 html body:not(.pro) main :is(a:not(.mt-nav-cta)) { transition:color .18s ease,border-color .18s ease,transform .18s ease; }
-html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { background:linear-gradient(125deg,rgba(31,214,160,.07),rgba(233,196,106,.035) 52%,var(--p-card))!important; border:1px solid var(--p-line)!important; border-radius:20px!important; box-shadow:0 24px 60px rgba(0,0,0,.28)!important; margin-top:34px!important; padding:clamp(26px,4vw,48px)!important; color:var(--p-ink)!important; }
+html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; margin-top:34px!important; padding:clamp(26px,4vw,48px) 0!important; color:var(--p-ink)!important; }
 html body:not(.pro) main :is(.hero h1,.learn-hero h1,.vl-hero h1,.mt-market-hero h1,.is-hero h1,.sh-hero h1) { color:var(--p-ink)!important; font-size:clamp(36px,5.2vw,62px)!important; line-height:1.06!important; letter-spacing:-.035em!important; margin:12px 0 18px!important; }
 html body:not(.pro) main :is(.hero h1 em,.learn-hero h1 em,.vl-hero h1 em,.mt-market-hero h1 em,.is-hero h1 em,.sh-hero h1 em) { color:var(--p-gold)!important; font-style:normal!important; }
 html body:not(.pro) main :is(.hero p,.learn-hero p,.vl-hero p,.mt-market-hero p,.is-hero p,.sh-hero p) { color:var(--p-mut)!important; line-height:1.75!important; }
@@ -148,7 +148,7 @@ html body:not(.pro) .mt-footer-social a,html body:not(.pro) .mt-footer-links a {
 html body:not(.pro) .mt-footer-social a:hover,html body:not(.pro) .mt-footer-links a:hover { color:var(--p-gold)!important; }
 @media(max-width:900px){
  html body:not(.pro) main { width:min(100% - 28px,1240px)!important; padding-bottom:48px!important; }
- html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { margin-top:20px!important; padding:22px!important; }
+ html body:not(.pro) main :is(.hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero) { margin-top:20px!important; padding:22px 0!important; }
  html body:not(.pro) main :is(.grid,.learn-module-grid,.is-platform-grid,.is-steps,.sh-grid,.sh-growth-grid,.mt-pulse-grid,.featured) { grid-template-columns:1fr!important; }
  html body:not(.pro) .mt-footer-inner { grid-template-columns:1fr!important; }
 }
