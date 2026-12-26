@@ -1,0 +1,46 @@
+name: Market Trader 26 Dec Hindi Voiceover Finalizer
+on:
+  push:
+    branches:
+      - cmd/github-video-26-dec-2026
+    paths:
+      - "voiceovers/weekend-update-26-dec-2026.txt"
+      - "scripts/finalize_weekend_update_voiceover.py"
+      - ".github/workflows/market-trader-26-dec-voiceover.yml"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  voiceover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified silent video from render run
+        uses: actions/download-artifact@v4
+        with:
+          name: Market-Trader-Crypto-Forex-Weekend-Update-26-Dec-2026
+          path: input
+          repository: marketbtc95-art/https-github.com-username-repository
+          run-id: 51945062542
+          github-token: ${{ github.token }}
+      - name: Install FFmpeg and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Generate natural Hindi male neural narration
+        run: |
+          edge-tts --voice hi-IN-MadhurNeural --rate=+2% --file voiceovers/weekend-update-26-dec-2026.txt --write-media output/Market-Trader-Weekend-Update-26-Dec-2026-Voiceover.mp3
+      - name: Combine narration with silent video and verify streams
+        run: python scripts/finalize_weekend_update_voiceover.py
+      - name: Upload final private review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Market-Trader-26-Dec-2026-Final-Review
+          path: |
+            output/Market-Trader-Crypto-Forex-Weekend-Update-26-Dec-2026-Final.mp4
+            output/Market-Trader-Weekend-Update-26-Dec-2026-Voiceover.mp3
+          if-no-files-found: error
+          retention-days: 14
