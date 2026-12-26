@@ -32,7 +32,7 @@ try {
         }
       });
       for (const frame of page.frames()) {
-        if (/tradingview\\.com/.test(frame.url())) {
+        if (/tradingview\.com/.test(frame.url())) {
           await frame.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
           const frameText = await frame.locator('body').innerText({ timeout: 5000 }).catch(() => '');
           if (/symbol isn.t available here|symbol doesn.t exist|invalid symbol/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView symbol unavailable in ${frame.url()}`);
@@ -50,6 +50,11 @@ try {
         background: getComputedStyle(document.body).backgroundColor,
         title: document.title,
         viewport: Boolean(document.querySelector('meta[name="viewport"]')),
+        colorScheme: getComputedStyle(document.documentElement).colorScheme,
+        duplicateIds: (() => { const ids = [...document.querySelectorAll('[id]')].map(el => el.id); return ids.filter((id, i) => ids.indexOf(id) !== i); })(),
+        canonical: Boolean(document.querySelector('link[rel="canonical"][href^="https://"]')),
+        finalStylesheet: Boolean(document.querySelector('link[href*="market-trader-final.css"]')),
+        untitledFrames: [...document.querySelectorAll('iframe')].filter(frame => !frame.title).length,
         menuButton: Boolean(document.querySelector('#menu')),
         menuLinksDisplay: document.querySelector('#navlinks') ? getComputedStyle(document.querySelector('#navlinks')).display : null,
       }));
@@ -58,6 +63,11 @@ try {
       }
       if (!audit.font.toLowerCase().includes("times new roman")) failures.push(`${device.name}/${file}: Times New Roman not applied (${audit.font})`);
       if (!audit.viewport) failures.push(`${device.name}/${file}: viewport meta missing`);
+      if (audit.colorScheme !== "light") failures.push(`${device.name}/${file}: color scheme is ${audit.colorScheme}, expected light`);
+      if (audit.duplicateIds.length) failures.push(`${device.name}/${file}: duplicate IDs ${audit.duplicateIds.join(", ")}`);
+      if (!audit.canonical) failures.push(`${device.name}/${file}: canonical URL missing`);
+      if (!audit.finalStylesheet) failures.push(`${device.name}/${file}: final shared stylesheet missing`);
+      if (audit.untitledFrames) failures.push(`${device.name}/${file}: ${audit.untitledFrames} iframe(s) missing title`);
       if (device.name === 'mobile' && audit.menuButton && audit.menuLinksDisplay !== 'none') failures.push(`${device.name}/${file}: mobile navigation should start collapsed`);
       if (pageErrors.length) failures.push(`${device.name}/${file}: browser errors: ${pageErrors.join("; ")}`);
       await page.evaluate(() => window.scrollTo(0, 0));

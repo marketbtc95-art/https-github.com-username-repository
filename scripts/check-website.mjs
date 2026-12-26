@@ -30,6 +30,14 @@ for (const page of pages) {
   if (!/<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+["']/i.test(html)) fail(page + ": missing meta description");
   if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) fail(page + ": missing viewport meta");
 
+  if (!/<link\b[^>]*rel=["']canonical["'][^>]*href=["']https:\/\//i.test(html)) fail(page + ": missing absolute canonical URL");
+  if (!/assets\/market-trader-final\.css/i.test(html)) fail(page + ": missing final shared design stylesheet");
+  const pageIds = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]);
+  const seenIds = new Set();
+  for (const id of pageIds) { if (seenIds.has(id)) fail(page + ': duplicate id "' + id + '"'); seenIds.add(id); }
+  for (const image of html.matchAll(/<img\b([^>]*)>/gi)) if (!/\balt=["'][^"']*["']/i.test(image[1])) fail(page + ": image missing alt text");
+  for (const frame of html.matchAll(/<iframe\b([^>]*)>/gi)) if (!/\btitle=["'][^"']+["']/i.test(frame[1])) fail(page + ": iframe missing accessible title");
+
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const raw = match[1];
     const target = localPath(raw, page);
