@@ -112,3 +112,8 @@ body :is(.mt-market-pulse-section,.mt-market-headlines,.watch-group){scroll-marg
  body :is(.mt-pulse-grid,.watch-chart-list){grid-template-columns:minmax(0,1fr)!important}
  body :is(.mt-pulse-heading,.mt-market-hero){align-items:flex-start!important}
 }
+
+/* Footer brand logo */
+body .mt-site-footer .mt-footer-logo-link{display:inline-flex;align-items:center;max-width:230px;margin:0 0 5px;text-decoration:none!important}
+body .mt-site-footer .mt-footer-logo{display:block;width:min(220px,100%);height:auto;max-height:66px;object-fit:contain;object-position:left center}
+@media(max-width:600px){body .mt-site-footer .mt-footer-logo-link{max-width:190px}body .mt-site-footer .mt-footer-logo{max-height:58px}}
