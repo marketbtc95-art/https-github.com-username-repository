@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html", "indicators.html"];
+const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html", "indicators.html", "social.html"];
 const failures = [];
 const idsByFile = new Map();
 
