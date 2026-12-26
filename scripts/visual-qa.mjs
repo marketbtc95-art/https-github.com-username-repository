@@ -26,7 +26,8 @@ try {
       // Scroll through lazy-loaded chart embeds before capturing the page.
       for (const iframe of await page.locator('iframe').all()) {
         await iframe.scrollIntoViewIfNeeded();
-        const frame = await iframe.contentFrame();
+        const handle = await iframe.elementHandle();
+        const frame = handle ? await handle.contentFrame() : null;
         if (frame) {
           await frame.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
           await frame.waitForTimeout(3500);
