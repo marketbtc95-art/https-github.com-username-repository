@@ -22,7 +22,14 @@ try {
       const pageErrors = [];
       page.on("pageerror", error => pageErrors.push(error.message));
       const response = await page.goto(base + file, { waitUntil: "domcontentloaded", timeout: 45000 });
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(500);
+      // Scroll through lazy-loaded chart embeds before capturing the page.
+      await page.locator('iframe').evaluateAll(async frames => {
+        for (const frame of frames) {
+          frame.scrollIntoView({ block: 'center' });
+          await new Promise(resolve => setTimeout(resolve, 1400));
+        }
+      });
       if (!response || response.status() !== 200) failures.push(`${device.name}/${file}: HTTP ${response?.status() ?? "no response"}`);
       const audit = await page.evaluate(() => ({
         width: window.innerWidth,
@@ -32,15 +39,26 @@ try {
         background: getComputedStyle(document.body).backgroundColor,
         title: document.title,
         viewport: Boolean(document.querySelector('meta[name="viewport"]')),
+        menuButton: Boolean(document.querySelector('#menu')),
+        menuLinksDisplay: document.querySelector('#navlinks') ? getComputedStyle(document.querySelector('#navlinks')).display : null,
       }));
       if (audit.documentWidth > audit.width + 2 || audit.bodyWidth > audit.width + 2) {
         failures.push(`${device.name}/${file}: horizontal overflow (${audit.documentWidth}px document in ${audit.width}px viewport)`);
       }
       if (!audit.font.toLowerCase().includes("times new roman")) failures.push(`${device.name}/${file}: Times New Roman not applied (${audit.font})`);
       if (!audit.viewport) failures.push(`${device.name}/${file}: viewport meta missing`);
+      if (device.name === 'mobile' && audit.menuButton && audit.menuLinksDisplay !== 'none') failures.push(`${device.name}/${file}: mobile navigation should start collapsed`);
       if (pageErrors.length) failures.push(`${device.name}/${file}: browser errors: ${pageErrors.join("; ")}`);
       const shot = path.join(out, `${device.name}-${file.replace(".html", "")}.png`);
-      await page.screenshot({ path: shot, fullPage: true, animations: "disabled" });
+      await page.screenshot({ path: shot, fullPage: true, animations: 'disabled' });
+      if (device.name === 'mobile' && audit.menuButton) {
+        await page.locator('#menu').click();
+        const opened = await page.locator('#navlinks').evaluate(el => getComputedStyle(el).display !== 'none');
+        if (!opened) failures.push(`${device.name}/${file}: mobile navigation did not open`);
+        await page.locator('#menu').click();
+        const closed = await page.locator('#navlinks').evaluate(el => getComputedStyle(el).display === 'none');
+        if (!closed) failures.push(`${device.name}/${file}: mobile navigation did not close`);
+      }
       console.log(`VISUAL ${device.name} ${file}: ${JSON.stringify(audit)}`);
       await page.close();
     }
