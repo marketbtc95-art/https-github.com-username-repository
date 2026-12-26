@@ -16,9 +16,14 @@ MUTED = (182, 192, 211)
 GREEN = (67, 207, 164)
 RED = (231, 116, 128)
 
-font_paths = glob.glob("/usr/share/fonts/truetype/noto/*Devanagari*")
-regular = next((p for p in font_paths if "Regular" in p), "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-bold = next((p for p in font_paths if "Bold" in p), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+regular = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+bold = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+if not Path(regular).exists():
+    regular = "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf"
+if not Path(bold).exists():
+    bold = regular
+if not Path(regular).exists():
+    raise FileNotFoundError("A Devanagari-capable font is required; refusing to render missing-glyph boxes.")
 
 def F(size, is_bold=False):
     return ImageFont.truetype(bold if is_bold else regular, size)
