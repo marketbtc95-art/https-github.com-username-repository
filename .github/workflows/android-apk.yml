@@ -41,6 +41,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The legacy "tools" SDK package no longer exists in Google's
+          # current repository; installing it makes setup-android fail.
+          packages: platform-tools
 
       - name: Install pinned Capacitor dependencies
         run: npm install --no-audit --no-fund
