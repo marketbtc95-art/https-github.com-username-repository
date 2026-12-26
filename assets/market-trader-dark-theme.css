@@ -1,0 +1,40 @@
+/* Market Trader — Premium Dark Theme */
+:root{color-scheme:dark!important;--mt-dark-bg:#10111A;--mt-dark-surface:#191B29;--mt-dark-raised:#222438;--mt-dark-border:#34364D;--mt-dark-text:#F2F1F7;--mt-dark-muted:#B8B8CA;--mt-purple:#A98AD8;--mt-blue:#78A9E8;--mt-rose:#E58CA8;--mt-coral:#F09A91;--mt-amber:#F2C66D;--mt-brand-gradient:linear-gradient(112deg,#805DB5 0%,#4777B8 52%,#C16B83 100%)}
+html,body{color-scheme:dark!important;background:#10111A!important;background-image:radial-gradient(ellipse at 8% 0%,rgba(112,76,155,.18),transparent 36%),radial-gradient(ellipse at 96% 12%,rgba(71,119,184,.13),transparent 32%)!important;color:var(--mt-dark-text)!important}
+body,body *{color-scheme:dark}
+body :is(p,li,small,label,figcaption,.muted,.lead,.disclaimer,.is-lead,.intro,.description){color:var(--mt-dark-muted)!important}
+body :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.card-title){color:#D7C5F2!important}
+body :is(header,.topbar,.top,.head,.nav,.navbar,.site-header,.mt-site-header,.mt-main-nav){background:rgba(20,21,33,.97)!important;color:var(--mt-dark-text)!important;border-color:var(--mt-dark-border)!important;box-shadow:0 7px 24px rgba(0,0,0,.24)!important}
+body :is(.card,.panel,.feature,.metric,.social,.note,.hero-card,.home-chart-card,.video-card,.lesson-card,.content-card,.faq-item,.faq-list details,.callout,.final-cta,.mt-pulse-card,.mt-market-headlines,.mt-market-hero,.mt-market-hero-side,.hero-card,.is-hero,.is-card,.is-product-card,.is-standard-card,.is-faq,.is-panel,.is-feature){background:linear-gradient(145deg,#202234,#191B29 72%)!important;color:var(--mt-dark-text)!important;border:1px solid var(--mt-dark-border)!important;box-shadow:0 10px 28px rgba(0,0,0,.24)!important}
+body :is(.card,.panel,.feature,.metric,.social,.home-chart-card,.video-card,.lesson-card){border-top:3px solid #805DB5!important}
+body :is(a:not(.btn):not(.cta):not(.mt-nav-cta)){color:var(--mt-blue)!important}
+body :is(.btn,.cta,.primary-btn,.button-primary,.mt-nav-cta,button,.play,.play-button){background:var(--mt-brand-gradient)!important;color:#fff!important;border:1px solid transparent!important}
+body :is(.btn.alt,.button-secondary,.hero-actions a.secondary){background:#25263A!important;color:#D7C5F2!important;border:1px solid #514668!important}
+body :is(.tag,.status,.badge,.live-pill,.symbols span,.market-tabs a,.is-kicker,.eyebrow,.kicker){background:#302940!important;color:#E0C8F1!important;border-color:#514668!important}
+body :is(input,textarea,select){background:#171927!important;color:#F2F1F7!important;border:1px solid #45465D!important}
+body :is(.mt-site-footer,.footer,.foot,footer){background:#151624!important;color:var(--mt-dark-muted)!important;border-top:2px solid #805DB5!important}
+body :is(.mt-site-footer a,footer a){color:#AFCDF5!important}
+body :is(iframe,.chart-frame,.home-chart-frame,.market-chart-card,.watch-row-chart){background:#171927!important;border-color:var(--mt-dark-border)!important}
+body :is(.mt-home-hero,#indicator-store .is-hero,.mt-hero-aside,.mt-hero-points span){background:linear-gradient(125deg,#202234,#292238 58%,#252039)!important;color:var(--mt-dark-text)!important;border-color:var(--mt-dark-border)!important}
+body :is(.mt-home-hero p,.mt-hero-aside p,#indicator-store .is-lead){color:var(--mt-dark-muted)!important}
+body :focus-visible{outline:3px solid var(--mt-amber)!important;outline-offset:3px!important}
+
+/* Final consistency layer: loaded after legacy page-level styles. */
+html,body{color-scheme:dark!important;background:#10111A!important;color:#F2F1F7!important}
+body{font-family:"Times New Roman",Times,serif!important;line-height:1.55!important}
+body :is(.mt-site-header,.nav,.top,.head,.navbar,.site-header){position:sticky!important;top:0!important;z-index:1000!important;background:rgba(20,21,33,.98)!important;color:#F2F1F7!important;border-color:#34364D!important;backdrop-filter:blur(14px)}
+body :is(.mt-site-header,.nav,.top,.head,.navbar,.site-header) :is(a,button){color:#F2F1F7!important}
+body :is(main,.wrap,.container,.page,.content,.section,.hero,.layout){background-color:transparent!important;color:#F2F1F7!important}
+body :is(.card,.panel,.note,.hero-card,.home-chart-card,.trust-strip,.callout,.final-cta,.video-card,.lesson-card,.content-card,.feature,.metric,.social,.faq-item,.is-section,.is-product-card){background:linear-gradient(145deg,#202234,#191B29 72%)!important;color:#F2F1F7!important;border-color:#34364D!important}
+body :is(.card,.panel,.note,.hero-card,.home-chart-card,.trust-strip,.callout,.final-cta,.video-card,.lesson-card,.content-card,.feature,.metric,.social,.faq-item,.is-section,.is-product-card) :is(p,li,small,label,span){color:#C5C4D2!important}
+body :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title){color:#D7C5F2!important}
+body :is(p,li,small,label,figcaption,.muted,.lead,.disclaimer,.intro,.description){color:#C5C4D2!important}
+body a:not(.btn):not(.cta):not(.mt-nav-cta){color:#91B9F0!important}
+body :is(input,textarea,select,.watch-select){background:#171927!important;color:#F2F1F7!important;border-color:#45465D!important}
+body :is(.links.open,.navlinks.open,.menu){background:#191B29!important;color:#F2F1F7!important;border-color:#45465D!important}
+body :is(.mt-site-footer,.footer,.foot,footer){position:static!important;inset:auto!important;transform:none!important;background:#151624!important;color:#C5C4D2!important;border-top:2px solid #805DB5!important}
+body :is(.mt-site-footer,footer,.footer,.foot) a{color:#AFCDF5!important}
+body :is(.brand-logo,.mt-brand img,.mt-footer-logo){background:transparent!important;object-fit:contain!important}
+body :is(iframe,.chart,.chart-frame,.home-chart-frame,.market-chart-card,.tradingview-widget-container){background:#171927!important;border-color:#34364D!important}
+body :focus-visible{outline:3px solid #F2C66D!important;outline-offset:3px!important}
+@media(max-width:800px){body :is(.links.open,.navlinks.open){background:#191B29!important}body :is(.mt-site-header,.nav,.top,.head,.navbar,.site-header){top:0!important}}

@@ -59,10 +59,97 @@
 #indicator-store details p{margin:10px 0 0;color:#697589}
 @media(max-width:760px){#indicator-store .is-hero{grid-template-columns:1fr}#indicator-store .is-platform-grid{grid-template-columns:1fr}#indicator-store .is-steps{grid-template-columns:1fr}}
 @media(max-width:480px){#indicator-store{width:calc(100% - 28px);padding-top:23px}#indicator-store .is-platform{padding:19px}}
+
+/* Standard product listing card: every future product uses the same information hierarchy. */
+#indicator-store .is-product-listing{overflow:hidden;border:1px solid #E5DDEE;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(61,49,80,.075)}
+#indicator-store .is-product-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px;background:linear-gradient(120deg,#F8F7FC 0%,#FBEFF2 58%,#fff 100%);border-bottom:1px solid #E5DDEE}
+#indicator-store .is-product-top h3{margin:7px 0 6px;color:#3D3150;font-size:clamp(1.3rem,2.5vw,1.8rem)}
+#indicator-store .is-product-top p{margin:0;color:#6D6878;line-height:1.55}
+#indicator-store .is-product-badge{flex:0 0 auto;padding:7px 11px;border:1px solid #E5DDEE;border-radius:99px;background:#fff;color:#704C9B;font-size:.78rem;font-weight:700}
+#indicator-store .is-product-body{padding:24px 26px}
+#indicator-store .is-product-summary{margin:0 0 19px;color:#6D6878;line-height:1.65}
+#indicator-store .is-product-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#indicator-store .is-product-fact{min-width:0;padding:15px;border:1px solid #E5DDEE;border-radius:13px;background:#fff}
+#indicator-store .is-product-fact h4{margin:0 0 7px;color:#704C9B;font-size:.98rem}
+#indicator-store .is-product-fact p{margin:0;color:#6D6878;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+#indicator-store .is-product-fact .is-pending{color:#98546A;font-weight:700}
+#indicator-store .is-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:17px 26px;background:#F8F7FC;border-top:1px solid #E5DDEE}
+#indicator-store .is-product-bottom p{margin:0;color:#6D6878;font-size:.9rem}
+#indicator-store .is-product-cta{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #704C9B;border-radius:10px;background:#704C9B;color:#fff;font-weight:700;text-decoration:none}
+#indicator-store .is-product-cta[aria-disabled="true"]{background:#fff;color:#704C9B;cursor:not-allowed;pointer-events:none}
+#indicator-store .is-listing-standard{margin-top:14px;padding:16px 18px;border:1px dashed #D8CDE5;border-radius:13px;background:#FCFBFE;color:#6D6878;font-size:.92rem;line-height:1.55}
+@media(max-width:640px){#indicator-store .is-product-top{display:block;padding:20px}#indicator-store .is-product-badge{display:inline-block;margin-top:12px}#indicator-store .is-product-body{padding:18px}#indicator-store .is-product-facts{grid-template-columns:1fr}#indicator-store .is-product-bottom{padding:16px 18px;align-items:stretch}#indicator-store .is-product-cta{width:100%}}
+
+
+/* INDICATORS STORE — use the available page width and reduce unused vertical space. */
+#indicator-store{
+ width:min(1440px,calc(100% - 48px));
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+ column-gap:clamp(16px,1.8vw,26px);row-gap:clamp(16px,2vw,24px);
+ align-items:start;padding:28px 0 44px;
+}
+#indicator-store>.is-hero{grid-column:1/-1;margin:0;min-width:0}
+#indicator-store>.is-section{grid-column:span 6;margin:0;min-width:0}
+#indicator-store>.is-section[aria-labelledby="product-catalogue-title"],
+#indicator-store>.is-section[aria-labelledby="marketing-team-title"]{grid-column:1/-1}
+#indicator-store>.is-section[aria-labelledby="platform-title"],
+#indicator-store>.is-section[aria-labelledby="trend-pulse-title"],
+#indicator-store>.is-section[aria-labelledby="learning-topics-title"],
+#indicator-store>.is-section[aria-labelledby="marketing-topics-title"],
+#indicator-store>.is-section[aria-labelledby="campaign-plan-title"],
+#indicator-store>.is-section[aria-labelledby="buying-title"],
+#indicator-store>.is-section[aria-labelledby="listing-title"],
+#indicator-store>.is-section[aria-labelledby="faq-title"]{grid-column:span 6}
+#indicator-store>.is-section:nth-of-type(9),
+#indicator-store>.is-section:nth-of-type(12){grid-column:span 6}
+#indicator-store .is-section-head{margin-bottom:12px}
+#indicator-store .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#indicator-store .is-platform{padding:18px}
+#indicator-store .is-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#indicator-store .is-step{padding:15px}
+#indicator-store .is-step h3{margin:8px 0 4px}
+#indicator-store .is-product-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#indicator-store .is-product-fact{padding:13px}
+#indicator-store .is-product-body{padding:20px 22px}
+#indicator-store .is-product-top{padding:20px 22px}
+#indicator-store .is-product-bottom{padding:14px 22px}
+#indicator-store .is-note{height:100%;display:flex;align-items:center}
+#indicator-store .is-specs{height:100%}
+#indicator-store .is-faq{gap:8px}
+#indicator-store details{padding:13px 15px}
+@media(max-width:1100px){
+ #indicator-store{width:calc(100% - 36px)}
+ #indicator-store .is-product-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #indicator-store{width:calc(100% - 30px);grid-template-columns:minmax(0,1fr);row-gap:18px;padding:22px 0 34px}
+ #indicator-store>.is-hero,
+ #indicator-store>.is-section,
+ #indicator-store>.is-section[aria-labelledby],
+ #indicator-store>.is-section:nth-of-type(9),
+ #indicator-store>.is-section:nth-of-type(12){grid-column:1/-1}
+ #indicator-store .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store .is-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #indicator-store .is-product-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ #indicator-store{width:calc(100% - 24px);row-gap:16px;padding-top:18px}
+ #indicator-store .is-platform-grid,
+ #indicator-store>.is-section[aria-labelledby="marketing-team-title"] .is-platform-grid,
+ #indicator-store .is-steps,
+ #indicator-store .is-product-facts{grid-template-columns:minmax(0,1fr)}
+ #indicator-store .is-platform{padding:16px}
+ #indicator-store .is-product-top{padding:18px}
+ #indicator-store .is-product-body{padding:16px}
+ #indicator-store .is-product-bottom{padding:14px 16px}
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/market-trader-trading-theme.css?v=20261226">
-<meta name="theme-color" content="#07111f">
+
+
 </head>
 <body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="indicators.html" aria-current="page">Indicators Store</a><a href="social.html">Social Hub</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
@@ -93,6 +180,30 @@
 </div>
 </div>
 </section>
+
+<section class="is-section" aria-labelledby="product-catalogue-title">
+<div class="is-section-head"><h2 id="product-catalogue-title">Product catalogue</h2><p>Every indicator uses the same clear product-listing format, so visitors can compare products without missing important details.</p></div>
+<article class="is-product-listing" aria-labelledby="trend-pulse-listing-title">
+<div class="is-product-top">
+<div><span class="is-kicker">Market Trader · Featured indicator</span><h3 id="trend-pulse-listing-title">Market Trader Trend Pulse PRO</h3><p>Trend-following decision-support indicator with momentum confirmation and chart-based risk references.</p></div>
+<span class="is-product-badge">In development · Not for sale</span>
+</div>
+<div class="is-product-body">
+<p class="is-product-summary">A structured view of trend direction, momentum, candle-close signal conditions and volatility-based reference levels. The indicator does not place trades and does not guarantee results.</p>
+<div class="is-product-facts">
+<div class="is-product-fact"><h4>Platform compatibility</h4><p><strong>TradingView:</strong> Pine Script prototype; static source checks passed, Pine Editor/live-chart and alert QA pending.<br><strong>MT4:</strong> Separate version in development; compatibility testing pending.<br><strong>MT5:</strong> Separate version in development; source recovery and terminal QA pending.</p></div>
+<div class="is-product-fact"><h4>Markets &amp; timeframes</h4><p>Crypto and Forex are planned use cases. Exact supported symbols, brokers/data feeds and tested timeframes will be published only after platform testing.</p></div>
+<div class="is-product-fact"><h4>Features &amp; configuration</h4><p>EMA 21/55 trend context; RSI; ADX with +DI/−DI; candle-close BUY/SELL conditions; optional higher-timeframe filter; ATR trailing-stop reference; entry and 1R/2R/3R levels; dashboard and optional alerts. Availability may differ by platform version until feature parity is verified.</p></div>
+<div class="is-product-fact"><h4>Files &amp; installation</h4><p>TradingView script and setup guide are being prepared. MT4/MT5 file formats, included files, installation steps and terminal requirements will be confirmed separately for each tested release.</p></div>
+<div class="is-product-fact"><h4>Price &amp; subscription licence</h4><p>Monthly subscription model selected. <span class="is-pending">Final INR price, licence terms, renewal/cancellation rules, updates and refund policy are pending.</span> No payment is being accepted.</p></div>
+<div class="is-product-fact"><h4>Risk information &amp; evidence</h4><p>Signals can fail; ranging markets, spread, slippage, data-feed differences and news volatility can affect outcomes. No verified win rate, return or performance claim is published. This is a decision-support tool, not financial advice.</p></div>
+</div>
+<div class="is-listing-standard"><strong>Standard applied:</strong> Future product listings will show these same six information groups, with separate platform versions wherever compatibility or features differ. Unverified details will remain marked as pending rather than being guessed.</div>
+</div>
+<div class="is-product-bottom"><p>Store status: preview only. Product QA and commercial terms are not complete.</p><span class="is-product-cta" aria-disabled="true">Checkout not available</span></div>
+</article>
+</section>
+
 <section class="is-section" aria-labelledby="learning-topics-title">
 <div class="is-section-head"><h2 id="learning-topics-title">Learn how to use Trend Pulse PRO</h2><p>Product education topics planned for the guide, tutorials and launch campaign.</p></div>
 <div class="is-platform-grid">
@@ -156,4 +267,5 @@
 </div></footer>
 <script id="mt-header-navigation">(function(){var b=document.querySelector('.mt-menu-toggle'),n=document.getElementById('mt-main-nav');if(!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('is-open',open);});n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});})();</script>
 <script src="assets/app-install.js" defer></script>
+<link rel="stylesheet" href="assets/market-trader-dark-theme.css?v=20261226">
 </body></html>
