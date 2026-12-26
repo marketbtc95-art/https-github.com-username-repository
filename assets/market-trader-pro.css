@@ -298,3 +298,71 @@ html body:not(#_a):not(#_b) main iframe.chart-frame {
   border:1px solid rgba(148,178,214,.18)!important;
   border-radius:12px!important;
 }
+
+
+/* ---------- Unified homepage-matched premium terminal theme for every inner page ---------- */
+/* Keep the homepage (.pro) as the visual source of truth; normalize legacy inner-page skins. */
+html body:not(.pro){
+  color-scheme:dark!important;
+  background:
+    radial-gradient(900px 420px at 75% -80px,rgba(31,214,160,.09),transparent 70%),
+    radial-gradient(700px 380px at 5% -60px,rgba(233,196,106,.07),transparent 70%),
+    #05090f!important;
+  color:#f1f5fa!important;
+  font-family:"Times New Roman",Times,serif!important;
+}
+html body:not(.pro) main{
+  color:#f1f5fa!important;
+}
+html body:not(.pro) main :is(h1,h2,h3,h4,h5,h6,strong,b,summary,legend){
+  color:#f1f5fa!important;
+  -webkit-text-fill-color:#f1f5fa!important;
+}
+html body:not(.pro) main :is(p,li,small,label,figcaption,dt,dd,blockquote){
+  color:#a9b8cc!important;
+  -webkit-text-fill-color:#a9b8cc!important;
+}
+html body:not(.pro) main :is(a:not(.pro-btn):not(.mt-nav-cta)){
+  color:#75d9bb!important;
+  -webkit-text-fill-color:#75d9bb!important;
+}
+html body:not(.pro) main :is([class*="hero"],[class*="feature"],[class*="card"],[class*="panel"],[class*="module"],[class*="step"],[class*="tile"],[class*="terminal"],[class*="growth"],[class*="post"],[class*="platform"],[class*="callout"],[class*="highlight"],[class*="overview"],[class*="category"],[class*="resource"],[class*="lesson"],[class*="video-item"]){
+  color:#f1f5fa!important;
+  background:linear-gradient(180deg,#101a29 0%,#0b121d 100%)!important;
+  border-color:rgba(148,178,214,.18)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.25)!important;
+}
+html body:not(.pro) main :is([class*="hero"],[class*="feature"],[class*="card"],[class*="panel"],[class*="module"],[class*="step"],[class*="tile"],[class*="terminal"],[class*="growth"],[class*="post"],[class*="platform"],[class*="callout"],[class*="highlight"],[class*="overview"],[class*="category"],[class*="resource"],[class*="lesson"],[class*="video-item"]) :is(h1,h2,h3,h4,h5,h6,strong,b){
+  color:#f1f5fa!important;-webkit-text-fill-color:#f1f5fa!important;
+}
+html body:not(.pro) main :is(.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"],[class*="tag"],[class*="badge"]){
+  color:#1fd6a0!important;-webkit-text-fill-color:#1fd6a0!important;
+}
+html body:not(.pro) main :is(button,.btn,.cta,[class*="button"],input[type="submit"]){
+  color:#f1f5fa!important;
+  background:linear-gradient(180deg,#17263a,#101a29)!important;
+  border:1px solid rgba(148,178,214,.24)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.22)!important;
+}
+html body:not(.pro) main :is(button[aria-pressed="true"],.btn-primary,.cta-primary,[class*="active"]){
+  border-color:rgba(233,196,106,.58)!important;
+}
+html body:not(.pro) main :is(input,select,textarea){
+  color:#f1f5fa!important;background:#0b121d!important;
+  border:1px solid rgba(148,178,214,.25)!important;
+}
+html body:not(.pro) main :is(input,select,textarea)::placeholder{color:#8495aa!important}
+html body:not(.pro) main :is(table,thead,tbody,tr,th,td){
+  color:#dce6f2!important;border-color:rgba(148,178,214,.18)!important;
+}
+html body:not(.pro) main :is(th){background:#142236!important}
+html body:not(.pro) main :is(hr){border-color:rgba(148,178,214,.2)!important}
+html body:not(.pro) .mt-site-footer{
+  background:#070d16!important;border-color:rgba(148,178,214,.16)!important;
+}
+html body:not(.pro) .mt-site-footer :is(p,li,small,span){color:#93a3b8!important}
+html body:not(.pro) .mt-site-footer a{color:#75d9bb!important}
+html body:not(.pro)::after{color:rgba(31,214,160,.035)!important}
+@media(max-width:760px){
+  html body:not(.pro) main{color:#f1f5fa!important}
+}
