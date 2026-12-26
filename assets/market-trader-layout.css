@@ -1,0 +1,55 @@
+/* Market Trader — shared responsive layout quality layer */
+:root{--mt-layout-width:1240px}
+html{overflow-x:hidden;scroll-padding-top:100px}
+body{margin:0;min-width:320px;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+main,section,article,aside,header,footer,nav{min-width:0}
+.mt-site-header{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #E7E3EF!important;box-shadow:0 5px 22px rgba(77,62,112,.07)!important;backdrop-filter:blur(14px)}
+.mt-header-inner{width:min(1320px,calc(100% - 40px))!important;min-height:76px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important}
+.mt-brand{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;max-width:220px}
+.mt-brand img{display:block!important;width:min(210px,100%)!important;height:auto!important;max-height:58px!important;object-fit:contain!important}
+.mt-main-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(9px,1.25vw,18px)!important;flex:1 1 auto!important;min-width:0}
+.mt-main-nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:clamp(.84rem,1vw,.98rem)!important;line-height:1.2!important;text-decoration:none!important}
+.mt-main-nav .mt-nav-cta{flex:0 0 auto!important;padding:11px 16px!important;border-radius:999px!important}
+.mt-menu-toggle{display:none!important;flex:0 0 auto!important;min-width:44px;min-height:42px;align-items:center;justify-content:center}
+main.wrap,#learn-page,#video-library-page{width:min(var(--mt-layout-width),calc(100% - 48px))!important;max-width:var(--mt-layout-width)!important;margin-left:auto!important;margin-right:auto!important;min-width:0!important;column-count:unset!important;columns:unset!important;column-rule:0!important}
+main.wrap{padding-top:clamp(28px,4vw,48px)!important;padding-bottom:clamp(34px,4vw,56px)!important}
+#learn-page,#video-library-page{padding-top:clamp(24px,3vw,40px)!important;padding-bottom:clamp(34px,4vw,56px)!important}
+main.wrap>* ,#learn-page>* ,#video-library-page>*{min-width:0;max-width:100%}
+main :is(.grid,.cards,.video-library-grid,.mt-pulse-grid,.watch-chart-list){min-width:0}
+main :is(.card,.panel,.feature,.video-card,.mt-pulse-card){min-width:0;overflow-wrap:anywhere}
+main :is(img,iframe,video){max-width:100%}
+main iframe{display:block}
+.mt-site-footer{width:100%;margin-top:clamp(30px,5vw,64px)!important}
+.mt-site-footer .mt-footer-inner, .mt-site-footer .mt-footer-wrap, .mt-site-footer .mt-footer-content{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.mt-site-footer .mt-footer-logo{max-width:100%;height:auto;object-fit:contain}
+.mt-site-footer .mt-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mt-site-footer .mt-footer-bottom span:first-child:before{content:none!important;display:none!important}
+body::before,body::after{display:none!important;content:none!important}
+@media(max-width:1000px){
+ .mt-header-inner{width:calc(100% - 32px)!important;min-height:70px!important}
+ .mt-menu-toggle{display:inline-flex!important}
+ .mt-main-nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;padding:14px 20px 18px!important;background:#fff!important;border-top:1px solid #E7E3EF!important;border-bottom:1px solid #E7E3EF!important;box-shadow:0 12px 20px rgba(77,62,112,.09)!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+ .mt-main-nav.is-open{display:flex!important}
+ .mt-main-nav a{width:100%!important;justify-content:flex-start!important;padding:11px 12px!important;font-size:1rem!important}
+ .mt-main-nav .mt-nav-cta{justify-content:center!important;margin-top:5px}
+}
+@media(max-width:700px){
+ main.wrap,#learn-page,#video-library-page{width:calc(100% - 30px)!important}
+ main.wrap,#learn-page,#video-library-page{padding-top:22px!important;padding-bottom:34px!important}
+ .mt-header-inner{width:calc(100% - 28px)!important;min-height:64px!important}
+ .mt-brand{max-width:185px}
+ .mt-brand img{width:178px!important;max-height:52px!important}
+ .mt-site-footer .mt-footer-inner,.mt-site-footer .mt-footer-wrap,.mt-site-footer .mt-footer-content{width:calc(100% - 30px)}
+ main :is(.grid,.cards,.video-library-grid,.mt-pulse-grid,.watch-chart-list){grid-template-columns:minmax(0,1fr)!important}
+ main :is(.section-head,.panel-head){align-items:flex-start;gap:10px;flex-wrap:wrap}
+ main :is(.chart-frame,iframe){max-width:100%}
+}
+@media(max-width:420px){
+ .mt-brand{max-width:158px}
+ .mt-brand img{width:155px!important}
+ .mt-menu-toggle{min-width:42px}
+ main.wrap,#learn-page,#video-library-page{width:calc(100% - 24px)!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}}
