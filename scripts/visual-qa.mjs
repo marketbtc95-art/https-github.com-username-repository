@@ -49,6 +49,8 @@ try {
       if (!audit.viewport) failures.push(`${device.name}/${file}: viewport meta missing`);
       if (device.name === 'mobile' && audit.menuButton && audit.menuLinksDisplay !== 'none') failures.push(`${device.name}/${file}: mobile navigation should start collapsed`);
       if (pageErrors.length) failures.push(`${device.name}/${file}: browser errors: ${pageErrors.join("; ")}`);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(250);
       const shot = path.join(out, `${device.name}-${file.replace(".html", "")}.png`);
       await page.screenshot({ path: shot, fullPage: true, animations: 'disabled' });
       if (device.name === 'mobile' && audit.menuButton) {
