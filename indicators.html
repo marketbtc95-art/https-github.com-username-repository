@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>Trading Indicators Store | TradingView, MT4 & MT5 | Market Trader</title>
+<meta name="description" content="Explore Market Trader's upcoming trading indicator catalogue for TradingView, MetaTrader 4 and MetaTrader 5. View platform compatibility, features, pricing and risk information.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#F8F7FC">
+<link rel="canonical" href="https://marketbtc95-art.github.io/https-github.com-username-repository/indicators.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Market Trader"><meta property="og:title" content="Trading Indicators Store | Market Trader"><meta property="og:description" content="TradingView, MT4 and MT5 indicator catalogue from Market Trader.">
+<link rel="icon" href="assets/market-trader-premium.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/market-trader-final.css?v=20261226">
+<link rel="stylesheet" href="assets/market-trader-experience.css?v=20261228">
+<link rel="stylesheet" href="assets/market-trader-layout.css?v=20261226">
+<style>
+#indicator-store{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:36px 0 58px;color:#465267}
+#indicator-store .is-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:clamp(26px,5vw,52px);border:1px solid #E7E3EF;border-radius:24px;background:linear-gradient(125deg,#fff 0%,#F1EEFA 58%,#F7EAF0 100%);box-shadow:0 14px 38px rgba(70,57,105,.08)}
+#indicator-store .is-kicker{color:#C16B83;font-size:.78rem;font-weight:bold;letter-spacing:.15em;text-transform:uppercase}
+#indicator-store h1{margin:12px 0 14px;color:#49366D;font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.04}
+#indicator-store .is-lead{max-width:690px;color:#697589;font-size:1.1rem;line-height:1.65}
+#indicator-store .is-hero-art{padding:24px;border:1px solid #E2D9EE;border-radius:19px;background:rgba(255,255,255,.82)}
+#indicator-store .is-chart-mark{height:150px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:linear-gradient(135deg,#F1EEFA,#F7EAF0)}
+#indicator-store .is-candle{width:16px;border-radius:4px;position:relative;background:#7959A6}
+#indicator-store .is-candle:before{content:"";position:absolute;left:7px;top:-18px;bottom:-18px;width:2px;background:#7959A6}
+#indicator-store .is-candle:nth-child(1){height:42px;background:#C16B83}.is-candle:nth-child(1):before{background:#C16B83}
+#indicator-store .is-candle:nth-child(2){height:72px}.is-candle:nth-child(3){height:52px;background:#4777B8}.is-candle:nth-child(3):before{background:#4777B8}
+#indicator-store .is-candle:nth-child(4){height:91px}.is-candle:nth-child(5){height:62px;background:#C16B83}.is-candle:nth-child(5):before{background:#C16B83}
+#indicator-store .is-hero-art strong{display:block;margin-top:15px;color:#49366D;font-size:1.12rem}
+#indicator-store .is-hero-art p{margin:5px 0 0;color:#697589;font-size:.92rem}
+#indicator-store .is-section{margin-top:38px}
+#indicator-store .is-section-head{margin-bottom:17px}
+#indicator-store .is-section-head h2{margin:0 0 5px;color:#49366D;font-size:clamp(1.6rem,3vw,2.2rem)}
+#indicator-store .is-section-head p{margin:0;color:#697589}
+#indicator-store .is-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#indicator-store .is-platform{padding:24px;border:1px solid #E7E3EF;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(70,57,105,.06);min-width:0}
+#indicator-store .is-platform:nth-child(1){border-top:4px solid #7959A6}
+#indicator-store .is-platform:nth-child(2){border-top:4px solid #4777B8}
+#indicator-store .is-platform-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#F1EEFA;color:#704C9B;font-size:1.35rem;font-weight:bold}
+#indicator-store .is-platform h3{margin:13px 0 7px;color:#49366D}
+#indicator-store .is-platform p{color:#697589;margin:0 0 13px}
+#indicator-store .is-chips{display:flex;gap:7px;flex-wrap:wrap}
+#indicator-store .is-chip{padding:6px 10px;border-radius:99px;background:#F8F7FC;border:1px solid #E7E3EF;color:#62577A;font-size:.8rem;font-weight:bold}
+#indicator-store .is-status{display:inline-block;margin-top:17px;padding:7px 11px;border-radius:99px;background:#F7EAF0;color:#98546A;border:1px solid #EBD5DE;font-size:.8rem;font-weight:bold}
+#indicator-store .is-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#indicator-store .is-step{padding:19px;border:1px solid #E7E3EF;border-radius:15px;background:#fff}
+#indicator-store .is-step b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#F1EEFA;color:#704C9B}
+#indicator-store .is-step h3{margin:11px 0 5px;color:#49366D;font-size:1.08rem}
+#indicator-store .is-step p{margin:0;color:#697589;font-size:.93rem}
+#indicator-store .is-specs{overflow-x:auto;border:1px solid #E7E3EF;border-radius:15px;background:#fff}
+#indicator-store table{width:100%;border-collapse:collapse;min-width:520px}
+#indicator-store th,#indicator-store td{padding:13px 16px;border-bottom:1px solid #EEEAF4;text-align:left}
+#indicator-store th{background:#F1EEFA;color:#49366D}
+#indicator-store td{color:#697589}
+#indicator-store tr:last-child td{border-bottom:0}
+#indicator-store .is-note{padding:18px 20px;border:1px solid #E7E3EF;border-left:4px solid #C16B83;border-radius:13px;background:#fff;color:#697589}
+#indicator-store .is-note strong{color:#49366D}
+#indicator-store .is-faq{display:grid;gap:10px}
+#indicator-store details{padding:16px 18px;border:1px solid #E7E3EF;border-radius:13px;background:#fff}
+#indicator-store summary{cursor:pointer;color:#49366D;font-weight:bold}
+#indicator-store details p{margin:10px 0 0;color:#697589}
+@media(max-width:760px){#indicator-store .is-hero{grid-template-columns:1fr}#indicator-store .is-platform-grid{grid-template-columns:1fr}#indicator-store .is-steps{grid-template-columns:1fr}}
+@media(max-width:480px){#indicator-store{width:calc(100% - 28px);padding-top:23px}#indicator-store .is-platform{padding:19px}}
+</style>
+</head>
+<body>
+<header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="indicators.html" aria-current="page">Indicators Store</a><a href="social.html">Social Hub</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
+<main id="indicator-store">
+<section class="is-hero">
+<div><span class="is-kicker">Market Trader · Indicator Store</span><h1>Trading tools, built for clearer decisions.</h1><p class="is-lead">A dedicated catalogue for Market Trader indicators across TradingView, MetaTrader 4 and MetaTrader 5. Compare platform compatibility, features and pricing before choosing a tool.</p></div>
+<aside class="is-hero-art" aria-label="Decorative candlestick illustration"><div class="is-chart-mark" aria-hidden="true"><i class="is-candle"></i><i class="is-candle"></i><i class="is-candle"></i><i class="is-candle"></i><i class="is-candle"></i></div><strong>One store · Three platforms</strong><p>TradingView · MT4 · MT5</p></aside>
+</section>
+<section class="is-section" aria-labelledby="platform-title"><div class="is-section-head"><h2 id="platform-title">Choose your platform</h2><p>Each listing will clearly show its supported platform and requirements.</p></div>
+<div class="is-platform-grid">
+<article class="is-platform"><span class="is-platform-icon" aria-hidden="true">TV</span><h3>TradingView Indicators</h3><p>Indicators developed for TradingView using Pine Script, with supported markets, timeframes and setup instructions shown on each product page.</p><div class="is-chips"><span class="is-chip">Pine Script</span><span class="is-chip">Crypto</span><span class="is-chip">Forex</span><span class="is-chip">Chart overlays</span></div><span class="is-status">Catalogue being prepared</span></article>
+<article class="is-platform"><span class="is-platform-icon" aria-hidden="true">MT</span><h3>MetaTrader 4 &amp; MetaTrader 5</h3><p>Separate MT4 and MT5 indicator listings, with file format, terminal compatibility, installation guide and included files stated before purchase.</p><div class="is-chips"><span class="is-chip">MT4</span><span class="is-chip">MT5</span><span class="is-chip">Forex</span><span class="is-chip">Crypto where supported</span></div><span class="is-status">Catalogue being prepared</span></article>
+</div></section>
+<section class="is-section" aria-labelledby="buying-title"><div class="is-section-head"><h2 id="buying-title">How buying will work</h2><p>Clear product information before payment and delivery.</p></div><div class="is-steps">
+<article class="is-step"><b>01</b><h3>Compare the indicator</h3><p>Review its features, platform, market coverage, timeframe, screenshots and limitations.</p></article>
+<article class="is-step"><b>02</b><h3>Review price &amp; licence</h3><p>See the exact INR price, permitted use, update terms and refund conditions before checkout.</p></article>
+<article class="is-step"><b>03</b><h3>Secure delivery</h3><p>After the payment process is configured, receive the correct file and installation instructions for your platform.</p></article>
+</div></section>
+<section class="is-section" aria-labelledby="listing-title"><div class="is-section-head"><h2 id="listing-title">What every product listing will show</h2><p>No hidden platform requirements or invented performance claims.</p></div><div class="is-specs"><table><thead><tr><th>Product detail</th><th>What will be disclosed</th></tr></thead><tbody><tr><td>Platform</td><td>TradingView, MT4 or MT5 — exact compatibility</td></tr><tr><td>Markets &amp; timeframe</td><td>Supported symbols and tested chart timeframes</td></tr><tr><td>Features</td><td>Signals, alerts, visual tools and configuration options</td></tr><tr><td>Files &amp; installation</td><td>Included file types, setup steps and requirements</td></tr><tr><td>Price &amp; licence</td><td>INR price, personal/commercial use terms and update policy</td></tr><tr><td>Risk information</td><td>Known limitations; no guaranteed returns or win rate claims</td></tr></tbody></table></div></section>
+<section class="is-section"><div class="is-note"><strong>Store status:</strong> The storefront structure is ready, but product listings, prices, checkout and file delivery are not active yet. They will only be enabled after the actual indicator files and product terms are confirmed. No payment will be collected through this page at this stage.</div></section>
+<section class="is-section" aria-labelledby="faq-title"><div class="is-section-head"><h2 id="faq-title">Frequently asked questions</h2></div><div class="is-faq">
+<details><summary>Will one indicator work on TradingView, MT4 and MT5?</summary><p>Not automatically. These platforms use different indicator formats. Each version will be listed separately and compatibility will be stated clearly.</p></details>
+<details><summary>Will you show backtest results or guaranteed profit?</summary><p>Any performance evidence must be genuine, dated and accompanied by its test conditions and limitations. No indicator can guarantee profits or eliminate trading risk.</p></details>
+<details><summary>Can I buy an indicator now?</summary><p>Not yet. The catalogue and payment/delivery process are still being prepared. No checkout or payment link is active on this page.</p></details>
+</div></section>
+</main>
+<footer class="mt-site-footer" role="contentinfo"><div class="mt-footer-inner">
+<section aria-label="Market Trader brand"><a class="mt-footer-logo-link" href="index.html" aria-label="Market Trader home"><img class="mt-footer-logo" src="assets/market-trader-premium.svg" alt="Market Trader — Learn, Analyse, Grow" width="220" height="62" loading="lazy"></a><nav class="mt-footer-social" aria-label="Follow Market Trader"><a href="https://www.youtube.com/@cryptomarket-x3s" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.facebook.com/profile.php?id=61597589470815" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.facebook.com/share/1bZQihXKiz/" target="_blank" rel="noopener noreferrer">Facebook Page</a><a href="https://www.instagram.com/market.btc23/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.threads.net/@market.btc23" target="_blank" rel="noopener noreferrer">Threads</a></nav></section>
+<section aria-label="Website navigation"><p class="mt-footer-heading">Explore Market Trader</p><nav aria-label="Footer navigation"><ul class="mt-footer-links"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="learn.html">Learning Guide</a></li><li><a href="videos.html">Video Library</a></li><li><a href="markets.html">Markets</a></li><li><a href="indicators.html">Indicators Store</a></li><li><a href="social.html">Social Hub</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Risk Disclaimer</a></li></ul></nav></section>
+<p class="mt-footer-risk">Risk disclosure: Trading cryptocurrencies, forex and other financial instruments involves substantial risk and may not be suitable for every investor. Prices can move rapidly and losses are possible. Indicators are tools, not trading advice or guarantees. Market Trader content is for education and information only; it is not financial, investment, legal or tax advice. Always do your own research and manage risk carefully. No returns are guaranteed.</p>
+<div class="mt-footer-bottom"><span><span id="year">2026</span> Market Trader. All rights reserved.</span><span>Built for a global trading-learning community.</span></div>
+</div></footer>
+<script id="mt-header-navigation">(function(){var b=document.querySelector('.mt-menu-toggle'),n=document.getElementById('mt-main-nav');if(!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('is-open',open);});n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});})();</script>
+</body></html>
