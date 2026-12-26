@@ -57,3 +57,5 @@ final_duration = float(subprocess.check_output([
 if abs(final_duration - duration) > 1.0:
     raise SystemExit("Final MP4 duration differs from source by more than one second.")
 print(f"PASS: {final} | {final_duration:.1f}s | 1920x1080 H.264 + AAC narration")
+
+# Trigger the finalizer after all required narration inputs are committed.
