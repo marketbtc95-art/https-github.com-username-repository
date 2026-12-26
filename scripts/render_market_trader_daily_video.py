@@ -158,7 +158,7 @@ def draw_market_art(draw, index):
         draw.rounded_rectangle((x, top, x + 28, bottom), radius=5, fill=col)
         points.append((x + 14, center))
     draw.line(points, fill=(116, 154, 210), width=3)
-    draw.text((1150, 950), "ILLUSTRATIVE CHART • NOT LIVE DATA", font=F(19, True), fill=MUTED)
+    draw_mixed(draw, (1150, 950), "ILLUSTRATIVE CHART • NOT LIVE DATA", 19, MUTED, True)
 
 for idx, item in enumerate(slides):
     im = Image.new("RGB", (W, H), (17, 20, 39))
