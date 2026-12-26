@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   quality:
-    name: Check website pages and links
+    name: Check website pages, links and responsive layouts
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -35,5 +35,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate website
+      - name: Validate website pages and links
         run: node scripts/check-website.mjs
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local website server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/market-trader-http.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/market-trader-http.log
+          exit 1
+      - name: Run desktop, tablet and mobile visual QA
+        run: node scripts/visual-qa.mjs
+      - name: Save responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-trader-responsive-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: ignore
+          retention-days: 7
