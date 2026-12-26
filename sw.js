@@ -3,6 +3,7 @@ const CACHE_NAME = "market-trader-shell-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./offline.html",
   "./manifest.webmanifest",
   "./assets/market-trader-premium.svg",
   "./assets/market-trader-app-icon.svg",
@@ -33,7 +34,7 @@ self.addEventListener("fetch", event => {
       }
       return response;
     }).catch(() => {
-      if (request.mode === "navigate") return caches.match("./index.html");
+      if (request.mode === "navigate") return caches.match("./offline.html").then(page => page || caches.match("./index.html"));
       throw new Error("Offline and resource is not cached");
     });
   }));
