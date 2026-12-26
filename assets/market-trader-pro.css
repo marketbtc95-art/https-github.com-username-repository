@@ -152,3 +152,18 @@ html body:not(.pro) .mt-footer-social a:hover,html body:not(.pro) .mt-footer-lin
  html body:not(.pro) main :is(.grid,.learn-module-grid,.is-platform-grid,.is-steps,.sh-grid,.sh-growth-grid,.mt-pulse-grid,.featured) { grid-template-columns:1fr!important; }
  html body:not(.pro) .mt-footer-inner { grid-template-columns:1fr!important; }
 }
+
+
+/* ---------- one identical homepage footer on every page ---------- */
+html body main { padding-bottom:0!important; }
+html body .mt-site-footer { margin-top:96px!important; background:#03060a!important; border-top:1px solid var(--p-line)!important; color:var(--p-mut)!important; }
+html body .mt-footer-inner { box-sizing:border-box!important; width:100%!important; max-width:1240px!important; margin:0 auto!important; padding:44px 24px 28px!important; display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important; gap:28px!important; font-size:14px!important; }
+html body .mt-footer-inner>section { min-width:0!important; }
+html body .mt-footer-logo { display:block!important; width:190px!important; height:auto!important; max-width:100%!important; }
+html body .mt-footer-social,html body .mt-footer-links { display:flex!important; flex-wrap:wrap!important; align-items:center!important; gap:8px 18px!important; list-style:none!important; padding:0!important; margin:14px 0 0!important; }
+html body .mt-footer-heading { margin:0!important; color:var(--p-ink)!important; font-weight:700!important; }
+html body .mt-footer-social a,html body .mt-footer-links a { color:var(--p-mut)!important; text-decoration:none!important; }
+html body .mt-footer-social a:hover,html body .mt-footer-links a:hover { color:var(--p-gold)!important; }
+html body .mt-footer-risk,html body .mt-footer-bottom { grid-column:1/-1!important; margin:0!important; font-size:12.5px!important; line-height:1.7!important; color:var(--p-mut)!important; }
+html body .mt-footer-bottom { display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; gap:8px!important; border-top:1px solid var(--p-line)!important; padding-top:18px!important; }
+@media(max-width:900px){html body .mt-footer-inner{grid-template-columns:minmax(0,1fr)!important;padding:36px 20px 24px!important;gap:24px!important}html body .mt-footer-social,html body .mt-footer-links{gap:10px 16px!important}}
