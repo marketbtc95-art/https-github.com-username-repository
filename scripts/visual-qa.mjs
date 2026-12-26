@@ -24,11 +24,15 @@ try {
       const response = await page.goto(base + file, { waitUntil: "domcontentloaded", timeout: 45000 });
       await page.waitForTimeout(500);
       // Scroll through lazy-loaded chart embeds before capturing the page.
-      for (const iframe of await page.locator('iframe').all()) {
-        await iframe.scrollIntoViewIfNeeded();
-        const handle = await iframe.elementHandle();
-        const frame = handle ? await handle.contentFrame() : null;
-        if (frame && /tradingview\\.com/.test(frame.url())) {
+      // Trigger lazy-loaded embeds in visit order, then inspect TradingView frames.
+      await page.locator('iframe').evaluateAll(async frames => {
+        for (const frame of frames) {
+          frame.scrollIntoView({ block: 'center' });
+          await new Promise(resolve => setTimeout(resolve, 3500));
+        }
+      });
+      for (const frame of page.frames()) {
+        if (/tradingview\\.com/.test(frame.url())) {
           await frame.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
           const frameText = await frame.locator('body').innerText({ timeout: 5000 }).catch(() => '');
           if (/symbol isn.t available here|symbol doesn.t exist|invalid symbol/i.test(frameText)) failures.push(`${device.name}/${file}: TradingView symbol unavailable in ${frame.url()}`);
