@@ -421,7 +421,38 @@ body>footer.footer{margin-top:20px!important;background:#fff!important;border-to
 @media(max-width:760px){.market-terminal{padding:15px}.terminal-top{flex-direction:column}.terminal-live-note{align-self:flex-start}.watch-chart-list{grid-template-columns:1fr}.watch-row-chart{height:360px;min-height:340px}.watch-group{padding:14px 0 16px}}
 </style>
 <link rel="stylesheet" href="assets/market-trader-experience.css?v=20261226">
-</head><body>
+<style id="market-chart-card-view-fix">
+/* Market dashboard card + chart-view repair */
+.market-terminal{width:100%;min-width:0;margin:0 0 28px;padding:clamp(16px,2.2vw,24px)!important;background:linear-gradient(145deg,#fff 0%,#F8F7FC 65%,#F7EAF0 100%)!important;border:1px solid #E7E3EF!important;border-radius:20px!important;box-shadow:0 12px 34px rgba(70,57,105,.08)!important;overflow:hidden}
+.terminal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.terminal-top>div{min-width:0}.terminal-top h2{margin:5px 0 7px!important;color:#33264A!important;font-size:clamp(1.5rem,2.7vw,2.1rem)!important}
+.terminal-top p{margin:0!important;color:#697589!important}
+.terminal-live-note{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 11px;border:1px solid #DED7ED;border-radius:999px;background:#F1EEFA;color:#704C9B!important;font-size:.78rem;font-weight:700}
+.terminal-live-note:before{content:"";width:8px;height:8px;border-radius:50%;background:#4777B8;box-shadow:0 0 0 4px rgba(71,119,184,.12)}
+.terminal-categories{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}
+.terminal-categories a{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid #E7E3EF;border-radius:999px;background:#fff;color:#704C9B!important;font-weight:700;font-size:.9rem;transition:background .2s ease,transform .2s ease}
+.terminal-categories a:hover{background:#F1EEFA;transform:translateY(-1px)}
+.watch-group{min-width:0;padding:19px 0 22px;border-top:1px solid #E7E3EF;scroll-margin-top:100px}
+.watch-group-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.watch-group-heading h2{margin:0!important;color:#493465!important;font-size:clamp(1.2rem,2vw,1.45rem)!important}
+.watch-group-heading>span{flex:0 0 auto;padding:5px 10px;border-radius:999px;background:#F1EEFA;color:#704C9B!important;font-size:.76rem;font-weight:700}
+.watch-chart-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:16px!important}
+.watch-chart-row{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0!important;padding:0!important;overflow:hidden;background:#fff!important;border:1px solid #E7E3EF!important;border-radius:16px!important;box-shadow:0 7px 22px rgba(77,62,112,.07)!important;transition:transform .2s ease,box-shadow .2s ease}
+.watch-chart-row:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(77,62,112,.12)!important}
+.watch-row-head{display:flex;align-items:center;gap:10px;min-height:68px;padding:12px 14px!important;border-bottom:1px solid #F0EDF5!important;background:#fff!important}
+.watch-row-mark{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:#F1EEFA!important;color:#704C9B!important;font-weight:700}
+.watch-row-title{flex:1;min-width:0}
+.watch-row-title h3{margin:0 0 3px!important;color:#493465!important;font-size:1.08rem!important;line-height:1.2!important}
+.watch-row-title small{display:block;color:#7A8495!important;font-size:.78rem!important;line-height:1.35!important;overflow-wrap:anywhere}
+.watch-row-status{flex:0 0 auto;padding:5px 8px;border-radius:999px;background:#FCEFF3!important;color:#A65D79!important;font-size:.7rem!important;font-weight:700}
+.watch-row-chart{display:block;flex:1 1 auto;width:100%!important;height:clamp(330px,29vw,390px)!important;min-height:330px!important;max-height:410px;border:0!important;border-radius:0!important;background:#fff!important}
+.watch-chart-open{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:9px 13px;border-top:1px solid #F0EDF5;background:#FCFBFE;color:#704C9B!important;font-size:.82rem;font-weight:700;text-decoration:none!important}
+.watch-chart-open:hover{background:#F1EEFA;color:#4777B8!important}
+.terminal-footnote{padding-top:14px!important;margin:0!important;color:#697589!important;font-size:.82rem!important;line-height:1.55;border-top:1px solid #E7E3EF}
+@media(max-width:820px){.watch-chart-list{grid-template-columns:1fr!important}.watch-row-chart{height:360px!important;min-height:320px!important;max-height:390px}.watch-chart-row{max-width:100%}}
+@media(max-width:520px){main.wrap{width:calc(100% - 24px)!important}.market-terminal{padding:14px!important;border-radius:16px!important}.terminal-top{flex-direction:column;gap:10px}.terminal-live-note{align-self:flex-start}.terminal-categories{gap:7px}.terminal-categories a{padding:8px 10px;font-size:.84rem}.watch-group{padding:16px 0 18px}.watch-group-heading{align-items:flex-start}.watch-row-head{gap:8px;padding:11px 10px!important}.watch-row-status{font-size:.66rem!important;padding:4px 6px}.watch-row-chart{height:330px!important;min-height:300px!important}}
+@media(prefers-reduced-motion:reduce){.watch-chart-row,.terminal-categories a{transition:none!important}}
+</style></head><body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="index.html#social">Social Hub</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Market Trader · Live Market Dashboard</div><h1>Indian & Global Market Charts</h1><p class="lead">Explore two Indian indices, two global benchmarks, Gold and Silver, plus Bitcoin and Ethereum with individual interactive charts.</p></section>
@@ -637,5 +668,35 @@ body::after{
 </style>
 <link rel="stylesheet" href="assets/market-trader-premium.css">
 <script id="mt-header-navigation">(function(){var h=document.querySelector('.mt-site-header'),b=document.querySelector('.mt-menu-toggle'),n=document.getElementById('mt-main-nav');if(!h||!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('is-open',open);});n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});})();</script>
+
+<script id="market-chart-view-fallback">
+(()=> {
+ const frames=[...document.querySelectorAll('.watch-row-chart')];
+ frames.forEach(frame=>{
+   const card=frame.closest('.watch-chart-row');
+   if(!card)return;
+   const raw=new URL(frame.src,location.href);
+   const symbol=raw.searchParams.get('symbol');
+   if(symbol){
+     const link=document.createElement('a');
+     link.className='watch-chart-open';
+     link.href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol);
+     link.target='_blank';link.rel='noopener noreferrer';
+     link.textContent='Open full chart on TradingView ↗';
+     frame.insertAdjacentElement('afterend',link);
+   }
+   frame.setAttribute('referrerpolicy','origin');
+   frame.addEventListener('error',()=>{
+     const status=card.querySelector('.watch-row-status');
+     if(status)status.textContent='Use full chart link';
+   });
+ });
+ const anchors=document.querySelectorAll('.market-jump a,.terminal-categories a');
+ anchors.forEach(a=>a.addEventListener('click',()=>{
+   const target=document.querySelector(a.getAttribute('href'));
+   if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ }));
+})();
+</script>
 </body>
 </html>
