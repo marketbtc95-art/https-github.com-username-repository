@@ -397,3 +397,5 @@ body :is(.footer,.foot,footer){background:#FFFFFF!important;color:#697589!import
 body :is(.footer,.foot,footer) a{color:#704C9B!important}
 body :is(.footer,.foot,footer) p{color:#697589!important}
 body :is(.card h1,.card h2,.card h3,.panel h1,.panel h2,.panel h3,.hero-card h1,.hero-card h2,.hero-card h3){color:#704C9B!important}
+
+@media(max-width:480px){body :is(.welcome){display:block!important}body :is(.welcome>div){width:100%!important;min-width:0!important}body :is(.welcome h1){font-size:1.6rem!important;white-space:normal!important}body :is(.live-pill){display:inline-block!important;margin-top:10px!important}}
