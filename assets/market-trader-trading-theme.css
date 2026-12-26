@@ -1,0 +1,65 @@
+/* MARKET TRADER — Trading Terminal Theme (2026-12) */
+:root{
+ color-scheme:dark!important;
+ --mt-bg:#07111f;--mt-surface:#0d1b2b;--mt-surface-2:#12243a;--mt-panel:#102238;
+ --mt-ink:#e8f0fb;--mt-muted:#9aacc2;--mt-line:#263c55;
+ --mt-blue:#3987d8;--mt-blue-soft:#183b60;
+ --mt-green:#18b878;--mt-green-soft:#103d32;
+ --mt-red:#ef5350;--mt-red-soft:#451f2a;
+ --mt-gold:#f2c14e;--mt-gold-soft:#46371a;
+ --mt-purple:#3987d8;--mt-violet:#5aa5ee;--mt-rose:#ef5350;
+ --mt-white:#0d1b2b;--mt-text:#e8f0fb;--mt-muted-text:#9aacc2;
+}
+html{background:#07111f!important;color-scheme:dark!important;scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 12% 0%,rgba(35,92,145,.22),transparent 38%),linear-gradient(145deg,#07111f,#091827 55%,#0b1726)!important;
+ color:#e8f0fb!important;font-family:"Times New Roman",Times,serif!important;
+}
+body :is(header,nav,.site-header,.mt-site-header,.topbar,.navbar){
+ background:rgba(7,17,31,.96)!important;color:#e8f0fb!important;border-color:#263c55!important;
+}
+body :is(main,section,article,aside,.container,.page,.content-wrap){color:#e8f0fb}
+body :is(h1,h2,h3,h4,h5,h6,.title,.section-title){color:#f4f7fc!important}
+body :is(p,li,label,small,.muted,.description,.subtitle,.eyebrow){color:#aebed1}
+body :is(a){color:#78baff!important}
+body :is(a:hover){color:#f2c14e!important}
+body :is(.card,.panel,.feature,.metric,.social,.hero-card,.market-card,.watch-card,.chart-card,.product-card,.lesson-card,.video-card,.news-card,.stat-card,.tool-card,.content-card,.glass,.box,.tile){
+ background:linear-gradient(145deg,rgba(17,37,59,.98),rgba(11,27,44,.98))!important;
+ color:#e8f0fb!important;border:1px solid #29415d!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.22)!important;
+}
+body :is(.hero,.hero-section,.welcome,.banner,.intro,.sh-hero){
+ background:linear-gradient(115deg,#0d2238 0%,#102d49 55%,#172b3e 100%)!important;
+ color:#f4f7fc!important;border:1px solid #31516f!important;
+}
+body :is(button,.btn,.button,[type=button],[type=submit],.cta){
+ background:linear-gradient(135deg,#e6b63e,#f2cf70)!important;color:#142235!important;
+ border:1px solid #f2c14e!important;border-radius:10px!important;font-weight:700!important;
+}
+body :is(button,.btn,.button,[type=button],[type=submit],.cta):hover{filter:brightness(1.08);transform:translateY(-1px)}
+body :is(input,select,textarea){
+ background:#091827!important;color:#e8f0fb!important;border:1px solid #38516b!important;
+}
+body :is(table){background:#0d1b2b!important;color:#e8f0fb!important;border-color:#29415d!important}
+body :is(th){background:#17324d!important;color:#f2c14e!important}
+body :is(td,tr){border-color:#29415d!important;color:#d9e5f2!important}
+body :is(hr,.divider){border-color:#29415d!important}
+body :is(.positive,.bullish,.buy,.up,.gain,.green){color:#28d69a!important}
+body :is(.negative,.bearish,.sell,.down,.loss,.red){color:#ff7772!important}
+body :is(.gold,.premium,.highlight,.accent){color:#f2c14e!important}
+body :is(.blue,.info,.market-data){color:#78baff!important}
+body :is(.badge,.pill,.tag,.chip){background:#183653!important;color:#c6e2ff!important;border:1px solid #345879!important}
+body :is(.buy,.bullish,.positive-badge){background:#103d32!important}
+body :is(.sell,.bearish,.negative-badge){background:#451f2a!important}
+body :is(.mt-site-footer,footer,.footer){background:#050d17!important;color:#9aacc2!important;border-color:#263c55!important}
+body :is(.mt-site-footer a,footer a,.footer a){color:#78baff!important}
+body :is(.nav-link,.menu a,.site-nav a){color:#d5e2f1!important}
+body :is(.nav-link:hover,.menu a:hover,.site-nav a:hover,.active){color:#f2c14e!important}
+body :is(.chart,.tradingview-widget-container,iframe){border-color:#29415d!important}
+::selection{background:#f2c14e;color:#07111f}
+:focus-visible{outline:2px solid #f2c14e!important;outline-offset:3px}
+@media(max-width:760px){
+ body :is(.card,.panel,.feature,.metric,.social,.hero-card,.market-card,.product-card){border-radius:14px!important}
+ body :is(h1){font-size:clamp(1.8rem,8vw,2.6rem)!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
