@@ -449,3 +449,42 @@ html body.pro .pro-end{height:0!important}
  html body:not(#_a):not(#_b) .mt-footer-social a,
  html body:not(#_a):not(#_b) .mt-footer-links a{transition:none!important}
 }
+
+
+/* ---------- Compact footer spacing pass: reduce vertical footprint ---------- */
+html body:not(#_a):not(#_b) .mt-site-footer{margin-top:34px!important;box-shadow:none!important}
+html body:not(#_a):not(#_b) .mt-footer-inner{
+ padding:22px 24px 14px!important;
+ grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr)!important;
+ gap:14px 28px!important;
+}
+html body:not(#_a):not(#_b) .mt-footer-logo{width:148px!important}
+html body:not(#_a):not(#_b) .mt-footer-social,
+html body:not(#_a):not(#_b) .mt-footer-links{
+ margin-top:9px!important;gap:5px 13px!important;
+}
+html body:not(#_a):not(#_b) .mt-footer-heading{font-size:14px!important}
+html body:not(#_a):not(#_b) .mt-footer-social a,
+html body:not(#_a):not(#_b) .mt-footer-links a{min-height:19px!important;font-size:13px!important}
+html body:not(#_a):not(#_b) .mt-footer-risk{
+ padding-top:10px!important;font-size:11.5px!important;line-height:1.45!important;
+}
+html body:not(#_a):not(#_b) .mt-footer-bottom{
+ padding-top:10px!important;font-size:11.5px!important;line-height:1.4!important;
+}
+@media(max-width:900px){
+ html body:not(#_a):not(#_b) .mt-site-footer{margin-top:28px!important}
+ html body:not(#_a):not(#_b) .mt-footer-inner{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+  padding:20px 20px 14px!important;
+ }
+ html body:not(#_a):not(#_b) .mt-footer-logo{width:140px!important}
+ html body:not(#_a):not(#_b) .mt-footer-social,
+ html body:not(#_a):not(#_b) .mt-footer-links{margin-top:7px!important;gap:5px 12px!important}
+}
+@media(max-width:480px){
+ html body:not(#_a):not(#_b) .mt-site-footer{margin-top:24px!important}
+ html body:not(#_a):not(#_b) .mt-footer-inner{padding:18px 16px 12px!important;gap:10px!important}
+ html body:not(#_a):not(#_b) .mt-footer-risk{font-size:11px!important;line-height:1.4!important}
+ html body:not(#_a):not(#_b) .mt-footer-bottom{gap:4px!important}
+}
