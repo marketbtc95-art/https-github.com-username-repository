@@ -41,3 +41,55 @@ body :focus-visible{outline:3px solid #C16B83!important;outline-offset:3px!impor
 @media(max-width:760px){.mt-home-hero{grid-template-columns:1fr;gap:16px;padding:22px!important}.mt-home-hero h1{font-size:clamp(2rem,9vw,2.8rem)!important}}
 @media(max-width:480px){body{font-size:15.5px!important}.mt-home-hero{border-radius:16px!important}.mt-home-hero .hero-actions a{flex:1 1 145px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}
+
+
+/* Premium animated icon system for the global header and footer */
+.mt-site-header{border-bottom:1px solid rgba(112,76,155,.18)!important}
+.mt-header-inner{min-height:78px!important}
+.mt-brand{position:relative}
+.mt-brand:after{content:"";position:absolute;left:4px;right:4px;bottom:-5px;height:2px;border-radius:4px;background:linear-gradient(90deg,#704C9B,#4777B8,#C16B83);transform:scaleX(.35);transform-origin:left;opacity:.55;transition:transform .35s ease,opacity .35s ease}
+.mt-brand:hover:after{transform:scaleX(1);opacity:1}
+.mt-main-nav a{display:inline-flex!important;align-items:center;gap:7px;position:relative;padding:10px 1px!important}
+.mt-main-nav a:not(.mt-nav-cta):before{display:inline-grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:linear-gradient(145deg,#F1EEFA,#F7EAF0);color:#704C9B;font-family:Arial,sans-serif!important;font-size:14px;font-weight:700;transition:transform .28s ease,background .28s ease,box-shadow .28s ease}
+.mt-main-nav a:nth-child(1):before{content:"⌂"}
+.mt-main-nav a:nth-child(2):before{content:"◇"}
+.mt-main-nav a:nth-child(3):before{content:"▤"}
+.mt-main-nav a:nth-child(4):before{content:"▶"}
+.mt-main-nav a:nth-child(5):before{content:"↗"}
+.mt-main-nav a:nth-child(6):before{content:"◎"}
+.mt-main-nav a:hover:before{transform:translateY(-3px) rotate(-7deg);background:linear-gradient(145deg,#E8DDF5,#F8DDE8);box-shadow:0 4px 10px rgba(112,76,155,.14)}
+.mt-main-nav .mt-nav-cta{padding:11px 16px!important;gap:8px}
+.mt-main-nav .mt-nav-cta:before{content:"★";font-family:Arial,sans-serif!important;font-size:13px;animation:mt-icon-pulse 2.6s ease-in-out infinite}
+.mt-menu-toggle{transition:transform .25s ease,box-shadow .25s ease}
+.mt-menu-toggle:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(112,76,155,.13)!important}
+.mt-menu-toggle span{transition:transform .25s ease,opacity .2s ease}
+.mt-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+.mt-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mt-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+.mt-site-footer{position:relative;overflow:hidden;background:linear-gradient(120deg,#F1EEFA 0%,#F8F7FC 58%,#F7EAF0 100%)!important;border-top:3px solid transparent!important;border-image:linear-gradient(90deg,#704C9B,#4777B8,#C16B83) 1!important}
+.mt-site-footer:before{content:"";position:absolute;top:-76px;right:-55px;width:190px;height:190px;border:1px solid rgba(112,76,155,.11);border-radius:50%;box-shadow:0 0 0 18px rgba(112,76,155,.025),0 0 0 38px rgba(71,119,184,.02);pointer-events:none}
+.mt-site-footer .mt-footer-brand{display:flex;align-items:center;gap:9px}
+.mt-site-footer .mt-footer-brand:before{content:"◆";display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#704C9B,#4777B8,#C16B83);color:#fff;font-size:13px;box-shadow:0 4px 10px rgba(112,76,155,.2)}
+.mt-site-footer .mt-footer-tagline:before{content:"✦";color:#C16B83;margin-right:7px}
+.mt-site-footer .mt-footer-heading:before{content:"✧";display:inline-block;margin-right:8px;color:#C16B83}
+.mt-site-footer .mt-footer-social{gap:8px!important}
+.mt-site-footer .mt-footer-social a{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #DED7ED;border-radius:999px;background:rgba(255,255,255,.82);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.mt-site-footer .mt-footer-social a:before{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#704C9B,#4777B8);color:#fff;font-family:Arial,sans-serif!important;font-size:12px;font-weight:700}
+.mt-site-footer .mt-footer-social a:nth-child(1):before{content:"▶"}
+.mt-site-footer .mt-footer-social a:nth-child(2):before{content:"f"}
+.mt-site-footer .mt-footer-social a:nth-child(3):before{content:"◎"}
+.mt-site-footer .mt-footer-social a:nth-child(4):before{content:"@"}
+.mt-site-footer .mt-footer-social a:hover{transform:translateY(-3px);border-color:#C7B6DF;box-shadow:0 6px 14px rgba(112,76,155,.12)}
+.mt-site-footer .mt-footer-links{gap:7px 9px!important}
+.mt-site-footer .mt-footer-links a{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.58);transition:transform .22s ease,background .22s ease}
+.mt-site-footer .mt-footer-links a:before{content:"›";color:#C16B83;font-size:1.1rem;font-weight:700;transition:transform .22s ease}
+.mt-site-footer .mt-footer-links a:hover{background:#fff;transform:translateX(2px)}
+.mt-site-footer .mt-footer-links a:hover:before{transform:translateX(3px)}
+.mt-site-footer .mt-footer-risk{position:relative;padding-left:28px!important}
+.mt-site-footer .mt-footer-risk:before{content:"!";position:absolute;left:0;top:10px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#F7EAF0;color:#B77935;font:bold 13px Arial,sans-serif}
+.mt-site-footer .mt-footer-bottom{align-items:center}
+.mt-site-footer .mt-footer-bottom span:first-child:before{content:"©";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:7px;background:#fff;color:#704C9B;font-family:Arial,sans-serif!important}
+.mt-site-footer .mt-footer-bottom span:last-child:before{content:"✦";margin-right:7px;color:#C16B83}
+@keyframes mt-icon-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.13);opacity:.78}}
+@media(max-width:900px){.mt-main-nav a{width:100%;padding:11px 10px!important}.mt-main-nav a:not(.mt-nav-cta):before{width:29px;height:29px;flex-basis:29px}.mt-main-nav .mt-nav-cta{justify-content:center}.mt-site-footer .mt-footer-social a{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.mt-main-nav a:before,.mt-main-nav .mt-nav-cta:before,.mt-menu-toggle,.mt-menu-toggle span,.mt-site-footer a,.mt-brand:after{animation:none!important;transition:none!important}}
