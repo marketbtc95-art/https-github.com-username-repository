@@ -53,3 +53,18 @@ body :is(.hero){padding-top:28px!important;padding-bottom:28px!important}body :i
 @media(max-width:900px){.mt-header-inner{width:calc(100% - 28px);min-height:68px;gap:12px}.mt-brand img{width:clamp(160px,32vw,205px);max-height:58px}.mt-menu-toggle{display:block;flex:0 0 44px}.mt-main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 18px 18px;background:#fff!important;border-bottom:1px solid #E7E3EF;box-shadow:0 14px 24px rgba(77,62,112,.12);flex-direction:column;align-items:stretch;gap:0}.mt-main-nav.is-open{display:flex}.mt-main-nav a{padding:12px 10px;border-bottom:1px solid #F0EDF5}.mt-main-nav a:last-child{border-bottom:0}.mt-main-nav .mt-nav-cta{margin-top:10px;text-align:center}}
 @media(max-width:420px){.mt-header-inner{min-height:62px;width:calc(100% - 22px)}.mt-brand img{width:158px;max-height:52px}}
 @media(prefers-reduced-motion:reduce){.mt-main-nav a{transition:none}}
+
+
+/* One consistent footer across every Market Trader page */
+.mt-site-footer{margin-top:42px!important;padding:30px 0 22px!important;background:#F1EEFA!important;color:#465267!important;border-top:3px solid #7959A6!important;box-shadow:none!important;font-family:"Times New Roman",serif!important}
+.mt-site-footer .mt-footer-inner{width:min(1160px,calc(100% - 32px));margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:22px 36px;align-items:start}
+.mt-site-footer .mt-footer-brand{font-size:1.35rem;font-weight:700;color:#704C9B;margin:0 0 8px}
+.mt-site-footer .mt-footer-tagline{margin:0;color:#465267;line-height:1.55}
+.mt-site-footer .mt-footer-heading{font-weight:700;color:#704C9B;margin:0 0 10px}
+.mt-site-footer .mt-footer-links{display:flex;flex-wrap:wrap;gap:9px 18px;margin:0;padding:0;list-style:none}
+.mt-site-footer a{color:#704C9B!important;text-decoration:none;font-weight:700}
+.mt-site-footer a:hover{text-decoration:underline;color:#4777B8!important}
+.mt-site-footer .mt-footer-social{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:14px}
+.mt-site-footer .mt-footer-risk{grid-column:1/-1;margin:0;padding-top:17px;border-top:1px solid #DCD5EA;color:#596579;font-size:.9rem;line-height:1.55}
+.mt-site-footer .mt-footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:3px;font-size:.9rem}
+@media(max-width:680px){.mt-site-footer{padding:24px 0 18px!important}.mt-site-footer .mt-footer-inner{grid-template-columns:1fr;gap:18px}.mt-site-footer .mt-footer-risk,.mt-site-footer .mt-footer-bottom{grid-column:1}.mt-site-footer .mt-footer-bottom{flex-direction:column}}
