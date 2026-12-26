@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#F8F7FC",
-  "theme_color": "#704C9B",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
   "categories": [
     "education",
     "finance",

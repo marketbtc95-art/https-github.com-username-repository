@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Market Trader | Crypto, Forex & Global Markets Dashboard</title>
 <meta name="description" content="Market Trader — cryptocurrency and forex education, interactive Forex and Crypto charts, Indian and global market news, trading lessons and videos.">
-<meta name="theme-color" content="#f8f7fc"><meta name="robots" content="index,follow">
+<meta name="theme-color" content="#07111f"><meta name="robots" content="index,follow">
 <link rel="canonical" href="https://marketbtc95-art.github.io/https-github.com-username-repository/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Market Trader"><meta property="og:title" content="Market Trader | Crypto, Forex & Global Markets"><meta property="og:description" content="A compact trading education and market dashboard for crypto, forex and gold.">
 <link rel="stylesheet" href="assets/market-trader-premium.css"><link rel="icon" href="assets/market-trader-premium.svg" type="image/svg+xml">
@@ -170,8 +170,8 @@ body :is(.wrap,main){color:#465267!important}
 @media(max-width:480px){.mt-candle-toolbar{align-items:flex-start}.mt-candle-toolbar-note{width:100%}.mt-timeframes{width:100%}.mt-timeframes button{flex:1}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/market-trader-trading-theme.css?v=20261226">
-<meta name="theme-color" content="#07111f">
+<link rel="stylesheet" href="assets/market-trader-trading-theme.css?v=20261227">
+
 </head>
 <body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="social.html">Social Hub</a><a href="indicators.html">Indicators Store</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
@@ -191,7 +191,7 @@ body :is(.wrap,main){color:#465267!important}
 <article class="panel" id="selected-market-chart">
 <div class="panel-head"><div><h2 id="selected-chart-title">Bitcoin / BTCUSD</h2><small id="selected-chart-source">BITSTAMP:BTCUSD · Selected interactive chart</small></div><span class="live-pill" id="selected-chart-status">Selected: BTCUSD</span></div>
 <div class="mt-candle-toolbar" aria-label="Chart candle timeframe"><span class="mt-candle-toolbar-label">Candle timeframe</span><div class="mt-timeframes" role="group" aria-label="Select candle timeframe"><button type="button" data-home-interval="15" aria-pressed="false">15m</button><button type="button" data-home-interval="60" aria-pressed="true">1H</button><button type="button" data-home-interval="240" aria-pressed="false">4H</button><button type="button" data-home-interval="D" aria-pressed="false">1D</button><button type="button" data-home-interval="W" aria-pressed="false">1W</button></div><span class="mt-candle-toolbar-note">Chart time zone: IST (Asia/Kolkata)</span></div>
-<iframe id="selected-chart-frame" class="chart-frame" title="Selected market TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe><p class="mt-candle-footnote">Candle date &amp; time: chart ke bottom time-axis par dekhein. Kisi candle par hover ya tap karke uska exact timestamp inspect karein.</p>
+<iframe id="selected-chart-frame" class="chart-frame" title="Selected market TradingView chart" src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP%3ABTCUSD&interval=60&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0d1b2b&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe><p class="mt-candle-footnote">Candle date &amp; time: chart ke bottom time-axis par dekhein. Kisi candle par hover ya tap karke uska exact timestamp inspect karein.</p>
 </article>
 <aside class="panel side-panels" aria-label="Market watchlist">
 <div class="panel-head"><div><h3>Market watchlist</h3><small>Select an asset to load its graph</small></div></div>
@@ -255,7 +255,7 @@ const status=document.getElementById("selected-chart-status");
 function selectMarket(key,scrollToChart=false){const item=configs[key];if(!item||!frame)return;
 title.textContent=item.name;source.textContent=item.symbol+" · Selected interactive chart";status.textContent="Selected: "+key;
 frame.title=item.name+" TradingView chart";
-frame.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(item.symbol)+"&interval="+(window.marketTraderActiveInterval||"60")+"&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F8F7FC&theme=light&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en";
+frame.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(item.symbol)+"&interval="+(window.marketTraderActiveInterval||"60")+"&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0d1b2b&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hide_top_toolbar=0&hide_legend=0&hideideas=1&locale=en";
 document.querySelectorAll("[data-market-select]").forEach(button=>{const active=button.dataset.marketSelect===key;button.classList.toggle("is-selected",active);if(active)button.setAttribute("aria-pressed","true");else button.setAttribute("aria-pressed","false");});
 if(scrollToChart)document.getElementById("selected-market-chart").scrollIntoView({behavior:"smooth",block:"start"});
 }

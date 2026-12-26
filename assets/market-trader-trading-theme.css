@@ -1,65 +1,107 @@
-/* MARKET TRADER — Trading Terminal Theme (2026-12) */
+/* MARKET TRADER — Trading Terminal Theme
+   Loaded last on every page. It overrides the older light stylesheets and inline styles.
+   #_t never matches an element; inside :is() it only raises specificity. */
 :root{
  color-scheme:dark!important;
  --mt-bg:#07111f;--mt-surface:#0d1b2b;--mt-surface-2:#12243a;--mt-panel:#102238;
- --mt-ink:#e8f0fb;--mt-muted:#9aacc2;--mt-line:#263c55;
- --mt-blue:#3987d8;--mt-blue-soft:#183b60;
- --mt-green:#18b878;--mt-green-soft:#103d32;
- --mt-red:#ef5350;--mt-red-soft:#451f2a;
+ --mt-ink:#e8f0fb;--mt-muted:#a9bbd1;--mt-line:#2a425e;
+ --mt-blue:#5aa5ee;--mt-blue-soft:#183b60;
+ --mt-green:#22c98a;--mt-green-soft:#103d32;
+ --mt-red:#ff6b68;--mt-red-soft:#451f2a;
  --mt-gold:#f2c14e;--mt-gold-soft:#46371a;
- --mt-purple:#3987d8;--mt-violet:#5aa5ee;--mt-rose:#ef5350;
- --mt-white:#0d1b2b;--mt-text:#e8f0fb;--mt-muted-text:#9aacc2;
+ --mt-purple:#5aa5ee;--mt-violet:#5aa5ee;--mt-rose:#ff6b68;
+ --mt-white:#0d1b2b;--mt-text:#e8f0fb;--mt-muted-text:#a9bbd1;
+ --tt-bg:#07111f;--tt-surface:#0d1b2b;--tt-surface-2:#12243a;--tt-panel:#102238;
+ --tt-ink:#e8f0fb;--tt-muted:#a9bbd1;--tt-line:#2a425e;
+ --tt-blue:#5aa5ee;--tt-blue-soft:#183b60;
+ --tt-green:#22c98a;--tt-green-soft:#103d32;
+ --tt-red:#ff6b68;--tt-red-soft:#451f2a;
+ --tt-gold:#f2c14e;--tt-gold-soft:#46371a;
+ --tt-purple:#5aa5ee;--tt-violet:#5aa5ee;--tt-rose:#ff6b68;
+ --tt-white:#0d1b2b;--tt-text:#e8f0fb;--tt-muted-text:#a9bbd1;
 }
-html{background:#07111f!important;color-scheme:dark!important;scroll-behavior:smooth}
-body{
- background:radial-gradient(ellipse at 12% 0%,rgba(35,92,145,.22),transparent 38%),linear-gradient(145deg,#07111f,#091827 55%,#0b1726)!important;
- color:#e8f0fb!important;font-family:"Times New Roman",Times,serif!important;
+html{background:var(--tt-bg)!important;scroll-behavior:smooth}
+html body:not(#_a):not(#_b){
+ background:
+  linear-gradient(rgba(90,165,238,.05) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(90,165,238,.05) 1px,transparent 1px) 0 0/40px 40px,
+  var(--tt-bg)!important;
+ color:var(--tt-ink)!important;font-family:"Times New Roman",Times,serif!important;
 }
-body :is(header,nav,.site-header,.mt-site-header,.topbar,.navbar){
- background:rgba(7,17,31,.96)!important;color:#e8f0fb!important;border-color:#263c55!important;
+
+html body:not(#_a):not(#_b) :is(main,.wrap,#_t){background-color:transparent!important;background-image:none!important}
+
+/* Page bars */
+html body:not(#_a):not(#_b) :is(.mt-site-header,.topbar,#_t){background:rgba(7,17,31,.97)!important;border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) :is(.mt-site-footer,footer,#_t){background:#050d17!important;border-color:var(--tt-line)!important;color:var(--tt-muted)!important}
+
+/* Large surfaces */
+html body:not(#_a):not(#_b) :is(.panel,.sidebar,.metric,.feature,.card,.mt-home-hero,.mt-hero-aside,.learn-hero,.learn-hero-panel,.learn-module,.learn-next,.learn-disclaimer,
+ .vl-hero,.vl-feature,.vl-stat,.mt-market-hero,.mt-market-hero-side,.mt-pulse-card,.mt-market-headlines,.market-terminal,.watch-chart-row,.market-overview>div,
+ .hero,.hero-panel,.feature-box,.is-hero,.is-hero-art,.is-platform,.is-platform-grid>*,.is-section>.is-platform,.is-step,.is-note,.is-specs,.is-faq details,
+ .sh-hero,.sh-card,.sh-post,.sh-panel,.sh-growth-card,.note,.welcome,#_t){
+ background:linear-gradient(160deg,#112540,#0b1a2c)!important;color:var(--tt-ink)!important;
+ border-color:var(--tt-line)!important;box-shadow:0 10px 28px rgba(0,0,0,.25)!important;
 }
-body :is(main,section,article,aside,.container,.page,.content-wrap){color:#e8f0fb}
-body :is(h1,h2,h3,h4,h5,h6,.title,.section-title){color:#f4f7fc!important}
-body :is(p,li,label,small,.muted,.description,.subtitle,.eyebrow){color:#aebed1}
-body :is(a){color:#78baff!important}
-body :is(a:hover){color:#f2c14e!important}
-body :is(.card,.panel,.feature,.metric,.social,.hero-card,.market-card,.watch-card,.chart-card,.product-card,.lesson-card,.video-card,.news-card,.stat-card,.tool-card,.content-card,.glass,.box,.tile){
- background:linear-gradient(145deg,rgba(17,37,59,.98),rgba(11,27,44,.98))!important;
- color:#e8f0fb!important;border:1px solid #29415d!important;
- box-shadow:0 12px 32px rgba(0,0,0,.22)!important;
+/* Inner boxes, chips and secondary links */
+html body:not(#_a):not(#_b) :is(.live-pill,.hero-kicker,.hero-points>span,.mt-hero-points>span,.symbol,.coin,.ico,.icon,.tag,.chip,.badge,.pill,.status,.art,
+ .learn-roadmap-step>b,.learn-module-tag,.learn-secondary,.secondary,.vl-kicker,.vl-stat-icon,.video-filter,.mt-market-stat,.mt-market-explore,
+ .mt-pulse-date,.mt-pulse-state,.mt-pulse-numbers>div,.mt-pulse-drivers,.mt-news-tag,.market-jump a,.terminal-categories a,.terminal-live-note,.eyebrow,
+ .watch-row-head,.watch-row-mark,.watch-row-status,.mt-candle-toolbar,.mt-market-candle-toolbar,.mt-timeframes button,.watch-chart-open,.watch-select,
+ .quicklinks a,.is-platform-icon,.is-chip,.is-status,.is-chart-mark,.sh-btn.alt,.sh-art,.sh-icon,.sh-identity,.sh-pill,.sh-growth-highlights>div,
+ .mt-footer-social a,.mt-site-footer li a,#_t){
+ background:var(--tt-surface-2)!important;color:#d6e7fb!important;border-color:var(--tt-line)!important;box-shadow:none!important;
 }
-body :is(.hero,.hero-section,.welcome,.banner,.intro,.sh-hero){
- background:linear-gradient(115deg,#0d2238 0%,#102d49 55%,#172b3e 100%)!important;
- color:#f4f7fc!important;border:1px solid #31516f!important;
+html body:not(#_a):not(#_b) :is(.side-link.active,.watch-select.is-selected,.video-filter.active,.video-filter[aria-pressed="true"],.mt-timeframes button.active,.mt-timeframes button.is-active,.mt-timeframes button[aria-pressed="true"],#_t){
+ background:var(--tt-blue-soft)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--tt-gold)!important;
 }
-body :is(button,.btn,.button,[type=button],[type=submit],.cta){
- background:linear-gradient(135deg,#e6b63e,#f2cf70)!important;color:#142235!important;
- border:1px solid #f2c14e!important;border-radius:10px!important;font-weight:700!important;
+
+/* Text */
+html body:not(#_a):not(#_b) :is(h1,h2,h3,h4,h5,h6,strong,summary,th,#_t){color:#f4f7fc!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important}
+html body:not(#_a):not(#_b) :is(h1,h2,h3) :is(em,span,#_t){color:var(--tt-gold)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body:not(#_a):not(#_b) :is(p,li,label,small,dd,dt,td,figcaption,#_t){color:var(--tt-muted)!important;opacity:1!important}
+html body:not(#_a):not(#_b) :is(span,div,b,i,em,#_t):not([class*="art"]):not([class*="candle"]){-webkit-text-fill-color:currentColor}
+html body:not(#_a):not(#_b) :is(.side-label,.side-title,.kicker,[class*="kicker"],#_t){color:#8fc4f5!important}
+html body:not(#_a):not(#_b) :is(.panel,.card,.metric,.feature,.sh-card,.sh-post,.is-platform,.is-step,.mt-pulse-card,.mt-hero-aside,.learn-hero-panel,.vl-stat,.mt-market-headlines,.sh-identity,#_t) :is(span,b,div,#_t){color:#d6e2f1!important}
+html body:not(#_a):not(#_b) :is(a,#_t){color:#7fc0ff!important}
+html body:not(#_a):not(#_b) :is(a:hover,#_t){color:var(--tt-gold)!important}
+html body:not(#_a):not(#_b) :is(.positive,.bullish,.up,.gain,#_t){color:var(--tt-green)!important}
+html body:not(#_a):not(#_b) :is(.negative,.bearish,.down,.loss,#_t){color:var(--tt-red)!important}
+
+/* Buttons: gold = main action */
+html body:not(#_a):not(#_b) :is(.primary,.btn.primary,.subscribe,.mt-subscribe,.learn-primary,.sh-btn:not(.alt),.cta,.hero-actions a:first-child,.learn-hero-actions a:first-child,.learn-next-actions a:first-child,.vl-actions a:first-child,.sh-actions a:first-child,[type=submit],#_t){
+ background:linear-gradient(135deg,#e6b63e,#f5d678)!important;color:#142235!important;border:1px solid var(--tt-gold)!important;font-weight:700!important;
 }
-body :is(button,.btn,.button,[type=button],[type=submit],.cta):hover{filter:brightness(1.08);transform:translateY(-1px)}
-body :is(input,select,textarea){
- background:#091827!important;color:#e8f0fb!important;border:1px solid #38516b!important;
+html body:not(#_a):not(#_b) :is(input,select,textarea,#_t){background:#091827!important;color:var(--tt-ink)!important;border:1px solid #3d5876!important}
+html body:not(#_a):not(#_b) :is(input,textarea,#_t)::placeholder{color:#8ea3bc!important}
+html body:not(#_a):not(#_b) :is(table,tr,td,hr,#_t){border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) :is(th,#_t){background:#17324d!important}
+html body:not(#_a):not(#_b) iframe{border-color:var(--tt-line)!important;background-color:var(--tt-surface)}
+
+/* Candlestick accent under section headers of the terminal */
+html body:not(#_a):not(#_b) :is(.mt-home-hero,.learn-hero,.vl-hero,.mt-market-hero,.is-hero,.sh-hero,#_t){
+ border-top:3px solid transparent!important;
+ border-image:linear-gradient(90deg,var(--tt-green) 0 45%,var(--tt-gold) 45% 55%,var(--tt-red) 55%) 1!important;
 }
-body :is(table){background:#0d1b2b!important;color:#e8f0fb!important;border-color:#29415d!important}
-body :is(th){background:#17324d!important;color:#f2c14e!important}
-body :is(td,tr){border-color:#29415d!important;color:#d9e5f2!important}
-body :is(hr,.divider){border-color:#29415d!important}
-body :is(.positive,.bullish,.buy,.up,.gain,.green){color:#28d69a!important}
-body :is(.negative,.bearish,.sell,.down,.loss,.red){color:#ff7772!important}
-body :is(.gold,.premium,.highlight,.accent){color:#f2c14e!important}
-body :is(.blue,.info,.market-data){color:#78baff!important}
-body :is(.badge,.pill,.tag,.chip){background:#183653!important;color:#c6e2ff!important;border:1px solid #345879!important}
-body :is(.buy,.bullish,.positive-badge){background:#103d32!important}
-body :is(.sell,.bearish,.negative-badge){background:#451f2a!important}
-body :is(.mt-site-footer,footer,.footer){background:#050d17!important;color:#9aacc2!important;border-color:#263c55!important}
-body :is(.mt-site-footer a,footer a,.footer a){color:#78baff!important}
-body :is(.nav-link,.menu a,.site-nav a){color:#d5e2f1!important}
-body :is(.nav-link:hover,.menu a:hover,.site-nav a:hover,.active){color:#f2c14e!important}
-body :is(.chart,.tradingview-widget-container,iframe){border-color:#29415d!important}
-::selection{background:#f2c14e;color:#07111f}
-:focus-visible{outline:2px solid #f2c14e!important;outline-offset:3px}
-@media(max-width:760px){
- body :is(.card,.panel,.feature,.metric,.social,.hero-card,.market-card,.product-card){border-radius:14px!important}
- body :is(h1){font-size:clamp(1.8rem,8vw,2.6rem)!important}
-}
+::selection{background:var(--tt-gold);color:#07111f}
+:focus-visible{outline:2px solid var(--tt-gold)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Small labels and numbers that older styles keep dim */
+html body:not(#_a):not(#_b) :is(.mt-site-footer span,.learn-module-number,.learn-path span,.learn-path b,.learn-module-top span,.is-step b,.sh-growth-card b,.sh-growth-card span,.sh-growth-platform,.mt-market-hero-side b,.mt-market-hero-side span,.mt-news-tag,.market-overview span,.market-overview b,.market-jump span,.mt-market-explore span,.vl-feature span,.vl-note,.vl-note strong,#_t){color:#b9cbe0!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html body:not(#_a):not(#_b) :is(.learn-module-number,.is-step b,.sh-growth-card b,#_t){color:var(--tt-gold)!important}
+html body:not(#_a):not(#_b) :is(.market-jump,.terminal-categories,#_t){background:var(--tt-surface)!important;border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) :is(.mt-candle-toolbar-label,.sh-growth-highlights span,.vl-note,.vl-note strong,#_t){color:#b9cbe0!important;-webkit-text-fill-color:currentColor!important}
+html body:not(#_a):not(#_b) :is(.is-step b,.sh-growth-highlights b,#_t){background:var(--tt-surface-2)!important;color:var(--tt-gold)!important;-webkit-text-fill-color:currentColor!important}
+html body:not(#_a):not(#_b) #video-library-page p.vl-note,html body:not(#_a):not(#_b) #video-library-page p.vl-note strong{color:#b9cbe0!important}
+html body:not(#_a):not(#_b) .mt-menu-toggle{background:var(--tt-surface-2)!important;border:1px solid var(--tt-line)!important}
+html body:not(#_a):not(#_b) .mt-menu-toggle span{background:var(--tt-ink)!important}
+
+/* Navigation menu */
+@media(max-width:1100px){html body:not(#_a):not(#_b) .mt-main-nav{background:#07111f!important;border-color:var(--tt-line)!important}}
+html body:not(#_a):not(#_b) .mt-main-nav a{border-color:var(--tt-line)!important}
+html body:not(#_a):not(#_b) .mt-main-nav a.mt-nav-cta{background:linear-gradient(135deg,#e6b63e,#f5d678)!important;color:#142235!important;-webkit-text-fill-color:#142235!important}
+html body:not(#_a):not(#_b) .mt-main-nav a.mt-nav-cta::before{color:#142235!important;-webkit-text-fill-color:#142235!important}
+html body:not(#_a):not(#_b) .mt-menu-toggle span{display:block!important;width:20px!important;height:2px!important;margin:4px auto!important;opacity:1}
+html body:not(#_a):not(#_b) .mt-menu-toggle{flex-direction:column!important;align-items:center;justify-content:center;padding:0!important}
+html body:not(#_a):not(#_b) .mt-menu-toggle span{margin:2px 0!important;flex:0 0 2px}

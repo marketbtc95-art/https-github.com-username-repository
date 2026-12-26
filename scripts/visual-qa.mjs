@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const base = "http://127.0.0.1:4173/";
-const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html"];
+const pages = ["index.html", "learn.html", "videos.html", "markets.html", "privacy.html", "disclaimer.html", "explore.html", "indicators.html", "social.html"];
 const devices = [
   { name: "desktop", viewport: { width: 1440, height: 1000 } },
   { name: "tablet", viewport: { width: 768, height: 1024 } },
@@ -63,7 +63,7 @@ try {
       }
       if (!audit.font.toLowerCase().includes("times new roman")) failures.push(`${device.name}/${file}: Times New Roman not applied (${audit.font})`);
       if (!audit.viewport) failures.push(`${device.name}/${file}: viewport meta missing`);
-      if (audit.colorScheme !== "light") failures.push(`${device.name}/${file}: color scheme is ${audit.colorScheme}, expected light`);
+      if (audit.colorScheme !== "dark") failures.push(`${device.name}/${file}: color scheme is ${audit.colorScheme}, expected dark`);
       if (audit.duplicateIds.length) failures.push(`${device.name}/${file}: duplicate IDs ${audit.duplicateIds.join(", ")}`);
       if (!audit.canonical) failures.push(`${device.name}/${file}: canonical URL missing`);
       if (!audit.finalStylesheet) failures.push(`${device.name}/${file}: final shared stylesheet missing`);
