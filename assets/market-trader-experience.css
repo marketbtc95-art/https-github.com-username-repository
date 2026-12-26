@@ -117,3 +117,65 @@ body :is(.mt-market-pulse-section,.mt-market-headlines,.watch-group){scroll-marg
 body .mt-site-footer .mt-footer-logo-link{display:inline-flex;align-items:center;max-width:230px;margin:0 0 5px;text-decoration:none!important}
 body .mt-site-footer .mt-footer-logo{display:block;width:min(220px,100%);height:auto;max-height:66px;object-fit:contain;object-position:left center}
 @media(max-width:600px){body .mt-site-footer .mt-footer-logo-link{max-width:190px}body .mt-site-footer .mt-footer-logo{max-height:58px}}
+
+
+/* 2026-12-26 PREMIUM ROYAL EDITORIAL COLOUR RELEASE
+   Unified light palette for all seven public pages. */
+:root{
+ --mt-purple:#704C9B;--mt-violet:#7959A6;--mt-blue:#4777B8;
+ --mt-rose:#C16B83;--mt-coral:#E58B83;--mt-amber:#B77935;
+ --mt-lav:#F1EEFA;--mt-blush:#F7EAF0;--mt-paper:#F8F7FC;
+ --mt-ink:#465267;--mt-muted:#697589;--mt-border:#E7E3EF;
+ --mt-brand-gradient:linear-gradient(112deg,#704C9B 0%,#4777B8 52%,#C16B83 100%);
+}
+html,body{background:var(--mt-paper)!important;color:var(--mt-ink)!important}
+body{background:
+ radial-gradient(ellipse at 8% 0%,rgba(241,238,250,.78),transparent 34%),
+ radial-gradient(ellipse at 96% 12%,rgba(247,234,240,.66),transparent 30%),
+ var(--mt-paper)!important}
+body::before{content:none!important;display:none!important}
+body :is(h1,.page-title){color:#493765!important}
+body :is(h2,.section-title){color:var(--mt-purple)!important}
+body :is(h3,.card-title){color:#526E9C!important}
+body :is(h4,h5,h6){color:#A65E78!important}
+body :is(p,li,small,label,figcaption,.muted,.lead,.disclaimer){color:var(--mt-muted)!important}
+body :is(header,.topbar,.head,.nav,.navbar,.site-header,.mt-site-header){
+ background:rgba(255,255,255,.97)!important;border-color:var(--mt-border)!important;
+ box-shadow:0 6px 24px rgba(70,57,105,.065)!important}
+body :is(.card,.panel,.feature,.metric,.social,.note,.hero-card,.home-chart-card,
+ .video-card,.lesson-card,.content-card,.faq-item,.faq-list details,.callout,
+ .final-cta,.mt-pulse-card,.mt-market-headlines,.mt-market-hero,.mt-market-hero-side){
+ background:linear-gradient(150deg,#fff 0%,#fff 70%,#FBF8FC 100%)!important;
+ color:var(--mt-ink)!important;border:1px solid var(--mt-border)!important;
+ box-shadow:0 9px 28px rgba(70,57,105,.065)!important;border-radius:18px!important}
+body :is(.card,.panel,.feature,.metric,.social,.home-chart-card,.video-card,.lesson-card){
+ border-top:3px solid var(--mt-purple)!important}
+body :is(.grid>.card:nth-child(4n+2),.feature:nth-child(4n+2)){border-top-color:var(--mt-blue)!important}
+body :is(.grid>.card:nth-child(4n+3),.feature:nth-child(4n+3)){border-top-color:var(--mt-rose)!important}
+body :is(.grid>.card:nth-child(4n+4),.feature:nth-child(4n+4)){border-top-color:var(--mt-amber)!important}
+body :is(.eyebrow,.kicker,.hero-kicker){color:var(--mt-rose)!important}
+body a:not(.btn):not(.cta):not(.mt-nav-cta){color:var(--mt-blue)!important}
+body a:not(.btn):not(.cta):not(.mt-nav-cta):hover{color:var(--mt-rose)!important}
+body :is(.btn,.cta,.primary-btn,.button-primary,.mt-nav-cta){
+ background:var(--mt-brand-gradient)!important;color:#fff!important;
+ border:0!important;border-radius:11px!important;
+ box-shadow:0 7px 18px rgba(112,76,155,.17)!important}
+body :is(.btn.alt,.button-secondary,.hero-actions a.secondary){
+ background:#fff!important;color:var(--mt-purple)!important;
+ border:1px solid #D9D0E8!important;box-shadow:none!important}
+body :is(.tag,.status,.badge,.live-pill,.symbols span,.market-tabs a){
+ background:var(--mt-lav)!important;color:var(--mt-purple)!important;
+ border:1px solid #DED5EA!important}
+body :is(input,textarea,select){
+ background:#fff!important;color:var(--mt-ink)!important;border:1px solid #DCD5E8!important}
+body :is(.mt-site-footer,.footer,.foot,footer){
+ background:linear-gradient(110deg,#F1EEFA 0%,#F8F7FC 58%,#F7EAF0 100%)!important;
+ color:var(--mt-ink)!important;border-top:2px solid var(--mt-purple)!important}
+body .mt-site-footer .mt-footer-bottom span:first-child:before{content:none!important;display:none!important}
+body :is(.chart-frame,.home-chart-frame,.market-chart-card){background:#fff!important;border-color:var(--mt-border)!important}
+body :focus-visible{outline:3px solid rgba(71,119,184,.65)!important;outline-offset:3px!important}
+body :is(.trust-strip,.market-jump,.terminal-categories,.mt-market-explore){
+ background:var(--mt-lav)!important;border-color:#DED5EA!important}
+@media(max-width:760px){
+ body :is(.card,.panel,.feature,.metric,.social,.hero-card){border-radius:15px!important}
+}
