@@ -38,8 +38,8 @@ def FL(size, is_bold=False):
     return ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM)
 
 def mixed_runs(text):
-    return [(part, bool(re.search(r"[\\u0900-\\u097F\\uA8E0-\\uA8FF]", part)))
-            for part in re.split(r"([\\u0900-\\u097F\\uA8E0-\\uA8FF]+)", text) if part]
+    return [(part, bool(re.search(r"[ऀ-ॿ꣠-ꣿ]", part)))
+            for part in re.split(r"([ऀ-ॿ꣠-ꣿ]+)", text) if part]
 
 def mixed_width(text, size, is_bold=False):
     total = 0
