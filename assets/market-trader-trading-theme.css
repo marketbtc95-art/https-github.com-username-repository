@@ -102,6 +102,6 @@ html body:not(#_a):not(#_b) .mt-menu-toggle span{background:var(--tt-ink)!import
 html body:not(#_a):not(#_b) .mt-main-nav a{border-color:var(--tt-line)!important}
 html body:not(#_a):not(#_b) .mt-main-nav a.mt-nav-cta{background:linear-gradient(135deg,#e6b63e,#f5d678)!important;color:#142235!important;-webkit-text-fill-color:#142235!important}
 html body:not(#_a):not(#_b) .mt-main-nav a.mt-nav-cta::before{color:#142235!important;-webkit-text-fill-color:#142235!important}
-html body:not(#_a):not(#_b) .mt-menu-toggle span{display:block!important;width:20px!important;height:2px!important;margin:4px auto!important;opacity:1}
+html body:not(#_a):not(#_b) .mt-menu-toggle span{display:block!important;width:20px!important;height:2px!important;margin:4px auto!important}
 html body:not(#_a):not(#_b) .mt-menu-toggle{flex-direction:column!important;align-items:center;justify-content:center;padding:0!important}
 html body:not(#_a):not(#_b) .mt-menu-toggle span{margin:2px 0!important;flex:0 0 2px}
