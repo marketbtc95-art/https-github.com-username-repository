@@ -61,7 +61,7 @@ try {
       if (audit.documentWidth > audit.width + 2 || audit.bodyWidth > audit.width + 2) {
         failures.push(`${device.name}/${file}: horizontal overflow (${audit.documentWidth}px document in ${audit.width}px viewport)`);
       }
-      if (!audit.font.toLowerCase().includes("manrope")) failures.push(`${device.name}/${file}: Manrope not applied (${audit.font})`);
+      if (!audit.font.toLowerCase().includes("times new roman")) failures.push(`${device.name}/${file}: Times New Roman not applied (${audit.font})`);
       if (!audit.viewport) failures.push(`${device.name}/${file}: viewport meta missing`);
       if (audit.colorScheme !== "dark") failures.push(`${device.name}/${file}: color scheme is ${audit.colorScheme}, expected dark`);
       if (audit.duplicateIds.length) failures.push(`${device.name}/${file}: duplicate IDs ${audit.duplicateIds.join(", ")}`);
