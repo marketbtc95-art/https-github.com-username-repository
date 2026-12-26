@@ -288,3 +288,13 @@ html body:not(.pro) main :is(.eyebrow,.learn-kicker,.vl-kicker,.mt-market-kicker
  html body:not(.pro) main{width:min(100% - 28px,1240px)!important}
  html body:not(#_a):not(#_b) .mt-footer-inner{grid-template-columns:minmax(0,1fr)!important;padding:36px 20px 24px!important}
 }
+
+
+/* ---------- TradingView chart frame fallback: keep legacy white backgrounds out ---------- */
+html body:not(#_a):not(#_b) main iframe.watch-row-chart,
+html body:not(#_a):not(#_b) main iframe.chart-frame {
+  background:#0b121d!important;
+  color-scheme:dark!important;
+  border:1px solid rgba(148,178,214,.18)!important;
+  border-radius:12px!important;
+}
