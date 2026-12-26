@@ -29,7 +29,7 @@ html body:not(#_a):not(#_b) :is(.panel,.card,.learn-hero,.learn-module,.learn-ne
 body.pro *{box-sizing:border-box}
 body.pro a{color:inherit;text-decoration:none}
 .pro-wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.pro-ticker{height:46px;overflow:hidden;border-bottom:1px solid var(--p-line)}
+.pro-ticker{min-height:46px;border-bottom:1px solid var(--p-line)}
 .pro-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding-top:72px;padding-bottom:40px}
 body.pro .pro-eyebrow{margin:0 0 14px;font-size:12px!important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--p-up)!important}
 body.pro h1{margin:0;font-size:clamp(38px,5.6vw,68px)!important;font-weight:800;line-height:1.04!important}
@@ -83,3 +83,10 @@ body.pro :focus-visible{outline:2px solid var(--p-gold);outline-offset:3px}
 html body:not(#_a):not(#_b) .mt-menu-toggle{flex-direction:column;align-items:center;justify-content:center;padding:0!important;background:var(--p-card2)!important;border:1px solid var(--p-line)!important}
 html body:not(#_a):not(#_b) .mt-menu-toggle span{display:block;width:20px!important;height:2px!important;flex:0 0 2px;margin:2px 0!important;background:var(--p-ink)!important}
 html body:not(#_a):not(#_b) #video-library-page p.vl-note{background:var(--p-card)!important;border:1px solid var(--p-line)!important}
+
+/* Embedded widgets must not inherit the dark color-scheme, or browsers paint them with a solid white backdrop */
+html body:not(#_a):not(#_b) iframe{color-scheme:light!important}
+.tradingview-widget-copyright{font-size:11px}
+/* Unpublished entries: no fake play button or trailer badge */
+html body:not(#_a):not(#_b) #video-library-page .card:not(.live) .art::before,
+html body:not(#_a):not(#_b) #video-library-page .card:not(.live) .art::after{content:none!important;display:none!important}

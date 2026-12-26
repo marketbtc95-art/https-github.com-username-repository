@@ -52,12 +52,12 @@
   try{if(sessionStorage.getItem(id)==="dismissed")return;}catch(e){}
   const style=document.createElement("style");
   style.textContent=`
-  #mt-festival-wish{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;padding:13px 48px 13px 18px;margin:0;background:linear-gradient(100deg,#123B3A,#0F766E);color:#fff;border-bottom:3px solid #B7791F;text-align:left;font-family:"Times New Roman",Times,serif}
+  #mt-festival-wish{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;padding:13px 48px 13px 18px;margin:0;background:linear-gradient(100deg,#0b121d,#14233a);color:#fff;border-bottom:3px solid #B7791F;text-align:left;font-family:"Manrope",system-ui,sans-serif}
   #mt-festival-wish .mt-fw-emoji{font-size:30px;line-height:1}
   #mt-festival-wish .mt-fw-copy{max-width:1000px}
   #mt-festival-wish strong{display:block;color:#F4E7C7;font-size:19px;line-height:1.2;margin-bottom:3px}
-  #mt-festival-wish p{margin:0;color:#F4FAF9;font-size:15px;line-height:1.35}
-  #mt-festival-wish small{display:block;margin-top:4px;color:#D5EFEB;letter-spacing:.08em;font-size:10px;font-weight:bold}
+  #mt-festival-wish p{margin:0;color:#d6e2f1;font-size:15px;line-height:1.35}
+  #mt-festival-wish small{display:block;margin-top:4px;color:#93a3b8;letter-spacing:.08em;font-size:10px;font-weight:bold}
   #mt-festival-wish button{position:absolute;right:12px;top:10px;width:30px;height:30px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}
   @media(max-width:600px){#mt-festival-wish{justify-content:flex-start;padding:12px 42px 12px 12px;gap:10px}#mt-festival-wish .mt-fw-emoji{font-size:25px}#mt-festival-wish strong{font-size:17px}#mt-festival-wish p{font-size:13px}}
   `;
