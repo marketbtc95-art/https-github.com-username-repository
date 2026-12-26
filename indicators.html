@@ -60,6 +60,7 @@
 @media(max-width:760px){#indicator-store .is-hero{grid-template-columns:1fr}#indicator-store .is-platform-grid{grid-template-columns:1fr}#indicator-store .is-steps{grid-template-columns:1fr}}
 @media(max-width:480px){#indicator-store{width:calc(100% - 28px);padding-top:23px}#indicator-store .is-platform{padding:19px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <header class="mt-site-header"><div class="mt-header-inner"><a class="mt-brand" href="index.html" aria-label="Market Trader home"><img src="assets/market-trader-premium.svg?v=20261226" alt="Market Trader — Learn Trade, Grow Wisely, Trade Safely"></a><button class="mt-menu-toggle" type="button" aria-expanded="false" aria-controls="mt-main-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="mt-main-nav" id="mt-main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="learn.html">Learning</a><a href="videos.html">Videos</a><a href="markets.html">Markets</a><a href="indicators.html" aria-current="page">Indicators Store</a><a href="social.html">Social Hub</a><a class="mt-nav-cta" href="https://www.youtube.com/@cryptomarket-x3s?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a></nav></div></header>
@@ -152,4 +153,5 @@
 <div class="mt-footer-bottom"><span><span id="year">2026</span> Market Trader. All rights reserved.</span><span>Built for a global trading-learning community.</span></div>
 </div></footer>
 <script id="mt-header-navigation">(function(){var b=document.querySelector('.mt-menu-toggle'),n=document.getElementById('mt-main-nav');if(!b||!n)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation');n.classList.toggle('is-open',open);});n.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});document.addEventListener('keydown',function(e){if(e.key==='Escape'){b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation');n.classList.remove('is-open');}});})();</script>
+<script src="assets/app-install.js" defer></script>
 </body></html>
