@@ -68,3 +68,43 @@ body :is(.hero){padding-top:28px!important;padding-bottom:28px!important}body :i
 .mt-site-footer .mt-footer-risk{grid-column:1/-1;margin:0;padding-top:17px;border-top:1px solid #DCD5EA;color:#596579;font-size:.9rem;line-height:1.55}
 .mt-site-footer .mt-footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:3px;font-size:.9rem}
 @media(max-width:680px){.mt-site-footer{padding:24px 0 18px!important}.mt-site-footer .mt-footer-inner{grid-template-columns:1fr;gap:18px}.mt-site-footer .mt-footer-risk,.mt-site-footer .mt-footer-bottom{grid-column:1}.mt-site-footer .mt-footer-bottom{flex-direction:column}}
+
+
+/* Global typography system — Times New Roman on every page */
+html,body,body *:not(svg):not(svg *):not(i[class*="icon"]):not([class*="icon-"]){
+  font-family:"Times New Roman",Times,serif!important;
+}
+html{font-size:16px!important}
+body{font-size:1rem!important;line-height:1.58!important;letter-spacing:.005em}
+body p,body li,body label,body input,body textarea,body select,body button{font-size:1rem;line-height:1.55}
+body h1,body h2,body h3,body h4,body h5,body h6{
+  font-family:"Times New Roman",Times,serif!important;
+  font-weight:700!important;line-height:1.18!important;letter-spacing:-.018em;
+  color:#704C9B;
+}
+body h1{font-size:clamp(2rem,4vw,2.8rem)!important}
+body h2{font-size:clamp(1.55rem,3vw,2rem)!important}
+body h3{font-size:clamp(1.18rem,2vw,1.42rem)!important}
+body h4{font-size:1.08rem!important}
+body :is(.eyebrow,.section-kicker,.kicker){font-size:.82rem!important;font-weight:700!important;letter-spacing:.09em;text-transform:uppercase;color:#C16B83}
+body :is(.hero h1,.page-title,.section-title){font-weight:700!important}
+body :is(.hero h1 em,.page-title em,.section-title em){font-style:italic!important;color:#4777B8}
+body :is(strong,b,th,.font-bold){font-weight:700!important}
+body :is(em,i,.font-italic){font-style:italic!important}
+body small,body .muted,body .caption{font-size:.88rem!important;line-height:1.45!important}
+.mt-main-nav a{font-size:.98rem!important;font-weight:700!important}
+.mt-site-footer{margin-top:28px!important;padding:16px 0 12px!important;font-size:.86rem!important;line-height:1.4!important}
+.mt-site-footer .mt-footer-inner{gap:12px 24px!important}
+.mt-site-footer .mt-footer-brand{font-size:1.12rem!important;margin:0 0 4px!important}
+.mt-site-footer .mt-footer-tagline{font-size:.86rem!important;line-height:1.35!important}
+.mt-site-footer .mt-footer-heading{font-size:.95rem!important;margin:0 0 6px!important}
+.mt-site-footer .mt-footer-links{gap:5px 13px!important}
+.mt-site-footer .mt-footer-links a,.mt-site-footer .mt-footer-social a{font-size:.84rem!important}
+.mt-site-footer .mt-footer-social{gap:5px 12px!important;margin-top:8px!important}
+.mt-site-footer .mt-footer-risk{padding-top:9px!important;font-size:.78rem!important;line-height:1.38!important}
+.mt-site-footer .mt-footer-bottom{font-size:.78rem!important;gap:6px 12px!important}
+@media(max-width:680px){
+ .mt-site-footer{margin-top:20px!important;padding:14px 0 10px!important}
+ .mt-site-footer .mt-footer-inner{gap:10px!important}
+ .mt-site-footer .mt-footer-risk{padding-top:8px!important}
+}
